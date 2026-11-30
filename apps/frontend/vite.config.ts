@@ -1,9 +1,25 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 const escapeRegExp = (value: string) =>
   value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Commit compilé dans la page et publié dans /version.json : un écart signale
+// un nouveau déploiement. GITHUB_SHA est fourni par la CI.
+const buildId = process.env.GITHUB_SHA || "dev";
+
+const versionFile = (): Plugin => ({
+  name: "version-file",
+  apply: "build",
+  generateBundle() {
+    this.emitFile({
+      type: "asset",
+      fileName: "version.json",
+      source: JSON.stringify({ sha: buildId }),
+    });
+  },
+});
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -13,11 +29,17 @@ export default defineConfig(({ mode }) => {
     );
   }
   const apiUrl = env.VITE_API_URL.replace(/\/+$/, "");
-  const apiUrlPattern = new RegExp(`^${escapeRegExp(apiUrl)}/.*`, "i");
+  // /version est exclu : une réponse en cache fausserait la détection
+  const apiUrlPattern = new RegExp(
+    `^${escapeRegExp(apiUrl)}/(?!version$).*`,
+    "i",
+  );
 
   return {
+    define: { __BUILD_ID__: JSON.stringify(buildId) },
     plugins: [
       react(),
+      versionFile(),
       VitePWA({
         registerType: "autoUpdate",
 

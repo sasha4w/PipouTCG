@@ -1963,5 +1963,11 @@
       "summonedAttack": "<b>Commandant Quenouille</b> vient d'être invoqué : il ne peut pas attaquer le tour de son invocation.",
       "done": "Entraves, statuts, immunités : tu sais lire un plateau. Chaque monstre a sa fiche d'effet dans la partie."
     }
+  },
+  "update": {
+    "title": "Mise à jour disponible",
+    "message": "Une nouvelle version de PipouTCG est en ligne. Recharge pour continuer à jouer.",
+    "button": "Mettre à jour",
+    "reloading": "Mise à jour…"
   }
 }

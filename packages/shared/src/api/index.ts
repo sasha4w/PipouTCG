@@ -12,3 +12,4 @@ export * from "./starter-decks";
 export * from "./game-records";
 export * from "./tutorial";
 export * from "./puzzles";
+export * from "./version";

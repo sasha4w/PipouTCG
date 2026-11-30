@@ -1879,5 +1879,11 @@
       "summonedAttack": "<b>Commandant Quenouille</b>는 방금 소환되어 소환한 턴에는 공격할 수 없습니다.",
       "done": "속박, 상태, 면역. 이제 필드를 읽을 수 있습니다. 게임 중 모든 몬스터에는 효과 카드가 있습니다."
     }
+  },
+  "update": {
+    "title": "업데이트 안내",
+    "message": "PipouTCG의 새 버전이 출시되었습니다. 계속 플레이하려면 새로고침하세요.",
+    "button": "업데이트",
+    "reloading": "업데이트 중…"
   }
 }

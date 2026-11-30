@@ -45,6 +45,7 @@ import { userService } from "./services/user.service";
 import { useStarterDeckModal } from "./hooks/useStarterDeckModal";
 import StarterDeckModal from "./features/starter/StarterDeckModal";
 import { StarterDeckContext } from "./contexts/StarterDeckContext";
+import UpdatePanel from "./features/update/UpdatePanel";
 // Écrans d'administration : hors du lot chargé par tous les joueurs.
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminSandbox = lazy(() => import("./pages/AdminSandbox"));
@@ -119,6 +120,7 @@ function FightPageWrapper() {
 function App() {
   return (
     <ErrorBoundary>
+      <UpdatePanel />
       <SoundProvider>
         <AnimationProvider>
           <BrowserRouter>
