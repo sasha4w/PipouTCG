@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { TutorialHint } from "@pipou/shared";
 import { IconHourglass } from "../../components/Icons";
 import { useHideAppChrome } from "./useHideAppChrome";
+import { useFightLock } from "../update/fightLock";
 import FightBoard from "./FightBoard";
 import CardPickModal from "./CardPickModal";
 import MulliganPanel from "./MulliganPanel";
@@ -32,6 +33,7 @@ export default function FightArena({
 }: FightArenaProps) {
   const { t } = useTranslation();
   useHideAppChrome();
+  useFightLock();
   if (gameState.phase === "mulligan") {
     return (
       <MulliganPanel

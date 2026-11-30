@@ -1962,5 +1962,11 @@
       "summonedAttack": "<b>Commandant Quenouille</b> was just summoned: it cannot attack the turn it is summoned.",
       "done": "Restraints, statuses, immunities: you can read a board. Every monster has its effect sheet during a game."
     }
+  },
+  "update": {
+    "title": "Update available",
+    "message": "A new version of PipouTCG is live. Reload to keep playing.",
+    "button": "Update",
+    "reloading": "Updating…"
   }
 }

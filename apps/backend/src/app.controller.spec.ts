@@ -45,4 +45,24 @@ describe('AppController', () => {
       await expect(appController.health()).rejects.toThrow('ECONNREFUSED');
     });
   });
+
+  describe('version', () => {
+    const initial = process.env.RENDER_GIT_COMMIT;
+    afterEach(() => {
+      if (initial === undefined) delete process.env.RENDER_GIT_COMMIT;
+      else process.env.RENDER_GIT_COMMIT = initial;
+    });
+
+    it('should report the deployed commit', () => {
+      process.env.RENDER_GIT_COMMIT = 'abc123';
+
+      expect(appController.version()).toEqual({ sha: 'abc123' });
+    });
+
+    it('should report dev outside Render', () => {
+      delete process.env.RENDER_GIT_COMMIT;
+
+      expect(appController.version()).toEqual({ sha: 'dev' });
+    });
+  });
 });

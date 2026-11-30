@@ -1,5 +1,6 @@
 import { api } from "./api";
 import { getAuthToken } from "./authToken";
+import { CHECK_VERSION_EVENT } from "../features/update/versionEvents";
 
 const API_URL = import.meta.env.VITE_API_URL;
 const RETRY_MIN_MS = 3000;
@@ -27,6 +28,7 @@ export function openEventStream(
   let timer: ReturnType<typeof setTimeout> | undefined;
   let closed = false;
   let delay = RETRY_MIN_MS;
+  let hasConnected = false;
 
   const retry = () => {
     if (closed) return;
@@ -41,6 +43,9 @@ export function openEventStream(
       es = new EventSource(url, { withCredentials: true });
       es.onopen = () => {
         delay = RETRY_MIN_MS;
+        // Reconnexion : le back vient peut-être d'être redéployé
+        if (hasConnected) window.dispatchEvent(new Event(CHECK_VERSION_EVENT));
+        hasConnected = true;
       };
       setup(es);
       const previousOnError = es.onerror;
