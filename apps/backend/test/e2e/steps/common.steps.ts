@@ -231,6 +231,24 @@ Then(
   },
 );
 
+Then(
+  'la réponse contient le texte {string}',
+  function (this: ApiWorld, text: string) {
+    expect(JSON.stringify(this.responseBody)).toContain(
+      resolvePath(text, this.createdIds),
+    );
+  },
+);
+
+Then(
+  'la réponse ne contient pas le texte {string}',
+  function (this: ApiWorld, text: string) {
+    expect(JSON.stringify(this.responseBody)).not.toContain(
+      resolvePath(text, this.createdIds),
+    );
+  },
+);
+
 // ─────────────────────────────────────────────
 // HELPERS
 // ─────────────────────────────────────────────
