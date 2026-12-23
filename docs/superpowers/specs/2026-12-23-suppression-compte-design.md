@@ -42,7 +42,7 @@ Méthode `deleteAccount(userId, password)` :
 
 | Action | Tables |
 |---|---|
-| Supprimer les lignes du joueur | `deck_card` (via `deck`), `deck`, `user_card`, `user_booster`, `user_bundle`, `user_quest`, `user_achievement`, `player_stats`, `login_streak`, `login_reward_history`, `streak_rescue`, `notification`, `patchnote_read`, `booster_open_history`, `adventure_match`, `user_tutorial_lesson`, `user_puzzle_solve`, `ai_decision`, `ai_annotation` |
+| Supprimer les lignes du joueur | `deck_card` (via `deck`), `deck`, `user_card`, `user_booster`, `user_bundle`, `user_quest`, `user_achievement`, `player_stats`, `login_streak`, `login_reward_history`, `streak_rescue`, `notification`, `patchnote_read`, `booster_open_card` (via `booster_open_history`), `booster_open_history`, `adventure_match`, `user_tutorial_lesson`, `user_puzzle_solve`, `ai_decision`, `ai_annotation` |
 | Supprimer ses annonces en attente | `transaction` où `seller_id = userId` et `status = PENDING`. L'objet est déjà retiré de l'inventaire à la mise en vente (séquestre), il disparaît avec le compte. |
 | Supprimer ses parties PvE enregistrées | `game_record` où `player1_id = userId` et `player2_id IS NULL` |
 | Conserver | `match`, `transaction` terminées, `game_record` contre un humain (la trace ne contient pas de pseudo : `trace.ts` retire `username`), `daily_puzzle` |

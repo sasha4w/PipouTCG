@@ -29,6 +29,10 @@ export function personalDataDeletes(
     byUser('streak_rescue'),
     byUser('notification'),
     byUser('patchnote_read'),
+    [
+      'DELETE `boc` FROM `booster_open_card` `boc` INNER JOIN `booster_open_history` `h` ON `h`.`id` = `boc`.`open_history_id` WHERE `h`.`user_id` = ?',
+      [userId],
+    ],
     byUser('booster_open_history'),
     byUser('adventure_match'),
     byUser('user_tutorial_lesson'),

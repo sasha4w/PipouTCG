@@ -53,6 +53,13 @@ describe('personalDataDeletes', () => {
     );
   });
 
+  it('vide booster_open_card avant booster_open_history (clé étrangère)', () => {
+    expect(indexOf('booster_open_card')).toBeGreaterThanOrEqual(0);
+    expect(indexOf('booster_open_card')).toBeLessThan(
+      sqls.findIndex((s) => s.startsWith('DELETE FROM `booster_open_history`')),
+    );
+  });
+
   it('ne supprime que les annonces en attente du vendeur', () => {
     const [sql, params] = statements.find(([s]) =>
       s.includes('`transaction`'),
