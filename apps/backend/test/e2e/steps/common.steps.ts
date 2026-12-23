@@ -164,7 +164,7 @@ When(
 );
 
 When(
-  /^j'envoie une requête (POST|PUT|PATCH) authentifiée sur "([^"]*)" avec le body:$/,
+  /^j'envoie une requête (POST|PUT|PATCH|DELETE) authentifiée sur "([^"]*)" avec le body:$/,
   async function (this: ApiWorld, verb: string, path: string, body: string) {
     await this.send(
       methodOf(verb),
