@@ -72,11 +72,18 @@ export function usePuzzleSession({ puzzleId, onState }: Options = {}): {
       hasStateRef.current = false;
       setState(null);
     });
-    socket.on("puzzle:error", ({ message }) => {
+    const onServerError = (message: string) => {
       clearTimeout(errorTimerRef.current);
       setError(message);
       if (hasStateRef.current)
         errorTimerRef.current = setTimeout(() => setError(null), ERROR_MS);
+    };
+    socket.on("puzzle:error", ({ message }) => onServerError(message));
+    // Handshake refusé par le serveur (jeton invalide, compte supprimé) :
+    // socket.active passe à false, pas de reconnexion. Sinon, coupure réseau
+    // que socket.io retente seul : rien à afficher.
+    socket.on("connect_error", (err) => {
+      if (!socket.active) onServerError(err.message);
     });
 
     return () => {

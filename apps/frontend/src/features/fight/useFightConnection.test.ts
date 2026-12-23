@@ -9,6 +9,7 @@ const fake = vi.hoisted(() => ({
   emit: vi.fn(),
   disconnect: vi.fn(),
   io: vi.fn(),
+  active: false,
 }));
 
 vi.mock("socket.io-client", () => ({
@@ -16,6 +17,9 @@ vi.mock("socket.io-client", () => ({
     on: (event: string, h: Handler) => fake.handlers.set(event, h),
     emit: fake.emit,
     disconnect: fake.disconnect,
+    get active() {
+      return fake.active;
+    },
   })),
 }));
 
@@ -122,5 +126,22 @@ describe("useFightConnection", () => {
     expect(result.current.toast).toBeNull();
     serverSends("fight:error", { message: "autre" });
     expect(result.current.toast).toEqual({ msg: "autre", type: "err" });
+  });
+
+  it("handshake refusé par le serveur : même toast qu'un fight:error", () => {
+    const { result } = renderHook(() => useFightConnection({ userId: 1 }));
+    fake.active = false;
+    serverSends("connect_error", new Error("Authentification invalide"));
+    expect(result.current.toast).toMatchObject({
+      msg: "Authentification invalide",
+      type: "err",
+    });
+  });
+
+  it("coupure réseau (reconnexion automatique en cours) : pas de toast", () => {
+    const { result } = renderHook(() => useFightConnection({ userId: 1 }));
+    fake.active = true;
+    serverSends("connect_error", new Error("websocket error"));
+    expect(result.current.toast).toBeNull();
   });
 });

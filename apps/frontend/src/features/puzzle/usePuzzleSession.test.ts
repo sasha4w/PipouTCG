@@ -8,6 +8,7 @@ const fake = vi.hoisted(() => ({
   emit: vi.fn(),
   disconnect: vi.fn(),
   io: vi.fn(),
+  active: false,
 }));
 
 vi.mock("socket.io-client", () => ({
@@ -15,6 +16,9 @@ vi.mock("socket.io-client", () => ({
     on: (event: string, h: Handler) => fake.handlers.set(event, h),
     emit: fake.emit,
     disconnect: fake.disconnect,
+    get active() {
+      return fake.active;
+    },
   })),
 }));
 
@@ -110,5 +114,19 @@ describe("usePuzzleSession", () => {
     unmount();
     expect(fake.emit).toHaveBeenCalledWith("puzzle:close");
     expect(fake.disconnect).toHaveBeenCalled();
+  });
+
+  it("handshake refusé par le serveur : même erreur qu'un puzzle:error", () => {
+    const { result } = renderHook(() => usePuzzleSession());
+    fake.active = false;
+    serverSends("connect_error", new Error("Non authentifié."));
+    expect(result.current.error).toBe("Non authentifié.");
+  });
+
+  it("coupure réseau (reconnexion automatique en cours) : pas d'erreur", () => {
+    const { result } = renderHook(() => usePuzzleSession());
+    fake.active = true;
+    serverSends("connect_error", new Error("websocket error"));
+    expect(result.current.error).toBeNull();
   });
 });

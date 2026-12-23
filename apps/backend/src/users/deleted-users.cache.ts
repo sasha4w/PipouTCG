@@ -34,6 +34,8 @@ export class DeletedUsersCache {
       where: { id: userId },
       select: { id: true, deletedAt: true },
     });
+    // markDeleted a pu passer pendant la requête : ne pas l'écraser.
+    if (this.entries.get(userId)?.deleted) return true;
     const deleted = !row || row.deletedAt !== null;
     this.entries.set(userId, { deleted, checkedAt: now });
     return deleted;

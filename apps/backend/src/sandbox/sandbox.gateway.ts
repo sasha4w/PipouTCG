@@ -3,6 +3,7 @@ import {
   MessageBody,
   OnGatewayConnection,
   OnGatewayDisconnect,
+  OnGatewayInit,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
@@ -18,8 +19,9 @@ import type {
   SandboxSavePayload,
   SandboxSetupCommand,
 } from '@pipou/shared';
-import { readLiveSocketUser } from '../fights/socket-auth';
+import { socketAuthMiddleware } from '../fights/socket-auth';
 import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { UserSockets, userRoom } from '../users/user-sockets';
 import { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import { SandboxService, type SandboxAdmin } from './sandbox.service';
 import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
@@ -32,7 +34,7 @@ import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
   namespace: 'sandbox',
 })
 export class SandboxGateway
-  implements OnGatewayConnection, OnGatewayDisconnect
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {
   @WebSocketServer() server!: SandboxServer;
 
@@ -42,25 +44,27 @@ export class SandboxGateway
     private readonly configService: ConfigService,
     private readonly puzzlesAdmin: PuzzlesAdminService,
     private readonly deletedUsers: DeletedUsersCache,
+    private readonly userSockets: UserSockets,
   ) {}
 
-  async handleConnection(client: SandboxSocket): Promise<void> {
-    const user = await readLiveSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
-      this.deletedUsers,
+  afterInit(server: SandboxServer): void {
+    // Réservé aux admins dès le handshake : aucun handler ne revérifie.
+    server.use(
+      socketAuthMiddleware(
+        this.jwtService,
+        this.configService,
+        this.deletedUsers,
+        { rejectMessage: 'Sandbox réservé aux admins', adminOnly: true },
+      ),
     );
-    if (!user?.isAdmin) {
-      client.emit('sandbox:error', { message: 'Sandbox réservé aux admins' });
-      client.disconnect();
-      return;
-    }
-    client.data.userId = user.userId;
-    client.data.username = user.username;
-    client.data.isAdmin = true;
-    this.sandbox.resume(user.userId, client.id, this.server);
+    this.userSockets.register(server);
+  }
+
+  /** Identité (admin) déjà vérifiée par le middleware d'authentification. */
+  handleConnection(client: SandboxSocket): void {
+    const { userId } = client.data;
+    void client.join(userRoom(userId));
+    this.sandbox.resume(userId, client.id, this.server);
   }
 
   handleDisconnect(client: SandboxSocket): void {

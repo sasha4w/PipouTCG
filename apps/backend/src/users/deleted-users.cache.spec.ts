@@ -51,4 +51,14 @@ describe('DeletedUsersCache', () => {
     await expect(cache.isDeleted(1)).resolves.toBe(true);
     expect(findOne).toHaveBeenCalledTimes(1);
   });
+
+  it('une lecture lancée avant markDeleted ne l’écrase pas', async () => {
+    let answer!: (row: unknown) => void;
+    findOne.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    const pending = cache.isDeleted(1);
+    cache.markDeleted(1);
+    answer({ id: 1, deletedAt: null });
+    await expect(pending).resolves.toBe(true);
+    await expect(cache.isDeleted(1)).resolves.toBe(true);
+  });
 });
