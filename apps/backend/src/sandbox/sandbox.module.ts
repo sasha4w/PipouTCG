@@ -6,6 +6,7 @@ import { Card } from '../cards/card.entity';
 import { FightsModule } from '../fights/fights.module';
 import { TurnTimeoutService } from '../fights/services/turn-timeout.service';
 import { PuzzlesModule } from '../puzzles/puzzles.module';
+import { UsersModule } from '../users/users.module';
 import { SandboxScenario } from './sandbox-scenario.entity';
 import { SandboxGateway } from './sandbox.gateway';
 import { SandboxService } from './sandbox.service';
@@ -17,6 +18,7 @@ import { ScenariosController } from './scenarios.controller';
     TypeOrmModule.forFeature([Card, SandboxScenario]),
     FightsModule,
     PuzzlesModule,
+    UsersModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],

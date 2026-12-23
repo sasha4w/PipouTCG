@@ -1,5 +1,6 @@
 import type { JwtService } from '@nestjs/jwt';
 import * as cookie from 'cookie';
+import type { DeletedUsersCache } from '../users/deleted-users.cache';
 
 export interface SocketUser {
   userId: number;
@@ -35,4 +36,17 @@ export function readSocketUser(
   } catch {
     return null;
   }
+}
+
+/** Comme `readSocketUser`, mais null aussi quand le compte a été supprimé. */
+export async function readLiveSocketUser(
+  cookieHeader: string | undefined,
+  jwt: JwtService,
+  secret: string,
+  authToken: unknown,
+  deletedUsers: Pick<DeletedUsersCache, 'isDeleted'>,
+): Promise<SocketUser | null> {
+  const user = readSocketUser(cookieHeader, jwt, secret, authToken);
+  if (!user) return null;
+  return (await deletedUsers.isDeleted(user.userId)) ? null : user;
 }

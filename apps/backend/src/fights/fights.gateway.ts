@@ -27,7 +27,8 @@ import type {
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { FightsService } from './fights.service';
-import { readSocketUser } from './socket-auth';
+import { readLiveSocketUser } from './socket-auth';
+import { DeletedUsersCache } from '../users/deleted-users.cache';
 import type { FightServer, FightSocket } from './fight-socket.types';
 
 @WebSocketGateway({
@@ -44,16 +45,18 @@ export class FightsGateway implements OnGatewayConnection, OnGatewayDisconnect {
     private readonly fightsService: FightsService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    private readonly deletedUsers: DeletedUsersCache,
   ) {}
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
-  handleConnection(client: FightSocket): void {
-    const user = readSocketUser(
+  async handleConnection(client: FightSocket): Promise<void> {
+    const user = await readLiveSocketUser(
       client.handshake.headers.cookie,
       this.jwtService,
       this.configService.getOrThrow<string>('JWT_SECRET'),
       client.handshake.auth?.token,
+      this.deletedUsers,
     );
     if (!user) {
       console.error('WS auth error: jeton absent ou invalide');

@@ -11,6 +11,7 @@ import { AdventureModule } from '../adventure/adventure.module';
 import { TutorialModule } from '../tutorial/tutorial.module';
 import { AiReviewModule } from '../ai-review/ai-review.module';
 import { GameRecordsModule } from '../game-records/game-records.module';
+import { UsersModule } from '../users/users.module';
 
 // Gateway / Controller
 import { FightsGateway } from './fights.gateway';
@@ -46,6 +47,7 @@ import { BuffsCalculatorService } from './buffs-calculator.service';
     TutorialModule,
     AiReviewModule,
     GameRecordsModule,
+    UsersModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -81,6 +83,6 @@ import { BuffsCalculatorService } from './buffs-calculator.service';
     // Gateway
     FightsGateway,
   ],
-  exports: [GameEngine],
+  exports: [GameEngine, FightsService],
 })
 export class FightsModule {}

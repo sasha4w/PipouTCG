@@ -1,5 +1,6 @@
 import { JwtService } from '@nestjs/jwt';
 import type { ConfigService } from '@nestjs/config';
+import type { DeletedUsersCache } from '../users/deleted-users.cache';
 import { PuzzleGateway } from './puzzle.gateway';
 import type { PuzzleSessionService } from './puzzle-session.service';
 import type { PuzzleSocket } from './puzzle-socket.types';
@@ -21,6 +22,7 @@ function setup() {
     sessions as unknown as PuzzleSessionService,
     jwt,
     config,
+    { isDeleted: () => Promise.resolve(false) } as unknown as DeletedUsersCache,
   );
   const client = (payload?: object) => {
     const emit = jest.fn();
@@ -44,17 +46,32 @@ function setup() {
 }
 
 describe('PuzzleGateway', () => {
-  it('connexion sans jeton : déconnecte', () => {
+  it('connexion sans jeton : déconnecte', async () => {
     const { gateway, client } = setup();
     const { socket, disconnect } = client();
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     expect(disconnect).toHaveBeenCalled();
   });
 
-  it('accepte un joueur non admin', () => {
+  it('refuse le handshake d’un compte supprimé', async () => {
+    const { sessions, client } = setup();
+    const deletedGateway = new PuzzleGateway(
+      sessions as unknown as PuzzleSessionService,
+      new JwtService(),
+      { getOrThrow: () => SECRET } as unknown as ConfigService,
+      {
+        isDeleted: () => Promise.resolve(true),
+      } as unknown as DeletedUsersCache,
+    );
+    const { socket, disconnect } = client({ sub: 4, username: 'Bob' });
+    await deletedGateway.handleConnection(socket);
+    expect(disconnect).toHaveBeenCalled();
+  });
+
+  it('accepte un joueur non admin', async () => {
     const { gateway, client } = setup();
     const { socket, disconnect } = client({ sub: 4, username: 'Bob' });
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     expect(disconnect).not.toHaveBeenCalled();
     expect(socket.data).toMatchObject({ userId: 4, isAdmin: false });
   });
@@ -69,7 +86,7 @@ describe('PuzzleGateway', () => {
   it('start transmet utilisateur, socket et payload', async () => {
     const { gateway, sessions, client } = setup();
     const { socket } = client({ sub: 4, username: 'Bob', is_admin: true });
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     await gateway.start(socket, { puzzleId: 2 });
     expect(sessions.start).toHaveBeenCalledWith(
       { userId: 4, username: 'Bob', isAdmin: true },
@@ -82,7 +99,7 @@ describe('PuzzleGateway', () => {
     const { gateway, sessions, client } = setup();
     sessions.act.mockRejectedValue(new Error('Boum'));
     const { socket, emit } = client({ sub: 4, username: 'Bob' });
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     await gateway.action(socket, { type: 'end_phase' });
     expect(emit).toHaveBeenCalledWith('puzzle:error', { message: 'Boum' });
   });
@@ -93,17 +110,17 @@ describe('PuzzleGateway', () => {
       throw new Error('Aucun défi en cours.');
     });
     const { socket, emit } = client({ sub: 4, username: 'Bob' });
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     await gateway.restart(socket);
     expect(emit).toHaveBeenCalledWith('puzzle:error', {
       message: 'Aucun défi en cours.',
     });
   });
 
-  it('déconnexion : prévient la session', () => {
+  it('déconnexion : prévient la session', async () => {
     const { gateway, sessions, client } = setup();
     const { socket } = client({ sub: 4, username: 'Bob' });
-    gateway.handleConnection(socket);
+    await gateway.handleConnection(socket);
     gateway.handleDisconnect(socket);
     expect(sessions.disconnect).toHaveBeenCalledWith(4, 'sock');
   });

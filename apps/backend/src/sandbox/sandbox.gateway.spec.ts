@@ -2,6 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 import { PuzzleObjectiveType } from '@pipou/shared';
 import { JwtService } from '@nestjs/jwt';
 import type { ConfigService } from '@nestjs/config';
+import type { DeletedUsersCache } from '../users/deleted-users.cache';
 import { SandboxGateway } from './sandbox.gateway';
 import type { SandboxService } from './sandbox.service';
 import type { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
@@ -23,6 +24,7 @@ function setup() {
     jwt,
     config,
     puzzlesAdmin as unknown as PuzzlesAdminService,
+    { isDeleted: () => Promise.resolve(false) } as unknown as DeletedUsersCache,
   );
   const client = (payload?: object) => {
     const emit = jest.fn();
@@ -46,7 +48,7 @@ function setup() {
 }
 
 describe('SandboxGateway', () => {
-  it('refuse un joueur qui n’est pas admin', () => {
+  it('refuse un joueur qui n’est pas admin', async () => {
     const { gateway, sandbox, client } = setup();
     const {
       socket: c,
@@ -54,7 +56,7 @@ describe('SandboxGateway', () => {
       disconnect,
     } = client({ sub: 2, username: 'Bob', is_admin: false });
 
-    gateway.handleConnection(c);
+    await gateway.handleConnection(c);
 
     expect(emit).toHaveBeenCalledWith('sandbox:error', {
       message: 'Sandbox réservé aux admins',
@@ -63,16 +65,16 @@ describe('SandboxGateway', () => {
     expect(sandbox.resume).not.toHaveBeenCalled();
   });
 
-  it('refuse une connexion sans jeton', () => {
+  it('refuse une connexion sans jeton', async () => {
     const { gateway, client } = setup();
     const { socket: c, disconnect } = client();
 
-    gateway.handleConnection(c);
+    await gateway.handleConnection(c);
 
     expect(disconnect).toHaveBeenCalled();
   });
 
-  it('un admin retrouve son sandbox en cours', () => {
+  it('un admin retrouve son sandbox en cours', async () => {
     const { gateway, sandbox, client } = setup();
     const { socket: c, disconnect } = client({
       sub: 4,
@@ -80,7 +82,7 @@ describe('SandboxGateway', () => {
       is_admin: true,
     });
 
-    gateway.handleConnection(c);
+    await gateway.handleConnection(c);
 
     expect(disconnect).not.toHaveBeenCalled();
     expect(c.data).toMatchObject({

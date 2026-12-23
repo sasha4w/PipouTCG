@@ -1,5 +1,5 @@
 import { JwtService } from '@nestjs/jwt';
-import { readSocketUser } from './socket-auth';
+import { readLiveSocketUser, readSocketUser } from './socket-auth';
 
 const SECRET = 'secret-de-test-assez-long-pour-hs256';
 
@@ -44,5 +44,34 @@ describe('readSocketUser', () => {
   it('renvoie null sans cookie ou avec un jeton invalide', () => {
     expect(readSocketUser(undefined, jwt, SECRET)).toBeNull();
     expect(readSocketUser('token=pas-un-jwt', jwt, SECRET)).toBeNull();
+  });
+});
+
+describe('readLiveSocketUser', () => {
+  const jwt = new JwtService();
+  const token = jwt.sign({ sub: 9, username: 'zoe' }, { secret: SECRET });
+
+  it('renvoie l’utilisateur d’un compte actif', async () => {
+    const user = await readLiveSocketUser(undefined, jwt, SECRET, token, {
+      isDeleted: () => Promise.resolve(false),
+    });
+    expect(user).toEqual({ userId: 9, username: 'zoe', isAdmin: false });
+  });
+
+  it('renvoie null pour un compte supprimé', async () => {
+    const user = await readLiveSocketUser(undefined, jwt, SECRET, token, {
+      isDeleted: () => Promise.resolve(true),
+    });
+    expect(user).toBeNull();
+  });
+
+  it('renvoie null sans jeton, sans interroger le cache', async () => {
+    const isDeleted = jest.fn();
+    expect(
+      await readLiveSocketUser(undefined, jwt, SECRET, undefined, {
+        isDeleted,
+      }),
+    ).toBeNull();
+    expect(isDeleted).not.toHaveBeenCalled();
   });
 });

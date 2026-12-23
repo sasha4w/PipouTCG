@@ -3,6 +3,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { DeletedUsersCache } from './deleted-users.cache';
 
 import { User } from './user.entity';
 import { UserCard } from './user-card.entity';
@@ -14,7 +15,7 @@ import { UserBundle } from './user-bundle.entity';
     TypeOrmModule.forFeature([User, UserCard, UserBooster, UserBundle]),
   ],
   controllers: [UsersController],
-  providers: [UsersService],
-  exports: [UsersService],
+  providers: [UsersService, DeletedUsersCache],
+  exports: [UsersService, DeletedUsersCache],
 })
 export class UsersModule {}

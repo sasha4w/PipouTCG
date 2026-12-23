@@ -18,7 +18,8 @@ import type {
   SandboxSavePayload,
   SandboxSetupCommand,
 } from '@pipou/shared';
-import { readSocketUser } from '../fights/socket-auth';
+import { readLiveSocketUser } from '../fights/socket-auth';
+import { DeletedUsersCache } from '../users/deleted-users.cache';
 import { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import { SandboxService, type SandboxAdmin } from './sandbox.service';
 import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
@@ -40,14 +41,16 @@ export class SandboxGateway
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
     private readonly puzzlesAdmin: PuzzlesAdminService,
+    private readonly deletedUsers: DeletedUsersCache,
   ) {}
 
-  handleConnection(client: SandboxSocket): void {
-    const user = readSocketUser(
+  async handleConnection(client: SandboxSocket): Promise<void> {
+    const user = await readLiveSocketUser(
       client.handshake.headers.cookie,
       this.jwtService,
       this.configService.getOrThrow<string>('JWT_SECRET'),
       client.handshake.auth?.token,
+      this.deletedUsers,
     );
     if (!user?.isAdmin) {
       client.emit('sandbox:error', { message: 'Sandbox réservé aux admins' });
