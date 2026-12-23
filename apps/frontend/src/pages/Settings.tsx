@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { authService } from "../services/auth.service";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import SoundSettings from "../components/SoundSettings";
 import AnimationSettings from "../components/AnimationSettings";
 import Button from "../components/Button";
+import DeleteAccountDialog from "../features/account/DeleteAccountDialog";
+import { IconTrash } from "../components/Icons";
+import { apiErrorStatus } from "../utils/errors";
 import i18n from "../i18n";
 import "./Settings.css";
 
@@ -45,6 +48,18 @@ function Section({ label, children, defaultOpen = false }: SectionProps) {
 const Settings = () => {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const [deleting, setDeleting] = useState(false);
+  const deletion = useMutation({
+    mutationFn: (password: string) => authService.deleteAccount(password),
+    onSuccess: () => {
+      queryClient.clear();
+      window.location.href = "/login?deleted=1";
+    },
+  });
+  const deletionErrorStatus = deletion.isError
+    ? (apiErrorStatus(deletion.error) ?? 0)
+    : null;
+
   const handleLogout = async () => {
     try {
       // 1. On tente de prévenir le serveur (pour supprimer le cookie)
@@ -98,6 +113,30 @@ const Settings = () => {
       >
         {t("settings.logout")}
       </Button>
+
+      <div className="settings-section settings-danger">
+        <span className="settings-danger__label">{t("settings.danger_zone")}</span>
+        <Button
+          variant="danger-inverse"
+          fullWidth
+          onClick={() => {
+            deletion.reset();
+            setDeleting(true);
+          }}
+        >
+          <IconTrash size={18} color="currentColor" />
+          {t("settings.delete_account")}
+        </Button>
+      </div>
+
+      {deleting && (
+        <DeleteAccountDialog
+          pending={deletion.isPending}
+          errorStatus={deletionErrorStatus}
+          onConfirm={(password) => deletion.mutate(password)}
+          onCancel={() => setDeleting(false)}
+        />
+      )}
     </div>
   );
 };
