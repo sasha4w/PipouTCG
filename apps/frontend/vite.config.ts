@@ -67,6 +67,7 @@ export default defineConfig(({ mode }) => {
               urlPattern: apiUrlPattern,
               handler: "NetworkFirst",
               options: {
+                // Vidé à la suppression du compte : features/account/clearApiCache.ts
                 cacheName: "api-cache",
                 networkTimeoutSeconds: 10,
                 expiration: {

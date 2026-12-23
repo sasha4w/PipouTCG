@@ -6,6 +6,7 @@ import SoundSettings from "../components/SoundSettings";
 import AnimationSettings from "../components/AnimationSettings";
 import Button from "../components/Button";
 import DeleteAccountDialog from "../features/account/DeleteAccountDialog";
+import { clearApiCache } from "../features/account/clearApiCache";
 import { IconTrash } from "../components/Icons";
 import { apiErrorStatus } from "../utils/errors";
 import i18n from "../i18n";
@@ -51,8 +52,9 @@ const Settings = () => {
   const [deleting, setDeleting] = useState(false);
   const deletion = useMutation({
     mutationFn: (password: string) => authService.deleteAccount(password),
-    onSuccess: () => {
+    onSuccess: async () => {
       queryClient.clear();
+      await clearApiCache();
       window.location.href = "/login?deleted=1";
     },
   });
