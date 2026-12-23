@@ -1,5 +1,8 @@
-import { TransactionStatus } from '@pipou/shared';
-import { personalDataDeletes } from './personal-data';
+import { NotificationType, TransactionStatus } from '@pipou/shared';
+import {
+  personalDataDeletes,
+  soldNotificationsBuyerRename,
+} from './personal-data';
 
 describe('personalDataDeletes', () => {
   const statements = personalDataDeletes(7);
@@ -79,5 +82,24 @@ describe('personalDataDeletes', () => {
     for (const [sql, params] of statements) {
       expect(params).toHaveLength((sql.match(/\?/g) ?? []).length);
     }
+  });
+});
+
+describe('soldNotificationsBuyerRename', () => {
+  const [sql, params] = soldNotificationsBuyerRename(
+    'zoe',
+    'Joueur supprimé #7',
+  );
+
+  it('réécrit buyerUsername dans les notifications LISTING_SOLD de l’acheteur', () => {
+    expect(sql).toMatch(/^UPDATE `notification` SET `payload` = JSON_SET\(/);
+    expect(sql).toContain("'$.buyerUsername'");
+    expect(sql).toContain('`type` = ?');
+    expect(params).toEqual([
+      'Joueur supprimé #7',
+      NotificationType.LISTING_SOLD,
+      'zoe',
+    ]);
+    expect(params).toHaveLength((sql.match(/\?/g) ?? []).length);
   });
 });

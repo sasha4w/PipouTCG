@@ -1,4 +1,4 @@
-import { TransactionStatus } from '@pipou/shared';
+import { NotificationType, TransactionStatus } from '@pipou/shared';
 
 /**
  * Suppressions des données personnelles d'un compte, dans l'ordre des clés
@@ -52,5 +52,20 @@ export function personalDataDeletes(
       'DELETE FROM `game_record` WHERE `player1_id` = ? AND `player2_id` IS NULL',
       [userId],
     ],
+  ];
+}
+
+/**
+ * Les notifications « annonce vendue » des vendeurs gardent le pseudo de
+ * l'acheteur dans leur `payload` JSON : il y est remplacé par le pseudo
+ * anonymisé. Comparaison exacte (JSON_UNQUOTE renvoie une chaîne binaire).
+ */
+export function soldNotificationsBuyerRename(
+  username: string,
+  anonymizedName: string,
+): [string, unknown[]] {
+  return [
+    "UPDATE `notification` SET `payload` = JSON_SET(`payload`, '$.buyerUsername', ?) WHERE `type` = ? AND JSON_UNQUOTE(JSON_EXTRACT(`payload`, '$.buyerUsername')) = ?",
+    [anonymizedName, NotificationType.LISTING_SOLD, username],
   ];
 }

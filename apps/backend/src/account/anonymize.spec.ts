@@ -1,4 +1,4 @@
-import { anonymizedUser } from './anonymize';
+import { anonymizedUser, anonymizedUsername } from './anonymize';
 
 describe('anonymizedUser', () => {
   const now = new Date('2026-12-23T10:00:00Z');
@@ -47,5 +47,12 @@ describe('anonymizedUser', () => {
       starterClaimedAt: null,
       lastQuestRerollAt: null,
     });
+  });
+});
+
+describe('anonymizedUsername', () => {
+  it('est le pseudo écrit sur la ligne anonymisée', () => {
+    expect(anonymizedUsername(42)).toBe('Joueur supprimé #42');
+    expect(anonymizedUser(42, 'h').username).toBe(anonymizedUsername(42));
   });
 });

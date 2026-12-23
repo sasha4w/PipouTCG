@@ -1,6 +1,11 @@
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
 import type { User } from '../users/user.entity';
 
+/** Pseudo affiché à la place de celui d'un compte supprimé. */
+export function anonymizedUsername(userId: number): string {
+  return `Joueur supprimé #${userId}`;
+}
+
 /**
  * Valeurs écrites sur la ligne `user` d'un compte supprimé. La ligne reste,
  * pour que matchs JcJ et ventes conclues gardent un adversaire ou un vendeur.
@@ -13,7 +18,7 @@ export function anonymizedUser(
   now: Date = new Date(),
 ): QueryDeepPartialEntity<User> {
   return {
-    username: `Joueur supprimé #${userId}`,
+    username: anonymizedUsername(userId),
     email: `deleted-${userId}@invalid`,
     password: unusablePasswordHash,
     is_admin: false,

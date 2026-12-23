@@ -1,13 +1,16 @@
 import {
   ConflictException,
   ForbiddenException,
-  NotFoundException,
+  Logger,
+  UnauthorizedException,
 } from '@nestjs/common';
+import { NotificationType } from '@pipou/shared';
 import * as bcrypt from 'bcrypt';
 import type { DataSource } from 'typeorm';
 import type { MailService } from '../auth/mail.service';
 import type { FightsService } from '../fights/fights.service';
 import type { DeletedUsersCache } from '../users/deleted-users.cache';
+import type { UserSockets } from '../users/user-sockets';
 import { User } from '../users/user.entity';
 import { AccountDeletionService } from './account-deletion.service';
 
@@ -30,11 +33,13 @@ describe('AccountDeletionService', () => {
   const fights = { isInGame: jest.fn(() => false), leaveQueue: jest.fn() };
   const cache = { markDeleted: jest.fn() };
   const mail = { sendAccountDeleted: jest.fn(() => Promise.resolve()) };
+  const userSockets = { disconnectUser: jest.fn() };
   const service = new AccountDeletionService(
     dataSource as unknown as DataSource,
     fights as unknown as FightsService,
     cache as unknown as DeletedUsersCache,
     mail as unknown as MailService,
+    userSockets as unknown as UserSockets,
   );
 
   beforeAll(async () => {
@@ -43,7 +48,12 @@ describe('AccountDeletionService', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    found = { id: 7, email: 'zoe@test.com', password: storedHash };
+    found = {
+      id: 7,
+      username: 'zoe',
+      email: 'zoe@test.com',
+      password: storedHash,
+    };
     fights.isInGame.mockReturnValue(false);
   });
 
@@ -53,10 +63,10 @@ describe('AccountDeletionService', () => {
     expect(qb.andWhere).toHaveBeenCalledWith('user.deletedAt IS NULL');
   });
 
-  it('compte introuvable ou déjà supprimé : 404, rien n’est touché', async () => {
+  it('compte introuvable ou déjà supprimé : 401, rien n’est touché', async () => {
     found = null;
     await expect(service.deleteAccount(7, 'x')).rejects.toBeInstanceOf(
-      NotFoundException,
+      UnauthorizedException,
     );
     expect(dataSource.transaction).not.toHaveBeenCalled();
   });
@@ -115,7 +125,33 @@ describe('AccountDeletionService', () => {
     expect(mail.sendAccountDeleted).toHaveBeenCalledWith('zoe@test.com');
   });
 
+  it('après le commit, ferme les sockets ouverts du joueur (autres onglets)', async () => {
+    await service.deleteAccount(7, 'bon-mot-de-passe');
+    expect(userSockets.disconnectUser).toHaveBeenCalledWith(7);
+    expect(
+      userSockets.disconnectUser.mock.invocationCallOrder[0],
+    ).toBeGreaterThan(manager.update.mock.invocationCallOrder[0]);
+    expect(
+      userSockets.disconnectUser.mock.invocationCallOrder[0],
+    ).toBeGreaterThan(cache.markDeleted.mock.invocationCallOrder[0]);
+  });
+
+  it('renomme l’acheteur dans les notifications de vente des autres joueurs', async () => {
+    await service.deleteAccount(7, 'bon-mot-de-passe');
+    const rewrite = manager.query.mock.calls.find(
+      ([sql]: [string]) =>
+        sql.startsWith('UPDATE `notification`') && sql.includes('JSON_SET'),
+    ) as [string, unknown[]] | undefined;
+    expect(rewrite).toBeDefined();
+    expect(rewrite![1]).toEqual([
+      'Joueur supprimé #7',
+      NotificationType.LISTING_SOLD,
+      'zoe',
+    ]);
+  });
+
   it('un échec de l’email ne fait pas échouer la suppression', async () => {
+    jest.spyOn(Logger.prototype, 'error').mockImplementationOnce(() => {});
     mail.sendAccountDeleted.mockRejectedValueOnce(new Error('réseau'));
     await expect(
       service.deleteAccount(7, 'bon-mot-de-passe'),
@@ -128,6 +164,7 @@ describe('AccountDeletionService', () => {
       'FK',
     );
     expect(cache.markDeleted).not.toHaveBeenCalled();
+    expect(userSockets.disconnectUser).not.toHaveBeenCalled();
     expect(mail.sendAccountDeleted).not.toHaveBeenCalled();
   });
 });

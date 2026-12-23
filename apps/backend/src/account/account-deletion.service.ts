@@ -3,7 +3,7 @@ import {
   ForbiddenException,
   Injectable,
   Logger,
-  NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
@@ -11,9 +11,13 @@ import { DataSource } from 'typeorm';
 import { MailService } from '../auth/mail.service';
 import { FightsService } from '../fights/fights.service';
 import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { UserSockets } from '../users/user-sockets';
 import { User } from '../users/user.entity';
-import { anonymizedUser } from './anonymize';
-import { personalDataDeletes } from './personal-data';
+import { anonymizedUser, anonymizedUsername } from './anonymize';
+import {
+  personalDataDeletes,
+  soldNotificationsBuyerRename,
+} from './personal-data';
 
 const BCRYPT_ROUNDS = process.env.NODE_ENV === 'test' ? 1 : 10;
 
@@ -26,6 +30,7 @@ export class AccountDeletionService {
     private readonly fights: FightsService,
     private readonly deletedUsers: DeletedUsersCache,
     private readonly mail: MailService,
+    private readonly userSockets: UserSockets,
   ) {}
 
   /**
@@ -40,7 +45,7 @@ export class AccountDeletionService {
       .where('user.id = :id', { id: userId })
       .andWhere('user.deletedAt IS NULL')
       .getOne();
-    if (!user) throw new NotFoundException('Compte introuvable');
+    if (!user) throw new UnauthorizedException('Compte introuvable');
 
     if (!(await bcrypt.compare(password, user.password))) {
       throw new ForbiddenException('Mot de passe incorrect');
@@ -57,13 +62,19 @@ export class AccountDeletionService {
       BCRYPT_ROUNDS,
     );
     await this.dataSource.transaction(async (manager) => {
-      for (const [sql, params] of personalDataDeletes(userId)) {
+      for (const [sql, params] of [
+        ...personalDataDeletes(userId),
+        soldNotificationsBuyerRename(user.username, anonymizedUsername(userId)),
+      ]) {
         await manager.query(sql, params);
       }
       await manager.update(User, userId, anonymizedUser(userId, unusableHash));
     });
 
     this.deletedUsers.markDeleted(userId);
+    // Autres onglets ou appareils : leurs sockets gardent l'identité lue au
+    // handshake et pourraient relancer une partie sur le compte anonymisé.
+    this.userSockets.disconnectUser(userId);
     this.fights.leaveQueue(userId);
     try {
       await this.mail.sendAccountDeleted(user.email);
