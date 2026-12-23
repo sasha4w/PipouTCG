@@ -131,10 +131,16 @@ export default function SandboxPage() {
       showToast("💾 Scénario sauvegardé");
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.sandbox.scenarios });
     });
-    socket.on("sandbox:error", ({ message }) => {
+    const onServerError = (message: string) => {
       setLoadingScenario(false);
       setSavePuzzlePending(false);
       showToast(message, "err");
+    };
+    socket.on("sandbox:error", ({ message }) => onServerError(message));
+    // Handshake refusé par le serveur (non-admin, jeton invalide, compte
+    // supprimé) : socket.active passe à false, pas de reconnexion.
+    socket.on("connect_error", (err) => {
+      if (!socket.active) onServerError(err.message);
     });
 
     return () => {

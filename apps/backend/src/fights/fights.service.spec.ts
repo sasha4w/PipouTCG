@@ -43,6 +43,13 @@ describe('FightsService', () => {
   beforeEach(() => jest.useFakeTimers());
   afterEach(() => jest.useRealTimers());
 
+  it('isInGame : vrai pour les deux joueurs d’une partie adoptée', () => {
+    const { service, game } = setup();
+    expect(service.isInGame(game.player1.userId)).toBe(true);
+    expect(service.isInGame(game.player2.userId)).toBe(true);
+    expect(service.isInGame(987654)).toBe(false);
+  });
+
   it("refuse les actions d'un utilisateur étranger au match", async () => {
     const { service, server, game } = setup();
     const before = JSON.stringify(game);

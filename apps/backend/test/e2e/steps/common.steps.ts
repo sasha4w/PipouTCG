@@ -164,7 +164,7 @@ When(
 );
 
 When(
-  /^j'envoie une requête (POST|PUT|PATCH) authentifiée sur "([^"]*)" avec le body:$/,
+  /^j'envoie une requête (POST|PUT|PATCH|DELETE) authentifiée sur "([^"]*)" avec le body:$/,
   async function (this: ApiWorld, verb: string, path: string, body: string) {
     await this.send(
       methodOf(verb),
@@ -228,6 +228,24 @@ Then(
     const { id } = this.bodyObject();
     expect(typeof id, `Pas d'id numérique dans la réponse`).toBe('number');
     this.createdIds[key] = id as number;
+  },
+);
+
+Then(
+  'la réponse contient le texte {string}',
+  function (this: ApiWorld, text: string) {
+    expect(JSON.stringify(this.responseBody)).toContain(
+      resolvePath(text, this.createdIds),
+    );
+  },
+);
+
+Then(
+  'la réponse ne contient pas le texte {string}',
+  function (this: ApiWorld, text: string) {
+    expect(JSON.stringify(this.responseBody)).not.toContain(
+      resolvePath(text, this.createdIds),
+    );
   },
 );
 

@@ -1,7 +1,7 @@
 import type { DefaultEventsMap, Server, Socket } from 'socket.io';
 import type { SandboxClientEvents, SandboxServerEvents } from '@pipou/shared';
 
-/** Renseigné par SandboxGateway.handleConnection (admins uniquement). */
+/** Renseigné par le middleware d'authentification (admins uniquement). */
 export interface SandboxSocketData {
   userId: number;
   username: string;

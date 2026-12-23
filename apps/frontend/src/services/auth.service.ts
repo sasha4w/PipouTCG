@@ -1,3 +1,4 @@
+import type { DeleteAccountRequest } from "@pipou/shared";
 import { api } from "../api/api";
 import { clearAuthToken, setAuthToken } from "../api/authToken";
 
@@ -24,6 +25,14 @@ export const authService = {
       clearAuthToken();
     }
   },
+
+  /** Le jeton local n'est effacé qu'après une suppression réussie. */
+  async deleteAccount(password: string) {
+    const body: DeleteAccountRequest = { password };
+    await api.delete("/users/me", { data: body });
+    clearAuthToken();
+  },
+
   async checkAuth() {
     try {
       const res = await api.get("/auth/me");

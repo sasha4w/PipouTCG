@@ -43,6 +43,11 @@ export interface ResetPasswordRequest {
   newPassword: string;
 }
 
+export interface DeleteAccountRequest {
+  /** Mot de passe actuel : confirme que c'est bien le titulaire qui supprime. */
+  password: string;
+}
+
 // ─── Cards & sets ─────────────────────────────────────────────────────────────
 
 export interface CreateCardRequest {

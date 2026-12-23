@@ -6,6 +6,7 @@ import {
   MessageBody,
   OnGatewayConnection,
   OnGatewayDisconnect,
+  OnGatewayInit,
 } from '@nestjs/websockets';
 import type {
   AdventureStartPayload,
@@ -27,7 +28,9 @@ import type {
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { FightsService } from './fights.service';
-import { readSocketUser } from './socket-auth';
+import { socketAuthMiddleware } from './socket-auth';
+import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { UserSockets, userRoom } from '../users/user-sockets';
 import type { FightServer, FightSocket } from './fight-socket.types';
 
 @WebSocketGateway({
@@ -37,35 +40,39 @@ import type { FightServer, FightSocket } from './fight-socket.types';
   },
   namespace: 'fight',
 })
-export class FightsGateway implements OnGatewayConnection, OnGatewayDisconnect {
+export class FightsGateway
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
+{
   @WebSocketServer() server!: FightServer;
 
   constructor(
     private readonly fightsService: FightsService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    private readonly deletedUsers: DeletedUsersCache,
+    private readonly userSockets: UserSockets,
   ) {}
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
-  handleConnection(client: FightSocket): void {
-    const user = readSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
+  afterInit(server: FightServer): void {
+    server.use(
+      socketAuthMiddleware(
+        this.jwtService,
+        this.configService,
+        this.deletedUsers,
+        { rejectMessage: 'Authentification invalide' },
+      ),
     );
-    if (!user) {
-      console.error('WS auth error: jeton absent ou invalide');
-      client.emit('fight:error', { message: 'Authentification invalide' });
-      client.disconnect();
-      return;
-    }
-    client.data.userId = user.userId;
-    client.data.username = user.username;
-    client.data.isAdmin = user.isAdmin;
+    this.userSockets.register(server);
+  }
 
-    const resumed = this.fightsService.reconnect(user.userId, client.id);
+  /** Identité déjà posée par le middleware d'authentification (afterInit). */
+  handleConnection(client: FightSocket): void {
+    const { userId } = client.data;
+    void client.join(userRoom(userId));
+
+    const resumed = this.fightsService.reconnect(userId, client.id);
     if (resumed) {
       client.emit('fight:resumed', {
         matchId: resumed.matchId,

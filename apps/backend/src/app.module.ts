@@ -8,6 +8,7 @@ import { AppService } from './app.service';
 
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
+import { AccountModule } from './account/account.module';
 import { CardSetsModule } from './card-sets/card-sets.module';
 import { ImagesModule } from './images/images.module';
 import { CardsModule } from './cards/cards.module';
@@ -74,6 +75,7 @@ import { shouldSynchronize } from './database/synchronize';
 
     UsersModule,
     AuthModule,
+    AccountModule,
     CardSetsModule,
     CardsModule,
     QuestModule,

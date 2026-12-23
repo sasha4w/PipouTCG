@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 import type { AuthUser, JwtPayload } from './auth-user';
 import { sseTicketSecret } from './sse-ticket';
+import { DeletedUsersCache } from '../users/deleted-users.cache';
 
 interface ExtractedToken {
   token: string | null;
@@ -31,7 +32,10 @@ function extractToken(req: Request): ExtractedToken {
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly configService: ConfigService) {
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly deletedUsers: DeletedUsersCache,
+  ) {
     const secret = configService.getOrThrow<string>('JWT_SECRET');
     const ticketSecret = sseTicketSecret(secret);
     super({
@@ -42,7 +46,10 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  validate(payload: JwtPayload): AuthUser {
+  async validate(payload: JwtPayload): Promise<AuthUser> {
+    if (await this.deletedUsers.isDeleted(payload.sub)) {
+      throw new UnauthorizedException('Compte supprimé');
+    }
     return {
       userId: payload.sub,
       isAdmin: payload.is_admin,
