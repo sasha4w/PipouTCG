@@ -13,6 +13,27 @@ Feature: Marketplace et transactions
     Then le statut de réponse est 200
     And la réponse contient un champ "data"
 
+  Scenario: Les offres n'exposent pas les données privées des vendeurs
+    When j'envoie une requête POST authentifiée sur "/boosters/{cheapBoosterId}/buy"
+    Then le statut de réponse est 201
+    When j'envoie une requête POST authentifiée sur "/transactions/listing" avec le body:
+      """
+      {
+        "productType": "BOOSTER",
+        "productId": {cheapBoosterId},
+        "quantity": 1,
+        "unitPrice": 50
+      }
+      """
+    Then le statut de réponse est 201
+    Given je suis connecté en tant qu'admin
+    When j'envoie une requête GET authentifiée sur "/transactions/offers"
+    Then le statut de réponse est 200
+    And la réponse contient un champ "data.0.seller.username"
+    And la réponse ne contient nulle part de champ "password"
+    And la réponse ne contient nulle part de champ "email"
+    And la réponse ne contient nulle part de champ "resetTokenHash"
+
   Scenario: Un admin peut lister toutes les annonces
     Given je suis connecté en tant qu'admin
     When j'envoie une requête GET authentifiée sur "/transactions"
