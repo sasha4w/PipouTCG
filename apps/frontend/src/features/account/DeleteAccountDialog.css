@@ -3,8 +3,6 @@
   flex-direction: column;
   gap: 0.75rem;
   padding: 0 1.1rem 1.1rem;
-  font-family: "Comfortaa", system-ui, sans-serif;
-  color: #3d1020;
 }
 
 .delete-account__intro,
@@ -30,7 +28,7 @@
   gap: 0.4rem;
   margin: 0;
   font-weight: 700;
-  color: #b3261e;
+  color: #ff9d94;
 }
 
 .delete-account__field {
@@ -47,17 +45,18 @@
   padding: 0.65rem 0.8rem;
   border-radius: 12px;
   border: 1.5px solid rgba(61, 16, 32, 0.2);
+  color: #3d1020;
 }
 
 .delete-account__field input:focus-visible {
-  outline: 2px solid #7a1c3b;
+  outline: 2px solid #eebc77;
   outline-offset: 1px;
 }
 
 .delete-account__error {
   margin: 0;
   font-size: 0.85rem;
-  color: #b3261e;
+  color: #ff9d94;
 }
 
 .delete-account__actions {

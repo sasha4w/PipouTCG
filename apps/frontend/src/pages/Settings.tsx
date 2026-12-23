@@ -117,7 +117,7 @@ const Settings = () => {
       <div className="settings-section settings-danger">
         <span className="settings-danger__label">{t("settings.danger_zone")}</span>
         <Button
-          variant="danger-inverse"
+          variant="danger"
           fullWidth
           onClick={() => {
             deletion.reset();
