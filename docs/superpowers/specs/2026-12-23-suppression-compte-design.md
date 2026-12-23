@@ -9,7 +9,7 @@ Le RGPD (art. 17, droit à l'effacement) impose qu'un joueur puisse supprimer so
 - **Anonymisation sur place** : la ligne `user` est conservée mais vidée de toute donnée personnelle ; les données propres au joueur sont supprimées. Les matchs et ventes terminées des autres joueurs pointent toujours vers cette ligne et affichent « Joueur supprimé #<id> ». Aucune clé étrangère n'est modifiée.
 - **Immédiat et irréversible** : pas de période de grâce.
 - **Confirmation par mot de passe** : le joueur retape son mot de passe.
-- **Refus pendant un match JcJ en cours** (`409`) : le joueur doit terminer ou abandonner sa partie d'abord.
+- **Refus pendant une partie en cours (JcJ, aventure ou tutoriel)** (`409`) : le joueur doit terminer ou abandonner sa partie d'abord.
 - **Email de confirmation** après suppression, à l'ancienne adresse. Son échec n'annule pas la suppression.
 - Seul le joueur lui-même peut supprimer son compte. Pas de suppression par un admin dans ce périmètre.
 
@@ -24,7 +24,7 @@ Le RGPD (art. 17, droit à l'effacement) impose qu'un joueur puisse supprimer so
 `DELETE /users/me`, corps `DeleteAccountRequest`.
 
 - `JwtAuthGuard` ; `@Throttle` 5 essais / 15 min (comme le login).
-- Mot de passe faux : `401`. Match JcJ en cours : `409`. Succès : `200 { deleted: true }` et cookie `token` effacé (mêmes options que `logout`).
+- Mot de passe faux : `403` (un `401` déclencherait la déconnexion automatique du front). Partie en cours (JcJ, aventure ou tutoriel) : `409`. Succès : `200 { deleted: true }` et cookie `token` effacé (mêmes options que `logout`).
 - Le joueur est retiré de la file de matchmaking (`fightsService.leaveQueue`).
 
 ### Migration
@@ -36,8 +36,8 @@ Le RGPD (art. 17, droit à l'effacement) impose qu'un joueur puisse supprimer so
 Méthode `deleteAccount(userId, password)` :
 
 1. Charger l'utilisateur avec `password` et `email` explicitement (ces colonnes sont en `select: false` depuis la PR #45). Absent ou déjà supprimé : `401`.
-2. `bcrypt.compare` ; faux : `401`.
-3. Match JcJ actif pour ce joueur : `409`.
+2. `bcrypt.compare` ; faux : `403`.
+3. Partie en cours pour ce joueur (JcJ, aventure ou tutoriel ; tout passe par `FightsService.adopt` / `userToMatch`) : `409`.
 4. Dans **une transaction** :
 
 | Action | Tables |
@@ -58,7 +58,7 @@ Les suppressions passent par l'`EntityManager` de la transaction, enfants avant 
 
 - `DeletedUsersCache` (injectable) : `isDeleted(userId)` lit `user.deleted_at` et garde le résultat 5 minutes en mémoire ; `markDeleted(userId)` l'inscrit immédiatement.
 - `JwtStrategy.validate` devient asynchrone et lève `UnauthorizedException` si le compte est supprimé.
-- Même contrôle dans `readSocketUser` / `FightsGateway.handleConnection` : socket déconnecté.
+- Même contrôle dans `readLiveSocketUser`, utilisé par les gateways fights, puzzle et sandbox : socket déconnecté.
 - Limite assumée : une seule instance Render. Avec plusieurs instances, une autre instance accepterait encore le jeton jusqu'à 5 minutes.
 
 ### Exclusions
@@ -68,7 +68,7 @@ Les compteurs étant à zéro et `player_stats` supprimé, le compte n'apparaît
 ## Front
 
 - `Settings.tsx` : section « Zone de danger » sous la déconnexion, bouton rouge « Supprimer mon compte » avec icône SVG de `Icons.tsx`.
-- Modale `DeleteAccountDialog` : liste de ce qui est perdu (cartes, decks, or, progression), mention « irréversible », champ mot de passe, bouton de confirmation désactivé si vide, erreurs `401` (« Mot de passe incorrect ») et `409` (« Termine ou abandonne ta partie en cours »).
+- Modale `DeleteAccountDialog` : liste de ce qui est perdu (cartes, decks, or, progression), mention « irréversible », champ mot de passe, bouton de confirmation désactivé si vide, erreurs `403` (« Mot de passe incorrect ») et `409` (« Termine ou abandonne ta partie en cours »).
 - `authService.deleteAccount(password)` → `DELETE /users/me`.
 - Succès : `clearAuthToken()`, contexte d'auth remis à zéro, redirection `/login` avec message « Compte supprimé ».
 - Textes en `fr.json`, `en.json`, `ko.json`.
@@ -76,11 +76,11 @@ Les compteurs étant à zéro et `player_stats` supprimé, le compte n'apparaît
 ## Tests
 
 - **e2e** `account-deletion.feature` :
-  - mauvais mot de passe → `401` ;
+  - mauvais mot de passe → `403` ;
   - succès → `200` ; ensuite login → `401` ; ancien jeton sur `/users/me` → `401` ;
   - un acheteur d'une de ses ventes voit `Joueur supprimé #<id>` dans `/transactions/history` ;
   - ses cartes et decks n'existent plus (fixture SQL).
-- **Unitaires** : `AccountDeletionService` (mot de passe faux, `409` en match, anonymisation, suppression des annonces en attente uniquement, email après commit, échec d'email non bloquant) ; `DeletedUsersCache` ; `JwtStrategy` refuse un compte supprimé.
+- **Unitaires** : `AccountDeletionService` (mot de passe faux, `409` en partie, anonymisation, suppression des annonces en attente uniquement, email après commit, échec d'email non bloquant) ; `DeletedUsersCache` ; `JwtStrategy` refuse un compte supprimé.
 - **Front** : tests vitest de `DeleteAccountDialog` (bouton désactivé, erreurs, succès) ; capture Playwright de la section et de la modale.
 
 ## Hors périmètre
