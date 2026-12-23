@@ -213,6 +213,16 @@ Then(
 );
 
 Then(
+  'la réponse ne contient nulle part de champ {string}',
+  function (this: ApiWorld, field: string) {
+    const paths = findKeyPaths(this.responseBody, field);
+    expect(paths, `Champ "${field}" trouvé en : ${paths.join(', ')}`).toEqual(
+      [],
+    );
+  },
+);
+
+Then(
   "je sauvegarde l'id sous {string}",
   function (this: ApiWorld, key: string) {
     const { id } = this.bodyObject();
@@ -224,6 +234,15 @@ Then(
 // ─────────────────────────────────────────────
 // HELPERS
 // ─────────────────────────────────────────────
+
+/** Chemins (ex. `data.0.seller.email`) où la clé apparaît, à toute profondeur. */
+function findKeyPaths(value: unknown, key: string, at = ''): string[] {
+  if (value === null || typeof value !== 'object') return [];
+  return Object.entries(value).flatMap(([k, v]) => {
+    const path = at ? `${at}.${k}` : k;
+    return [...(k === key ? [path] : []), ...findKeyPaths(v, key, path)];
+  });
+}
 
 function resolvePath(path: string, ids: Record<string, number>): string {
   return path.replace(/\{(\w+)\}/g, (_, key: string) => {

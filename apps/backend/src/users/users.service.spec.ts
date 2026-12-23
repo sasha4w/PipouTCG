@@ -402,21 +402,50 @@ describe('UsersService', () => {
     });
   });
 
-  // ======= FIND BY RESET TOKEN =======
+  // ======= FIND BY EMAIL / RESET TOKEN =======
+  // Ces colonnes sont en `select: false` : la requête doit les demander.
+  function mockUserQb(result: unknown) {
+    const qb = {
+      addSelect: jest.fn().mockReturnThis(),
+      where: jest.fn().mockReturnThis(),
+      getOne: jest.fn().mockResolvedValue(result),
+    };
+    mockUserRepo.createQueryBuilder.mockReturnValue(qb);
+    return qb;
+  }
+
+  describe('findByEmail', () => {
+    it('should select password and email explicitly', async () => {
+      const fakeUser = { id: 1, email: 'a@b.c', password: 'hash' };
+      const qb = mockUserQb(fakeUser);
+
+      const result = await service.findByEmail('a@b.c');
+      expect(qb.addSelect).toHaveBeenCalledWith([
+        'user.password',
+        'user.email',
+      ]);
+      expect(qb.where).toHaveBeenCalledWith('user.email = :email', {
+        email: 'a@b.c',
+      });
+      expect(result).toEqual(fakeUser);
+    });
+  });
+
   describe('findByResetToken', () => {
-    it('should look the user up by the token hash', async () => {
-      const fakeUser = { id: 1, resetTokenHash: sha256('uuid-token') };
-      mockUserRepo.findOneBy.mockResolvedValue(fakeUser);
+    it('should look the user up by the token hash, with its expiry', async () => {
+      const fakeUser = { id: 1, resetTokenExpiry: new Date() };
+      const qb = mockUserQb(fakeUser);
 
       const result = await service.findByResetToken('uuid-token');
-      expect(mockUserRepo.findOneBy).toHaveBeenCalledWith({
-        resetTokenHash: sha256('uuid-token'),
+      expect(qb.addSelect).toHaveBeenCalledWith('user.resetTokenExpiry');
+      expect(qb.where).toHaveBeenCalledWith('user.resetTokenHash = :hash', {
+        hash: sha256('uuid-token'),
       });
       expect(result).toEqual(fakeUser);
     });
 
     it('should return null if token not found', async () => {
-      mockUserRepo.findOneBy.mockResolvedValue(null);
+      mockUserQb(null);
 
       const result = await service.findByResetToken('invalid-token');
       expect(result).toBeNull();

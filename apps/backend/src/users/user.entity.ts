@@ -15,19 +15,28 @@ export class User {
   @Column({ unique: true })
   username!: string;
 
-  @Column({ unique: true })
+  // Colonnes privées en `select: false` : jamais chargées par défaut, donc
+  // jamais renvoyées via une relation (vendeur, adversaire...). Les lire
+  // explicitement (`select` / `addSelect`) là où elles servent.
+  @Column({ unique: true, select: false })
   email!: string;
 
-  @Column()
+  @Column({ select: false })
   password!: string;
 
   @Column({ default: false })
   is_admin!: boolean;
 
-  @Column({ type: 'varchar', length: 64, nullable: true, default: null })
+  @Column({
+    type: 'varchar',
+    length: 64,
+    nullable: true,
+    default: null,
+    select: false,
+  })
   resetTokenHash!: string | null;
 
-  @Column({ type: 'timestamp', nullable: true, default: null })
+  @Column({ type: 'timestamp', nullable: true, default: null, select: false })
   resetTokenExpiry!: Date | null;
 
   /** Posé à la réclamation du starter deck ; null = pas encore réclamé. */

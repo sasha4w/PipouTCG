@@ -123,8 +123,13 @@ export class UsersService {
     return { ...user, dust: Number(user.dust), ...levelData };
   }
 
+  /** Avec `password` et `email` (`select: false`) : pour l'authentification. */
   async findByEmail(email: string) {
-    return this.userRepository.findOneBy({ email });
+    return this.userRepository
+      .createQueryBuilder('user')
+      .addSelect(['user.password', 'user.email'])
+      .where('user.email = :email', { email })
+      .getOne();
   }
 
   async findByUsername(username: string) {
@@ -147,9 +152,13 @@ export class UsersService {
   }
 
   async findByResetToken(token: string) {
-    return this.userRepository.findOneBy({
-      resetTokenHash: this.hashResetToken(token),
-    });
+    return this.userRepository
+      .createQueryBuilder('user')
+      .addSelect('user.resetTokenExpiry')
+      .where('user.resetTokenHash = :hash', {
+        hash: this.hashResetToken(token),
+      })
+      .getOne();
   }
 
   async updatePassword(userId: number, hashedPassword: string) {
