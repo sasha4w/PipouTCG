@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Resend } from 'resend';
 
+// Les adresses ne sont jamais journalisées : un log survit à la suppression
+// du compte (RGPD) et circule plus largement que la base.
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
@@ -13,7 +15,7 @@ export class MailService {
   async sendResetPassword(email: string, token: string) {
     if (!this.resend) {
       this.logger.warn(
-        `RESEND_API_KEY absente : email de réinitialisation non envoyé à ${email}`,
+        'RESEND_API_KEY absente : email de réinitialisation non envoyé',
       );
       return;
     }
@@ -50,7 +52,7 @@ export class MailService {
   async sendAccountDeleted(email: string): Promise<void> {
     if (!this.resend) {
       this.logger.warn(
-        `RESEND_API_KEY absente : confirmation de suppression non envoyée à ${email}`,
+        'RESEND_API_KEY absente : confirmation de suppression non envoyée',
       );
       return;
     }
@@ -68,7 +70,7 @@ export class MailService {
     });
     if (error) {
       this.logger.error(
-        `Envoi de la confirmation de suppression à ${email} échoué : ${error.message}`,
+        `Confirmation de suppression non envoyée (${error.name} ${error.statusCode ?? ''}): ${error.message}`,
       );
     }
   }

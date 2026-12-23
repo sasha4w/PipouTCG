@@ -62,6 +62,9 @@ describe('MailService', () => {
     expect(logError).toHaveBeenCalledWith(
       expect.not.stringContaining('tok-123'),
     );
+    expect(logError).toHaveBeenCalledWith(
+      expect.not.stringContaining('john@test.com'),
+    );
   });
 
   it('should start and skip sending when no key is configured', async () => {
@@ -75,6 +78,9 @@ describe('MailService', () => {
 
     expect(send).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(expect.not.stringContaining('tok-123'));
+    expect(warn).toHaveBeenCalledWith(
+      expect.not.stringContaining('john@test.com'),
+    );
   });
 
   it('envoie la confirmation de suppression de compte', async () => {
@@ -100,7 +106,10 @@ describe('MailService', () => {
       service.sendAccountDeleted('john@test.com'),
     ).resolves.toBeUndefined();
     expect(send).not.toHaveBeenCalled();
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(
+      expect.not.stringContaining('john@test.com'),
+    );
   });
 
   it('journalise une erreur Resend sans la propager', async () => {
@@ -112,6 +121,10 @@ describe('MailService', () => {
     await expect(
       service.sendAccountDeleted('john@test.com'),
     ).resolves.toBeUndefined();
-    expect(error).toHaveBeenCalled();
+    expect(error).toHaveBeenCalledTimes(1);
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('boom'));
+    expect(error).toHaveBeenCalledWith(
+      expect.not.stringContaining('john@test.com'),
+    );
   });
 });
