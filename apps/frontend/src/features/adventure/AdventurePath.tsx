@@ -23,7 +23,10 @@ export default function AdventurePath() {
   const { worldId } = useParams();
   const [searchParams] = useSearchParams();
   const { data: overview, isLoading, isError } = useAdventureOverview();
-  const [selectedId, setSelectedId] = useState<number | null>(null);
+  // ?opponent= ouvre directement la fiche d'une IA (parcours « Premiers pas »)
+  const [selectedId, setSelectedId] = useState<number | null>(
+    () => Number(searchParams.get("opponent")) || null,
+  );
   // Le deck choisi survit à un aller-retour par le combat (?deck=)
   const [deckId, setDeckId] = useState<number | null>(() => {
     const fromUrl = Number(searchParams.get("deck"));

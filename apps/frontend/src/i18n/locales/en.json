@@ -1483,6 +1483,30 @@
       "no_cards": "No card in this set."
     }
   },
+  "onboarding": {
+    "title": "First steps",
+    "skip": "Skip",
+    "done": "(done)",
+    "start_lesson": "Start lesson 1",
+    "first_fight": "First fight",
+    "step": {
+      "starter": {
+        "title": "Choose your deck",
+        "desc": "Three ready-to-play decks. You keep one, with extra gold.",
+        "action": "Claim Starter Deck"
+      },
+      "lesson": {
+        "title": "Finish lesson 1",
+        "desc": "The basics of a turn, guided step by step.",
+        "action": "Start lesson 1"
+      },
+      "fight": {
+        "title": "Win an Adventure fight",
+        "desc": "A first computer-controlled opponent, with a reward.",
+        "action": "First fight"
+      }
+    }
+  },
   "starter": {
     "title": "Choose your Starter Deck",
     "close": "Close",

@@ -1484,6 +1484,30 @@
       "no_cards": "Aucune carte dans ce set."
     }
   },
+  "onboarding": {
+    "title": "Premiers pas",
+    "skip": "Passer",
+    "done": "(fait)",
+    "start_lesson": "Commencer la leçon 1",
+    "first_fight": "Premier combat",
+    "step": {
+      "starter": {
+        "title": "Choisir ton deck",
+        "desc": "Trois decks prêts à jouer. Tu en gardes un, avec des golds en plus.",
+        "action": "Réclamer Starter Deck"
+      },
+      "lesson": {
+        "title": "Finir la leçon 1",
+        "desc": "Les bases d'un tour, guidées pas à pas.",
+        "action": "Commencer la leçon 1"
+      },
+      "fight": {
+        "title": "Gagner un combat d'Aventure",
+        "desc": "Un premier adversaire contrôlé par l'ordinateur, avec une récompense.",
+        "action": "Premier combat"
+      }
+    }
+  },
   "starter": {
     "title": "Choisis ton Starter Deck",
     "close": "Fermer",

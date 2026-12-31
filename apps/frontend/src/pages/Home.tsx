@@ -13,6 +13,8 @@ import OpeningQuickAccess from "../features/opening/OpeningQuickAccess";
 import { IconArrowRight, IconCards, IconSwords } from "../components/Icons";
 import StarterDeckButton from "../features/starter/StarterDeckButton";
 import TutorialEntry from "../features/tutorial/TutorialEntry";
+import OnboardingCard from "../features/onboarding/OnboardingCard";
+import { useOnboardingContext } from "../contexts/OnboardingContext";
 import { soundService } from "../services/sound.service";
 import { QUERY_KEYS } from "../utils/querykeys";
 import "./Home.css";
@@ -28,6 +30,7 @@ const Home = () => {
     null,
   );
   const queryClient = useQueryClient();
+  const onboarding = useOnboardingContext();
 
   const { data: profile } = useQuery({
     queryKey: QUERY_KEYS.myStats,
@@ -52,25 +55,33 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      <button
-        type="button"
-        className="home-play"
-        onClick={() => {
-          soundService.play("select");
-          navigate("/arena");
-        }}
-      >
-        <span className="home-play__icon">
-          <IconSwords size={24} />
-        </span>
-        <span className="home-glossary__text">
-          <span className="home-play__title">{t("nav.play")}</span>
-          <span className="home-play__subtitle">{t("nav.playSub")}</span>
-        </span>
-        <IconArrowRight size={18} />
-      </button>
-      <TutorialEntry />
-      <StarterDeckButton />
+      {onboarding.isPending ? (
+        <div className="onb onb--loading" aria-hidden="true" />
+      ) : onboarding.path ? (
+        <OnboardingCard path={onboarding.path} />
+      ) : (
+        <>
+          <button
+            type="button"
+            className="home-play"
+            onClick={() => {
+              soundService.play("select");
+              navigate("/arena");
+            }}
+          >
+            <span className="home-play__icon">
+              <IconSwords size={24} />
+            </span>
+            <span className="home-glossary__text">
+              <span className="home-play__title">{t("nav.play")}</span>
+              <span className="home-play__subtitle">{t("nav.playSub")}</span>
+            </span>
+            <IconArrowRight size={18} />
+          </button>
+          <TutorialEntry />
+          <StarterDeckButton />
+        </>
+      )}
       <DailyStreakWidget />
       <div className="home-divider" />
 

@@ -5,7 +5,7 @@ Suite à l'audit du parcours complet (création de compte jusqu'au duel, mobile 
 | Étape | Sujet | État |
 |---|---|---|
 | A | Inscription fiable, et trois bugs de parcours | Fait |
-| B | Première session guidée | À concevoir |
+| B | Première session guidée | Fait |
 | C | Accueil et navigation | À concevoir |
 | D | Duel | À concevoir |
 | E | Finitions (tailles, contrastes, traductions, Marché, compte) | Au fil de l'eau |
@@ -47,3 +47,37 @@ Le pseudo fait 3 à 20 caractères, espaces de début et de fin retirés. Ces li
 - **Limite par IP en production** : `trust proxy` n'est pas configuré dans l'API, et le nombre de proxys devant Render n'est pas confirmé. Plusieurs joueurs peuvent donc partager la même limite. À vérifier en production.
 - `api/api.ts` relance trois fois les erreurs 5xx, y compris pour les `POST`.
 - `ProtectedRoute.tsx` renvoie vers la connexion pour toute erreur, même un serveur indisponible.
+
+## Étape B : première session guidée
+
+Un nouveau joueur suit trois étapes : choisir son deck de départ, finir la leçon 1, gagner un combat d'Aventure. L'avancement vient des données du serveur, il est donc le même sur tous les appareils.
+
+| Avant | Maintenant |
+|---|---|
+| Accueil avec trois boutons concurrents (Jouer, Apprendre à jouer, deck de départ) | Une carte « Premiers pas » avec les trois étapes et un seul bouton, jusqu'à la fin du parcours |
+| Après le choix du deck : retour à l'accueil | Bouton « Commencer la leçon 1 » |
+| Après la leçon 1 : leçon suivante proposée | « Premier combat » en bouton principal, la leçon suivante reste proposée |
+| Premier combat : trouver l'Aventure, le monde, l'adversaire, puis le deck | La fiche du premier adversaire s'ouvre avec le deck déjà choisi |
+| La récompense du jour s'ouvre par-dessus le parcours | Elle ne s'ouvre plus seule pendant le parcours, mais reste à réclamer depuis l'accueil |
+
+### Règles
+
+- « Passer » masque la carte sur cet appareil et rend l'accueil normal.
+- Un joueur qui a déjà gagné un combat d'Aventure ne voit jamais la carte.
+- Une étape impossible est retirée du parcours (aucun deck de départ configuré, Aventure vide).
+- Si l'avancement ne se charge pas, l'accueil normal s'affiche.
+
+La logique est dans `apps/frontend/src/features/onboarding`. Le back n'a pas changé.
+
+### Vérifications
+
+- Typecheck, lint et build du front : OK.
+- Tests : 875 côté front, tous verts.
+- Navigateur (390×844), sur une base locale jetable avec trois decks de départ ajoutés pour l'essai : inscription, choix du deck, leçon 1 en entier, fiche du premier adversaire, début du combat, carte à l'étape 3, « Passer ».
+- Non vérifié dans le navigateur : la victoire du premier combat et la disparition de la carte qui suit. Ce cas est couvert par les tests unitaires.
+- Non lancé : les tests e2e Cucumber.
+
+### Points connus
+
+- « Passer » n'est pas enregistré côté serveur : la carte réapparaît sur un autre appareil tant que le parcours n'est pas fini.
+- Après « Passer », la récompense du jour ne s'ouvre d'elle-même qu'au prochain chargement de l'application.

@@ -8,6 +8,8 @@ import Loading from "../../components/Loading";
 import { IconArrowLeft, IconScroll } from "../../components/Icons";
 import { userService } from "../../services/user.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
+import { useOnboardingContext } from "../../contexts/OnboardingContext";
+import { isStepPending } from "../onboarding/onboardingPath";
 import FightArena from "../fight/FightArena";
 import ConfirmActionSheet from "../fight/ConfirmActionSheet";
 import FightToast from "../fight/FightToast";
@@ -119,6 +121,11 @@ function TutorialFight({ userId, lessonId }: Props) {
   const askQuit = () => setConfirmingQuit(true);
 
   const next = nextLesson(lessonId);
+  // Sans starter, le joueur n'a pas de deck : pas encore de premier combat.
+  const { path } = useOnboardingContext();
+  const firstFightUrl = isStepPending(path, "starter")
+    ? null
+    : (path?.firstFightUrl ?? null);
   const step = gameState?.tutorial;
 
   return (
@@ -130,6 +137,9 @@ function TutorialFight({ userId, lessonId }: Props) {
           result={gameOver.tutorial ?? null}
           hasNext={next !== null}
           onNext={() => next && navigate(lessonPath(next), { replace: true })}
+          onFirstFight={
+            firstFightUrl ? () => navigate(firstFightUrl) : undefined
+          }
           onReplay={replay}
           onBack={backToLessons}
         />
