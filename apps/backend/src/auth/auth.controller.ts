@@ -24,7 +24,7 @@ const isTest = process.env.NODE_ENV === 'test';
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Throttle({ default: { ttl: 60000, limit: isTest ? 999999 : 1 } })
+  @Throttle({ default: { ttl: 60000, limit: isTest ? 999999 : 5 } })
   @Post('register')
   register(@Body() dto: RegisterDto) {
     return this.authService.register(dto);

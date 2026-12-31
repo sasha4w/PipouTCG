@@ -138,6 +138,14 @@ describe("AdventureFight", () => {
     expect(fake.emit).not.toHaveBeenCalledWith("adventure:start", expect.objectContaining({ opponentId: 9 }));
     // nouvelle IA, sans deck : la partie reprise arrive par sa propre connexion
     expect(screen.getByText("Choisis d'abord un deck sur la fiche de l'IA.")).toBeInTheDocument();
+    // et l'écran dit pourquoi il s'est ouvert à la place de l'autre
+    expect(screen.getByText(/Tu avais déjà une partie en cours/)).toBeInTheDocument();
+  });
+
+  it("aucune explication de reprise quand on arrive directement", () => {
+    renderFight();
+    serverSends("fight:resumed", { matchId: 3, opponentName: "Capitaine Griffe", adventureOpponentId: 4 });
+    expect(screen.queryByText(/Tu avais déjà une partie en cours/)).not.toBeInTheDocument();
   });
 
   it("affiche le butin en fin de partie et rafraîchit les données", () => {

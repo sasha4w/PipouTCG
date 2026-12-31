@@ -8,6 +8,11 @@ import { JwtService } from '@nestjs/jwt';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import * as bcrypt from 'bcrypt';
 import { v4 as uuidv4 } from 'uuid';
+import type {
+  RegisterConflictField,
+  RegisterConflictResponse,
+} from '@pipou/shared';
+import { isDuplicateEntry } from '../common/duplicate-entry';
 import { UsersService } from '../users/users.service';
 import { QuestService } from '../quests/quests.service';
 import { MailService } from './mail.service';
@@ -73,20 +78,46 @@ export class AuthService {
   }
 
   async register(dto: RegisterDto) {
-    const existing = await this.usersService.findByEmail(dto.email);
-    if (existing) throw new ConflictException('Email déjà utilisé');
+    const taken = await this.findTakenField(dto);
+    if (taken) throw this.registerConflict(taken);
 
     const rounds = process.env.NODE_ENV === 'test' ? 1 : 10;
     const hash = await bcrypt.hash(dto.password, rounds);
 
-    const user = await this.usersService.create({
-      username: dto.username,
-      email: dto.email,
-      password: hash,
-    });
+    const user = await this.usersService
+      .create({
+        username: dto.username,
+        email: dto.email,
+        password: hash,
+      })
+      .catch(async (err: unknown) => {
+        // Même pseudo ou email pris entre la vérification et l'enregistrement
+        if (!isDuplicateEntry(err)) throw err;
+        throw this.registerConflict(
+          (await this.findTakenField(dto)) ?? 'username',
+        );
+      });
     this.eventEmitter.emit('user.registered', { userId: user.id });
     const { password, resetTokenHash, resetTokenExpiry, ...result } = user;
     return result;
+  }
+
+  private async findTakenField(
+    dto: RegisterDto,
+  ): Promise<RegisterConflictField | null> {
+    if (await this.usersService.findByEmail(dto.email)) return 'email';
+    if (await this.usersService.findByUsername(dto.username)) return 'username';
+    return null;
+  }
+
+  private registerConflict(field: RegisterConflictField) {
+    const body: RegisterConflictResponse = {
+      statusCode: 409,
+      error: 'Conflict',
+      message: field === 'email' ? 'Email déjà utilisé' : 'Pseudo déjà utilisé',
+      field,
+    };
+    return new ConflictException(body);
   }
 
   async forgotPassword(dto: ForgotPasswordDto) {

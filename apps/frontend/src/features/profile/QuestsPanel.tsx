@@ -139,6 +139,7 @@ export default function QuestsPanel({ initialTab }: QuestsPanelProps = {}) {
       await questService.claimAllRewards();
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.quests });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.profile });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats });
     } finally {
       setIsClaimingAll(false);
     }

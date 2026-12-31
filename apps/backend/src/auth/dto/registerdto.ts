@@ -1,13 +1,26 @@
-import { IsEmail, IsString, MinLength } from 'class-validator';
-import type { RegisterRequest } from '@pipou/shared';
+import { IsEmail, IsString, Length, MinLength } from 'class-validator';
+import { Transform } from 'class-transformer';
+import {
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+  type RegisterRequest,
+} from '@pipou/shared';
+
+const trim = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? value.trim() : value;
 
 export class RegisterDto implements RegisterRequest {
+  @Transform(trim)
   @IsString()
+  @Length(USERNAME_MIN_LENGTH, USERNAME_MAX_LENGTH)
   username!: string;
 
+  @Transform(trim)
   @IsEmail()
   email!: string;
 
-  @MinLength(6)
+  @IsString()
+  @MinLength(PASSWORD_MIN_LENGTH)
   password!: string;
 }

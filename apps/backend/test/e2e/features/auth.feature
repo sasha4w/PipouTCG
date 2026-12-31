@@ -9,7 +9,7 @@ Feature: Authentification
     When j'envoie une requête POST sur "/auth/register" avec le body:
       """
       {
-        "username": "testuser_auth_{runId}",
+        "username": "auth_{runId}",
         "email": "testauth_{runId}@example.com",
         "password": "Password123!"
       }
@@ -30,6 +30,19 @@ Feature: Authentification
       }
       """
     Then le statut de réponse est 409
+
+  Scenario: Inscription avec un pseudo déjà utilisé renvoie 409
+    Given un utilisateur "pseudopris@example.com" avec le mot de passe "Password123!" existe
+    When j'envoie une requête POST sur "/auth/register" avec le body:
+      """
+      {
+        "username": "pseudopris",
+        "email": "autre_{runId}@example.com",
+        "password": "Password123!"
+      }
+      """
+    Then le statut de réponse est 409
+    And la réponse contient un champ "field"
 
   Scenario: Inscription avec un body invalide renvoie 400
     When j'envoie une requête POST sur "/auth/register" avec le body:

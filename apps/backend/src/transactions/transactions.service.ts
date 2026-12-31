@@ -34,8 +34,10 @@ const saleOrder = (sort: SaleSort) =>
     : { updatedAt: 'DESC' as const };
 
 /** Verrou de collection : seules les UserCard en ont un (0 pour boosters et bundles). */
-const lockedOf = (item: { lockedQuantity?: number }): number =>
-  item.lockedQuantity ?? 0;
+const lockedOf = (item: {
+  quantity: number;
+  lockedQuantity?: number;
+}): number => item.lockedQuantity ?? 0;
 
 /** Ramène le verrou sous la quantité quand celle-ci vient de diminuer. */
 const clampLock = (item: { quantity: number; lockedQuantity?: number }) => {

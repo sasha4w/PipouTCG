@@ -200,6 +200,18 @@ export function apiErrorMessage(error: unknown): string | undefined {
     : undefined;
 }
 
+/**
+ * Champ visé par l'erreur, quand l'API le précise (`field` dans la réponse, ex.
+ * le 409 de l'inscription). undefined sinon.
+ */
+export function apiErrorField(error: unknown): string | undefined {
+  const parsed = error instanceof AppError ? error : parseApiError(error);
+  const original = parsed.context.originalError as
+    { response?: { data?: { field?: unknown } } } | undefined;
+  const field = original?.response?.data?.field;
+  return typeof field === "string" ? field : undefined;
+}
+
 /** Statut HTTP d'une erreur d'API (AppError ou erreur axios brute). */
 export function apiErrorStatus(error: unknown): number | undefined {
   const parsed = error instanceof AppError ? error : parseApiError(error);

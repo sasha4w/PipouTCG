@@ -182,6 +182,7 @@ describe("PuzzlePlay", () => {
     for (const key of [
       QUERY_KEYS.puzzleToday,
       QUERY_KEYS.profile,
+      QUERY_KEYS.myStats,
       QUERY_KEYS.inventory,
       QUERY_KEYS.quests,
       QUERY_KEYS.achievements,

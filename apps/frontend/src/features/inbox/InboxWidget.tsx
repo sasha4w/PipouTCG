@@ -62,6 +62,7 @@ export default function InboxWidget() {
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.notifications.all });
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.quests });
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.profile });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats });
   };
 
   const handleClaim = (userQuestId: number) => {

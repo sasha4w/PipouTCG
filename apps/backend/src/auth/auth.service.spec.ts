@@ -22,6 +22,7 @@ jest.mock('uuid', () => ({ v4: jest.fn().mockReturnValue('mock-uuid-token') }));
 
 const mockUsersService = {
   findByEmail: jest.fn(),
+  findByUsername: jest.fn().mockResolvedValue(null),
   findByResetToken: jest.fn(),
   create: jest.fn(),
   saveResetToken: jest.fn(),
@@ -209,6 +210,45 @@ describe('AuthService', () => {
           password: '123456',
         }),
       ).rejects.toThrow(ConflictException);
+    });
+
+    const dto = {
+      username: 'john',
+      email: 'john@test.com',
+      password: '123456',
+    };
+
+    it('indique le champ déjà pris dans la réponse 409', async () => {
+      mockUsersService.findByEmail.mockResolvedValue({ id: 1 });
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'email' },
+      });
+
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.findByUsername.mockResolvedValueOnce({ id: 2 });
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'username' },
+      });
+      expect(mockUsersService.create).not.toHaveBeenCalled();
+    });
+
+    it('répond 409 si le pseudo est pris pendant l’inscription', async () => {
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.findByUsername
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ id: 2 });
+      mockUsersService.create.mockRejectedValueOnce(
+        Object.assign(new Error('dup'), { code: 'ER_DUP_ENTRY' }),
+      );
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'username' },
+      });
+    });
+
+    it('laisse passer les autres erreurs SQL', async () => {
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.create.mockRejectedValueOnce(new Error('boom'));
+      await expect(service.register(dto)).rejects.toThrow('boom');
     });
   });
 

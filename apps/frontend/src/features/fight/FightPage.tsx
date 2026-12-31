@@ -18,6 +18,8 @@ import MatchHistory from "./MatchHistory";
 import FightRules from "./FightRules";
 import FightArena from "./FightArena";
 import ConfirmActionSheet from "./ConfirmActionSheet";
+import FightToast from "./FightToast";
+import { RESUME_REDIRECT } from "./resumeRedirect";
 import { useBoardControls } from "./useBoardControls";
 import { useFightConnection } from "./useFightConnection";
 import { pvpResumeTarget } from "../adventure/adventureView";
@@ -85,7 +87,7 @@ export default function FightPage({
     // Partie contre une IA retrouvée : elle se joue sur l'écran d'aventure.
     onResumed: (payload) => {
       const target = pvpResumeTarget(payload);
-      if (target) navigate(target, { replace: true });
+      if (target) navigate(target, RESUME_REDIRECT);
     },
     onGameOver: (payload) => {
       setRanked(payload.ranked ?? null);
@@ -120,9 +122,7 @@ export default function FightPage({
 
   return (
     <div className="fp-root">
-      {toast && (
-        <div className={`fp-toast fp-toast--${toast.type}`}>{toast.msg}</div>
-      )}
+      <FightToast toast={toast} />
 
       {/* Pas d'onglets pendant un combat : l'écran est réservé au plateau */}
       {status !== "playing" && (

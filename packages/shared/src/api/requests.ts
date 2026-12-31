@@ -34,6 +34,22 @@ export interface RegisterRequest {
   password: string;
 }
 
+/** Règles d'inscription, vérifiées par le formulaire et par l'API. */
+export const USERNAME_MIN_LENGTH = 3;
+export const USERNAME_MAX_LENGTH = 20;
+export const PASSWORD_MIN_LENGTH = 6;
+
+/** Champ déjà pris par un autre compte (réponse 409 de `/auth/register`). */
+export type RegisterConflictField = "email" | "username";
+
+/** Corps de la réponse 409 de `/auth/register`. */
+export interface RegisterConflictResponse {
+  statusCode: 409;
+  error: "Conflict";
+  message: string;
+  field: RegisterConflictField;
+}
+
 export interface ForgotPasswordRequest {
   email: string;
 }

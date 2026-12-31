@@ -10,6 +10,8 @@ import { userService } from "../../services/user.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import FightArena from "../fight/FightArena";
 import ConfirmActionSheet from "../fight/ConfirmActionSheet";
+import FightToast from "../fight/FightToast";
+import { RESUME_REDIRECT } from "../fight/resumeRedirect";
 import { useBoardControls } from "../fight/useBoardControls";
 import { useFightConnection } from "../fight/useFightConnection";
 import AdventureResult from "./AdventureResult";
@@ -91,7 +93,7 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
           resumedDuringStartRef.current = true;
         }
         const target = resumeTarget(payload, opponentId);
-        if (target) navigate(target, { replace: true });
+        if (target) navigate(target, RESUME_REDIRECT);
       },
       onError: (message) => {
         const expectedRefusal =
@@ -175,7 +177,7 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
 
   return (
     <div className="fp-root adv-fight">
-      {toast && <div className={`fp-toast fp-toast--${toast.type}`}>{toast.msg}</div>}
+      <FightToast toast={toast} />
 
       {gameOver ? (
         <AdventureResult

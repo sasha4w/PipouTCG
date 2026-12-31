@@ -88,12 +88,13 @@ const ResetPassword = () => {
         </div>
         <div className="login-switch">
           <span className="login-switch__text">{t("login.remember_it")}</span>
-          <span
-            className="login-switch__link"
+          <button
+            type="button"
+            className="login-link"
             onClick={() => navigate("/login")}
           >
             {t("login.sign_in")}
-          </span>
+          </button>
         </div>
       </div>
     </div>

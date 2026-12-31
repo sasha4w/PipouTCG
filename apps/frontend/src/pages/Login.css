@@ -9,11 +9,10 @@
   width: 100%;
   background: #f5efe0;
   display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 2rem 1.25rem;
   position: relative;
-  overflow: hidden;
+  /* Petit écran : l'inscription dépasse la hauteur, on doit pouvoir défiler */
+  overflow: hidden auto;
   font-family: "Comfortaa", system-ui, sans-serif;
 }
 
@@ -53,6 +52,8 @@
 .login-card {
   position: relative;
   z-index: 1;
+  /* Centre la carte sans en couper le haut quand elle dépasse */
+  margin: auto;
   width: 100%;
   max-width: 360px;
   background: #fff;
@@ -93,9 +94,10 @@
 }
 .login-subtitle {
   font-size: 0.85rem;
-  color: #a08070;
+  color: #7a5c4d;
   margin: 0;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 /* ── Messages ── */
@@ -117,6 +119,10 @@
   background: rgba(80, 180, 120, 0.1);
   color: #2d7a50;
   border: 1px solid rgba(80, 180, 120, 0.25);
+}
+
+.login-message svg {
+  flex-shrink: 0;
 }
 
 /* ── Formulaire ── */
@@ -155,17 +161,42 @@
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
-.login-forgot-link {
-  font-size: 0.75rem;
+.login-hint {
+  font-size: 0.72rem;
   font-weight: 600;
-  color: #f27aaa;
+  color: #7a5c4d;
+}
+.login-field__error {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #b3264a;
+}
+
+/* Lien d'action (changer d'écran) : un vrai bouton, sans l'habillage */
+.login-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #7a1c3b;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.2s;
 }
-.login-forgot-link:hover {
+.login-link--sm {
+  font-size: 0.75rem;
+}
+.login-link:hover {
   color: #d74881;
+}
+.login-link:focus-visible {
+  outline: 2px solid #f27aaa;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ── Inputs ── */
@@ -190,6 +221,10 @@
 .login-input:focus {
   border-color: #f27aaa;
   box-shadow: 0 0 0 3px rgba(242, 122, 170, 0.15);
+}
+
+.login-input[aria-invalid="true"] {
+  border-color: #b3264a;
 }
 
 /* ── Afficher / masquer le mot de passe ── */
@@ -240,19 +275,17 @@
   flex-wrap: wrap;
 }
 .login-switch__text {
-  color: #a08070;
+  color: #7a5c4d;
   font-weight: 600;
 }
-.login-switch__link {
-  color: #f27aaa;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s;
-}
-.login-switch__link:hover {
-  color: #d74881;
+.login-signup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 1.25rem;
+  border-top: 1.5px solid rgba(61, 16, 32, 0.1);
+  font-size: 0.85rem;
 }
 .login-field--checkbox {
   flex-direction: row;

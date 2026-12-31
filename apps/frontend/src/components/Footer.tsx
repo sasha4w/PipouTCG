@@ -126,7 +126,7 @@ const NAV_ITEMS = [
 ];
 
 /** Écrans atteints depuis l'Arène : ils gardent son onglet allumé. */
-const ARENA_PATHS = ["/arena", "/fight", "/decks", "/adventure", "/tutorial"];
+const ARENA_PATHS = ["/arena", "/fight", "/decks", "/adventure", "/tutorial", "/puzzle"];
 
 export default function Footer() {
   const navigate = useNavigate();

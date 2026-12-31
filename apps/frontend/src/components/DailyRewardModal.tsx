@@ -106,6 +106,7 @@ export default function DailyRewardModal({ onClose, addToast }: DailyRewardModal
 
   const refreshQueries = () => {
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.profile });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats });
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.dailyRewardStatus });
   };
 

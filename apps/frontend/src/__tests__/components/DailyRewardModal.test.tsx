@@ -6,6 +6,7 @@ import type { DailyRewardStatus } from "@pipou/shared";
 import DailyRewardModal from "../../components/DailyRewardModal";
 import { dailyRewardService } from "../../services/dailyReward.service";
 import { userService } from "../../services/user.service";
+import { QUERY_KEYS } from "../../utils/querykeys";
 
 vi.mock("framer-motion", async (importOriginal) => ({
   ...(await importOriginal<typeof import("framer-motion")>()),
@@ -86,9 +87,12 @@ describe("DailyRewardModal", () => {
       streakLost: 20,
     });
     const client = renderModal(1000);
+    const invalidate = vi.spyOn(client, "invalidateQueries");
     await click(await screen.findByRole("button", { name: /réclamer/i }));
     expect(await screen.findByText("Série de 20 jours perdue")).toBeInTheDocument();
     expect(screen.getByText("+50")).toBeInTheDocument();
+    // l'accueil lit le gold dans myStats
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: QUERY_KEYS.myStats });
     await settled(client);
   });
 
