@@ -153,7 +153,9 @@ describe("FightBoard — évolution", () => {
     expect(zones[0]).toHaveClass("zr-zone--pulse-equipment");
     expect(zones[1]).not.toHaveClass("zr-zone--pulse-equipment");
     expect(
-      screen.getByText("Touche un de tes monstres pour évoluer"),
+      screen.getByText("Touche un de tes monstres pour évoluer", {
+        selector: ".sh-text",
+      }),
     ).toBeInTheDocument();
   });
 

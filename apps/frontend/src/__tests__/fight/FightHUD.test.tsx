@@ -47,9 +47,9 @@ function renderHud(over: Partial<ComponentProps<typeof FightHUD>> = {}) {
 describe("FightHUD", () => {
   it("à mon tour, la pastille est verte", () => {
     renderHud();
-    expect(screen.getByText("Principale").closest(".hud-phase-chip")).toHaveClass(
-      "hud-phase-chip--mine",
-    );
+    expect(
+      screen.getByText("Principale").closest(".hud-phase-chip"),
+    ).toHaveClass("hud-phase-chip--mine");
   });
 
   it("tour adverse : pastille grise et appui sans effet", () => {
@@ -64,7 +64,9 @@ describe("FightHUD", () => {
     renderHud();
     fireEvent.click(screen.getByText("Principale"));
     expect(screen.getByRole("menu")).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "Combat" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitem", { name: "Combat" }),
+    ).toBeInTheDocument();
   });
 
   it("choisir Finir le tour depuis la phase principale", () => {
@@ -82,9 +84,7 @@ describe("FightHUD", () => {
     fireEvent.click(screen.getByRole("button", { name: "Journal" }));
     expect(props.onOpenLog).toHaveBeenCalled();
 
-    fireEvent.click(
-      screen.getByRole("button", { name: "Mon cimetière (1)" }),
-    );
+    fireEvent.click(screen.getByRole("button", { name: "Mon cimetière (1)" }));
     expect(props.onOpenGraveyard).toHaveBeenCalledWith("me");
 
     fireEvent.click(
@@ -101,6 +101,28 @@ describe("FightHUD", () => {
     expect(
       screen.getByRole("button", { name: "Mon cimetière (0)" }),
     ).toBeDisabled();
+  });
+
+  it("compte les Primes prises, pas celles qui restent", () => {
+    renderHud({ me: { ...me, primes: 4 } as MyState });
+    expect(
+      screen.getByRole("button", { name: /^Primes de moi : 2 sur 6/ }),
+    ).toHaveTextContent("2/6");
+  });
+
+  it("toucher les Primes explique la règle, même pendant le tour adverse", () => {
+    renderHud({ isMyTurn: false });
+    fireEvent.click(screen.getByRole("button", { name: /^Primes de lui/ }));
+    expect(
+      screen.getByRole("dialog", { name: "Les Primes" }),
+    ).toHaveTextContent("6 Primes");
+  });
+
+  it("la pastille nomme la phase, sans répéter « phase » en contrôle", () => {
+    renderHud({ phase: "end" });
+    expect(screen.getByText("Contrôle").closest("button")).toHaveTextContent(
+      "Phase :Contrôle",
+    );
   });
 
   it("sans onSurrender, pas de bouton d'abandon", () => {

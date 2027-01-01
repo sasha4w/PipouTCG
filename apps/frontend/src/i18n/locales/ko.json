@@ -915,6 +915,15 @@
       "discard_other": "카드 {{count}}장 버리기"
     },
     "bar": {
+      "reason": {
+        "oppTurn": "상대 턴",
+        "choicePending": "먼저 선택을 완료하세요",
+        "pickCard": "손패에서 카드를 선택하세요",
+        "handEmpty": "손패가 비었습니다: 페이즈를 변경하세요",
+        "pickCardEnd": "사용하거나 버릴 카드를 선택하세요",
+        "pickAttacker": "공격할 내 몬스터를 터치하세요",
+        "noSummon": "컨트롤 페이즈에는 소환할 수 없습니다"
+      },
       "play": "사용",
       "terrainHint": "빈 서포트 구역을 터치하세요",
       "equipHint": "장착할 아군 몬스터를 터치하세요",
@@ -933,6 +942,11 @@
     "target": "지정",
     "opponentChoosing": "{{name}}님이 선택 중…",
     "zone": {
+      "monster": "몬스터",
+      "support": "서포트",
+      "oppSide": "상대",
+      "mySide": "나",
+      "placeZeta": "제타 배치",
       "oppSupports": "상대 — 서포트",
       "oppMonsters": "상대 — 몬스터",
       "myMonsters": "내 몬스터",
@@ -940,6 +954,15 @@
       "me": "나"
     },
     "hud": {
+      "phasePrefix": "페이즈:",
+      "phaseEnd": "컨트롤",
+      "primesTaken": "{{name}}의 프라임: {{total}}개 중 {{taken}}개. 규칙 보기",
+      "primesHelp": {
+        "title": "프라임",
+        "goal": "프라임 {{count}}개를 먼저 가져간 플레이어가 승리합니다.",
+        "win": "공격 상태의 상대 몬스터를 파괴하거나, 상대에게 몬스터가 없을 때 직접 공격하면 1개를 가져갑니다.",
+        "guard": "가드 상태에서 파괴된 몬스터는 프라임을 주지 않습니다. 단, 관통 공격자는 예외입니다."
+      },
       "log": "기록",
       "myGraveyard": "내 묘지 ({{count}})",
       "oppGraveyard": "상대 묘지 ({{count}})",
@@ -947,8 +970,7 @@
       "energy": "에너지: {{count}}",
       "turn": "{{count}}턴",
       "deck": "덱에 카드 {{count}}장",
-      "hand": "손패 {{count}}장",
-      "primes": "프라임 {{count}}개"
+      "hand": "손패 {{count}}장"
     },
     "graveyard": {
       "title": "묘지 ({{count}})",
@@ -1030,6 +1052,13 @@
     },
     "effectsSection": "효과",
     "lobby": {
+      "myPrimes": "내 프라임",
+      "oppPrimes": "{{name}}의 프라임",
+      "turns": "턴 수",
+      "history": "기록",
+      "backToArena": "아레나로 돌아가기",
+      "deckSent": "덱을 보냈습니다. {{name}} 님이 준비되면 게임이 시작됩니다.",
+      "deckRefused": "덱이 거부되었습니다: {{reason}}",
       "draw": "무승부",
       "win": "승리!",
       "loss": "패배",
@@ -1063,7 +1092,6 @@
       "matched": "상대를 찾았습니다: {{name}}!",
       "resumed": "진행 중인 게임을 불러왔습니다",
       "resumedElsewhere": "이미 진행 중인 게임이 있습니다. 새 게임을 시작하려면 끝내거나 항복하세요.",
-      "deckAccepted": "덱 확인 완료 — 상대를 기다리는 중…",
       "draw": "무승부 ({{reason}})",
       "win": "승리! ({{reason}})",
       "loss": "패배… ({{reason}})"

@@ -10,7 +10,8 @@
 }
 
 .lobby-result-icon {
-  font-size: 72px;
+  font-size: 48px;
+  line-height: 1;
 }
 
 .lobby-hero-title {
@@ -23,7 +24,8 @@
 
 @media (max-width: 480px) {
   .lobby-center {
-    padding: 24px 16px;
+    padding: 16px;
+    gap: 12px;
   }
   .lobby-hero-title {
     font-size: 26px;
@@ -98,6 +100,46 @@
 }
 .lobby-elo__delta--down {
   color: #e74c3c;
+}
+
+.lobby-summary {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+.lobby-summary > div {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: #f8edf2;
+}
+.lobby-summary dt {
+  color: #6b4a3a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.lobby-summary dd {
+  margin: 0;
+  color: #7a1c3b;
+  font-family: "Lilita One", sans-serif;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.lobby-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.lobby-end-actions > :first-child {
+  flex: 1 0 100%;
 }
 
 .lobby-ai-hint {

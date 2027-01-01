@@ -20,6 +20,32 @@ export interface MainSlotInput {
   playBlockedReason?: string;
 }
 
+/**
+ * Phrase affichée au-dessus des boutons quand l'action principale est grisée
+ * sans autre indication : dit quoi faire, ou pourquoi c'est bloqué.
+ */
+export function barReasonKey(
+  input: MainSlotInput & { choicePending?: boolean; handEmpty?: boolean },
+): string | null {
+  const { phase, isMyTurn, card, choicePending, handEmpty } = input;
+  if (choicePending) return "fight.bar.reason.choicePending";
+  if (!phase || (phase !== "battle" && !isBoardPhase(phase))) return null;
+  if (!isMyTurn) return "fight.bar.reason.oppTurn";
+  const slot = mainSlot(input);
+  if (slot.enabled) return null;
+  if (phase === "battle") return "fight.bar.reason.pickAttacker";
+  if (card === null && handEmpty) return "fight.bar.reason.handEmpty";
+  if (card === null)
+    return phase === "end"
+      ? "fight.bar.reason.pickCardEnd"
+      : "fight.bar.reason.pickCard";
+  if (slot.hintKey) return slot.hintKey;
+  if (slot.labelKey === "fight.transform") return "fight.transformOncePerTurn";
+  return card.type === "monster" && phase === "end"
+    ? "fight.bar.reason.noSummon"
+    : null;
+}
+
 const IDLE: MainSlot = { labelKey: "fight.bar.action", enabled: false };
 
 /** Contenu de l'emplacement principal : toujours un seul bouton, jamais déplacé. */

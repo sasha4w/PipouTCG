@@ -159,7 +159,7 @@ function TutorialFight({ userId, lessonId }: Props) {
             timeLeft={null}
             controls={controls}
             onSurrender={askQuit}
-            coach={step?.hint}
+            coach={step && (step.hint ?? {})}
           />
         </div>
       ) : (

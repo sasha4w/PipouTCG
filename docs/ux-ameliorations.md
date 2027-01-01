@@ -7,7 +7,7 @@ Suite à l'audit du parcours complet (création de compte jusqu'au duel, mobile 
 | A | Inscription fiable, et trois bugs de parcours | Fait |
 | B | Première session guidée | Fait |
 | C | Accueil et navigation | Fait |
-| D | Duel | À concevoir |
+| D | Duel | Fait |
 | E | Finitions (tailles, contrastes, traductions, Marché, compte) | Au fil de l'eau |
 
 ## Étape A : inscription fiable
@@ -118,3 +118,43 @@ Le calcul des missions à réclamer est dans `apps/frontend/src/features/quests/
 - Sur un écran de 844 px, l'Arène dépasse encore d'environ 75 px : « Mes decks » est visible mais coupé en bas.
 - Un nouveau compte voit tout de suite la pastille du profil : un succès est déjà à réclamer après le choix du deck de départ.
 - `StarterDeckManager.test.tsx` peut dépasser son délai de 5 secondes quand toute la suite tourne sur une machine chargée. Ce test n'a pas été modifié.
+
+## Étape D : duel
+
+Le plateau dit à qui est chaque zone, ce qu'on peut faire, et pourquoi un bouton est grisé. Le plateau est commun au combat entre joueurs, à l'Aventure, au tutoriel et au Défi du jour : tous en profitent.
+
+| Avant | Maintenant |
+|---|---|
+| Zones vides marquées « + » | « Monstre » ou « Support » écrit dans chaque zone vide |
+| Les deux camps se ressemblent | Camp adverse en gris, le mien en rose, avec « Adversaire » et « Toi » dans la marge |
+| Petits coffres sans explication pour les Primes | Coffres plus grands, compteur « 2/6 », règle affichée quand on les touche |
+| « Recycler » et « Action » grisés sans raison | Une phrase au-dessus des boutons : « Tour de l'adversaire », « Choisis une carte de ta main »… |
+| Bouton de phase qui ressemble à une étiquette | « Phase : Principale » avec une flèche |
+| Deck choisi à confirmer une seconde fois après la mise en relation | Deck envoyé tout seul dès qu'un adversaire est trouvé |
+| Fin de partie : résultat et ELO | En plus : Primes de chacun, nombre de tours, « Rejouer », « Historique » et « Retour à l'Arène » |
+| ELO et victoires de l'historique pas à jour après une partie | Historique, ELO, victoires et classement rechargés environ 2 secondes après la fin |
+
+### Règles
+
+- L'écran de choix manuel du deck ne revient que si le deck est refusé (la raison est affichée) ou si la partie est reprise avant son début.
+- La phrase propre à la carte sélectionnée passe avant la phrase générale.
+- Pendant une leçon du tutoriel, la phrase générale se tait : la bulle dit déjà quoi faire.
+- La hauteur de la phrase est toujours réservée : le plateau ne bouge pas quand elle change.
+- Sur un terrain très bas, « Toi » disparaît pour laisser la place au compteur d'énergie.
+
+Le choix de la phrase est dans `barReasonKey` (`apps/frontend/src/features/fight/mainSlot.ts`), l'envoi du deck dans `FightPage.tsx`. Les règles du jeu et le back n'ont pas changé.
+
+### Vérifications
+
+- Typecheck, lint et build du front : OK.
+- Tests : 918 côté front, tous verts avec 4 processus en parallèle.
+- Navigateur (390×844), sur une base locale jetable : parties entre deux comptes jouées jusqu'au bout sans abandon, terminées par les 6 Primes ou par deck vide, résultat des deux côtés, historique à jour, retour à l'Arène.
+- Plateau vu aussi en Aventure, dans la leçon 1 et au Défi du jour ; leçon 1 vue en 360×640.
+- Non vérifié dans le navigateur : le refus d'un deck (couvert par un test), les versions anglaise et coréenne.
+- Non lancé : les tests e2e Cucumber.
+
+### Points connus
+
+- Lors du premier essai, l'onglet de test a planté au tour 38 d'une partie sans aucune carte posée. Une seconde longue partie, arrêtée au tour 34 par deck vide, n'a pas planté et la mémoire est restée stable. La cause n'est pas connue.
+- Le message « Adversaire trouvé » recouvre quelques secondes le titre de l'écran de main de départ.
+- En 360×640 pendant le tutoriel, la bulle laisse peu de hauteur : les zones sont très petites.

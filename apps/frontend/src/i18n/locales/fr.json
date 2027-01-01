@@ -978,6 +978,15 @@
       "discard_other": "Défausse {{count}} cartes"
     },
     "bar": {
+      "reason": {
+        "oppTurn": "Tour de l'adversaire",
+        "choicePending": "Fais d'abord ton choix",
+        "pickCard": "Choisis une carte de ta main",
+        "handEmpty": "Ta main est vide : change de phase",
+        "pickCardEnd": "Choisis une carte à jouer ou à défausser",
+        "pickAttacker": "Touche un de tes monstres pour attaquer",
+        "noSummon": "Pas d'invocation pendant la phase de contrôle"
+      },
       "play": "Jouer",
       "terrainHint": "Clique sur une zone support vide",
       "equipHint": "Clique sur un monstre allié à équiper",
@@ -996,6 +1005,11 @@
     "target": "Cibler",
     "opponentChoosing": "{{name}} fait un choix…",
     "zone": {
+      "monster": "Monstre",
+      "support": "Support",
+      "oppSide": "Adversaire",
+      "mySide": "Toi",
+      "placeZeta": "Poser Zeta",
       "oppSupports": "Adversaire — Supports",
       "oppMonsters": "Adversaire — Monstres",
       "myMonsters": "Mes Monstres",
@@ -1003,6 +1017,15 @@
       "me": "Moi"
     },
     "hud": {
+      "phasePrefix": "Phase :",
+      "phaseEnd": "Contrôle",
+      "primesTaken": "Primes de {{name}} : {{taken}} sur {{total}}. Voir la règle",
+      "primesHelp": {
+        "title": "Les Primes",
+        "goal": "Le premier qui prend ses {{count}} Primes gagne la partie.",
+        "win": "Tu en prends une quand tu détruis un monstre adverse en Attaque, ou avec une attaque directe si l'adversaire n'a aucun monstre.",
+        "guard": "Un monstre détruit en Garde n'en donne pas, sauf si ton attaquant est Perçant."
+      },
       "log": "Journal",
       "myGraveyard": "Mon cimetière ({{count}})",
       "oppGraveyard": "Cimetière adverse ({{count}})",
@@ -1012,9 +1035,7 @@
       "deck_one": "{{count}} carte dans le deck",
       "deck_other": "{{count}} cartes dans le deck",
       "hand_one": "{{count}} carte en main",
-      "hand_other": "{{count}} cartes en main",
-      "primes_one": "{{count}} prime",
-      "primes_other": "{{count}} primes"
+      "hand_other": "{{count}} cartes en main"
     },
     "graveyard": {
       "title": "Cimetière ({{count}})",
@@ -1102,6 +1123,13 @@
     },
     "effectsSection": "Effets",
     "lobby": {
+      "myPrimes": "Tes Primes",
+      "oppPrimes": "Primes de {{name}}",
+      "turns": "Tours",
+      "history": "Historique",
+      "backToArena": "Retour à l'Arène",
+      "deckSent": "Ton deck est envoyé. La partie commence dès que {{name}} est prêt.",
+      "deckRefused": "Ton deck a été refusé : {{reason}}",
       "draw": "Match nul",
       "win": "Victoire !",
       "loss": "Défaite",
@@ -1135,7 +1163,6 @@
       "matched": "Adversaire trouvé : {{name}} !",
       "resumed": "Partie en cours retrouvée",
       "resumedElsewhere": "Tu avais déjà une partie en cours. Termine-la ou abandonne-la pour en lancer une autre.",
-      "deckAccepted": "Deck accepté — en attente de l'adversaire…",
       "draw": "Match nul ({{reason}})",
       "win": "Victoire ! ({{reason}})",
       "loss": "Défaite… ({{reason}})"

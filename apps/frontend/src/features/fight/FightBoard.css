@@ -34,6 +34,33 @@
   border-radius: 14px;
 }
 
+/* Chaque camp a sa teinte : gris pour l'adversaire, rose pour moi */
+.fb-side-row--opp {
+  background: rgb(60 60 75 / 0.1);
+  box-shadow: inset 0 0 0 1.5px rgb(60 60 75 / 0.22);
+}
+
+.fb-side-row--me {
+  background: rgb(122 28 59 / 0.07);
+  box-shadow: inset 0 0 0 1.5px rgb(122 28 59 / 0.28);
+}
+
+/* Nom du camp, à la verticale dans la marge gauche du plateau */
+.fb-side-tag {
+  flex-shrink: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #5a5a68;
+  font-family: "Lilita One", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.fb-side-row--me .fb-side-tag {
+  color: #7a1c3b;
+}
+
 .fb-zones-col {
   flex: 1;
   min-width: 0;
@@ -156,7 +183,27 @@ body.in-fight .fp-root {
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding-left: 28px;
+  padding: 0 5px 0 28px;
+}
+
+.fp-fight-area .fb-side-tag {
+  position: absolute;
+  left: 7px;
+  top: 8px;
+}
+
+/* En bas de mon camp, mais au-dessus de la main, qui recouvre le bord du
+   plateau ; le compteur d'énergie occupe le milieu de l'écran */
+.fp-fight-area .fb-side-row--me .fb-side-tag {
+  top: auto;
+  bottom: 30px;
+}
+
+/* Terrain très bas (petit écran) : le compteur d'énergie prend toute la marge */
+@container (max-height: 150px) {
+  .fp-fight-area .fb-side-row--me .fb-side-tag {
+    display: none;
+  }
 }
 
 .fp-fight-area .zr-wrap {
@@ -1194,7 +1241,8 @@ body.in-fight .fp-root {
   z-index: 30;
   min-height: 0;
   margin-top: -24px;
-  padding: 24px 16px 2px;
+  /* En bas : les cartes inclinées de l'éventail descendent sous leur ligne */
+  padding: 24px 16px 15px;
   pointer-events: none;
 }
 

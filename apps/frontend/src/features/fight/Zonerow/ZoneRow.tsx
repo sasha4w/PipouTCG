@@ -283,10 +283,12 @@ export default function ZoneRow({
                 </div>
               ) : isZetaTarget ? (
                 <span className="zr-zeta-hint">
-                  <IconVirus size={12} /> Poser Zeta
+                  <IconVirus size={12} /> {t("fight.zone.placeZeta")}
                 </span>
               ) : (
-                <span className="zr-empty-plus">+</span>
+                <span className="zr-empty-name">
+                  {t(isSupport ? "fight.zone.support" : "fight.zone.monster")}
+                </span>
               )}
             </div>
           );

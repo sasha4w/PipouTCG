@@ -976,6 +976,15 @@
       "discard_other": "Discard {{count}} cards"
     },
     "bar": {
+      "reason": {
+        "oppTurn": "Opponent's turn",
+        "choicePending": "Make your choice first",
+        "pickCard": "Pick a card from your hand",
+        "handEmpty": "Your hand is empty: change phase",
+        "pickCardEnd": "Pick a card to play or discard",
+        "pickAttacker": "Tap one of your monsters to attack",
+        "noSummon": "No summoning during the control phase"
+      },
       "play": "Play",
       "terrainHint": "Tap an empty support zone",
       "equipHint": "Tap an allied monster to equip",
@@ -994,6 +1003,11 @@
     "target": "Target",
     "opponentChoosing": "{{name}} is making a choice…",
     "zone": {
+      "monster": "Monster",
+      "support": "Support",
+      "oppSide": "Opponent",
+      "mySide": "You",
+      "placeZeta": "Place Zeta",
       "oppSupports": "Opponent — Supports",
       "oppMonsters": "Opponent — Monsters",
       "myMonsters": "My Monsters",
@@ -1001,6 +1015,15 @@
       "me": "Me"
     },
     "hud": {
+      "phasePrefix": "Phase:",
+      "phaseEnd": "Control",
+      "primesTaken": "{{name}}'s Primes: {{taken}} of {{total}}. See the rule",
+      "primesHelp": {
+        "title": "Primes",
+        "goal": "The first player to take their {{count}} Primes wins the game.",
+        "win": "You take one when you destroy an opposing monster in Attack, or with a direct attack if the opponent has no monster.",
+        "guard": "A monster destroyed in Guard gives none, unless your attacker is Piercing."
+      },
       "log": "Log",
       "myGraveyard": "My graveyard ({{count}})",
       "oppGraveyard": "Opponent graveyard ({{count}})",
@@ -1010,9 +1033,7 @@
       "deck_one": "{{count}} card in the deck",
       "deck_other": "{{count}} cards in the deck",
       "hand_one": "{{count}} card in hand",
-      "hand_other": "{{count}} cards in hand",
-      "primes_one": "{{count}} prime",
-      "primes_other": "{{count}} primes"
+      "hand_other": "{{count}} cards in hand"
     },
     "graveyard": {
       "title": "Graveyard ({{count}})",
@@ -1100,6 +1121,13 @@
     },
     "effectsSection": "Effects",
     "lobby": {
+      "myPrimes": "Your Primes",
+      "oppPrimes": "{{name}}'s Primes",
+      "turns": "Turns",
+      "history": "History",
+      "backToArena": "Back to the Arena",
+      "deckSent": "Your deck is sent. The game starts as soon as {{name}} is ready.",
+      "deckRefused": "Your deck was refused: {{reason}}",
       "draw": "Draw",
       "win": "Victory!",
       "loss": "Defeat",
@@ -1133,7 +1161,6 @@
       "matched": "Opponent found: {{name}}!",
       "resumed": "Game in progress restored",
       "resumedElsewhere": "You already had a game in progress. Finish it or surrender to start another one.",
-      "deckAccepted": "Deck accepted — waiting for the opponent…",
       "draw": "Draw ({{reason}})",
       "win": "Victory! ({{reason}})",
       "loss": "Defeat… ({{reason}})"

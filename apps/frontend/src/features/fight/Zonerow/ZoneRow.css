@@ -76,9 +76,12 @@
   background: #f8edf2;
 }
 
-.zr-empty-plus {
-  font-size: 22px;
-  opacity: 0.2;
+.zr-empty-name {
+  color: #75645c;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
 }
 
 /* ── Summon ──────────────────────────────────────────────────────────────── */
