@@ -11,10 +11,12 @@ import {
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { AccountService } from './account.service';
-import type { AuthenticatedRequest } from './auth-user';
+import type { ChangePasswordResponse } from '@pipou/shared';
+import type { AuthenticatedRequest, SessionRequest } from './auth-user';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { DeleteAccountDto } from './dto/delete-account.dto';
 import { JwtAuthGuard } from './jwt.authguard';
+import { clearSessionCookie, setSessionCookie } from './session-cookie';
 
 const isTest = process.env.NODE_ENV === 'test';
 
@@ -26,11 +28,20 @@ export class AccountController {
   constructor(private readonly accountService: AccountService) {}
 
   @Patch('password')
-  changePassword(
-    @Request() req: AuthenticatedRequest,
+  async changePassword(
+    @Request() req: SessionRequest,
     @Body() dto: ChangePasswordDto,
-  ) {
-    return this.accountService.changePassword(req.user.userId, dto);
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<ChangePasswordResponse> {
+    // Le nouveau jeton expire en même temps que celui qu'il remplace.
+    const remaining = Math.max(1, req.user.exp - Math.floor(Date.now() / 1000));
+    const access_token = await this.accountService.changePassword(
+      req.user.userId,
+      dto,
+      remaining,
+    );
+    setSessionCookie(res, access_token, remaining);
+    return { message: 'Mot de passe mis à jour.', access_token };
   }
 
   // POST et non DELETE : le mot de passe de confirmation voyage dans le corps.
@@ -45,11 +56,7 @@ export class AccountController {
       req.user.userId,
       dto.password,
     );
-    res.clearCookie('token', {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-    });
+    clearSessionCookie(res);
     return result;
   }
 }

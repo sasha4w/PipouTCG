@@ -65,6 +65,12 @@ export interface ChangePasswordRequest {
   newPassword: string;
 }
 
+/** Les autres appareils sont déconnectés ; ce jeton garde celui-ci connecté. */
+export interface ChangePasswordResponse {
+  message: string;
+  access_token: string;
+}
+
 /** Corps de `POST /account/delete` : le mot de passe confirme la demande. */
 export interface DeleteAccountRequest {
   password: string;
@@ -79,6 +85,12 @@ export interface AccountErrorResponse {
   error: string;
   message: string;
   field: AccountErrorField;
+}
+
+/** Ce qu'un joueur voit du compte d'un autre dans les échanges. */
+export interface PublicPlayer {
+  id: number;
+  username: string;
 }
 
 // ─── Cards & sets ─────────────────────────────────────────────────────────────

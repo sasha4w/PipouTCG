@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   clearAuthToken,
   getAuthToken,
+  replaceAuthToken,
   setAuthToken,
 } from "../../api/authToken";
 
@@ -27,6 +28,19 @@ describe("authToken", () => {
     expect(localStorage.getItem("authToken")).toBeNull();
     expect(getAuthToken()).toBe("neuf");
   });
+
+  it.each([true, false])(
+    "replaceAuthToken garde le même stockage (persistant : %s)",
+    (persistent) => {
+      setAuthToken("vieux", persistent);
+      replaceAuthToken("neuf");
+      const [used, other] = persistent
+        ? [localStorage, sessionStorage]
+        : [sessionStorage, localStorage];
+      expect(used.getItem("authToken")).toBe("neuf");
+      expect(other.getItem("authToken")).toBeNull();
+    },
+  );
 
   it("clearAuthToken efface les deux stockages", () => {
     setAuthToken("abc", true);

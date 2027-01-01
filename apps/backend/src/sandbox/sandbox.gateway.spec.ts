@@ -1,48 +1,37 @@
 import { BadRequestException } from '@nestjs/common';
 import { PuzzleObjectiveType } from '@pipou/shared';
-import { JwtService } from '@nestjs/jwt';
-import type { ConfigService } from '@nestjs/config';
+import type { SocketUser } from '../auth/auth-user';
+import type { SessionService } from '../auth/session.service';
 import { SandboxGateway } from './sandbox.gateway';
 import type { SandboxService } from './sandbox.service';
 import type { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import type { SandboxSocket } from './sandbox-socket.types';
 
-const SECRET = 'secret-de-test-assez-long-pour-hs256';
-
 function setup() {
-  const jwt = new JwtService();
   const sandbox = {
     resume: jest.fn(),
     disconnect: jest.fn(),
     snapshot: jest.fn(),
   };
   const puzzlesAdmin = { createFromSandbox: jest.fn() };
-  const config = { getOrThrow: () => SECRET } as unknown as ConfigService;
+  const sessionAuth = { authenticateSockets: jest.fn() };
   const gateway = new SandboxGateway(
     sandbox as unknown as SandboxService,
-    jwt,
-    config,
+    sessionAuth as unknown as SessionService,
     puzzlesAdmin as unknown as PuzzlesAdminService,
   );
-  const client = (payload?: object) => {
+  const client = (session: SocketUser | null = null) => {
     const emit = jest.fn();
     const disconnect = jest.fn();
     const socket = {
       id: 'sock',
-      handshake: {
-        headers: {
-          cookie: payload
-            ? `token=${jwt.sign(payload, { secret: SECRET })}`
-            : undefined,
-        },
-      },
-      data: {},
+      data: { session },
       emit,
       disconnect,
     } as unknown as SandboxSocket;
     return { socket, emit, disconnect };
   };
-  return { gateway, sandbox, puzzlesAdmin, client };
+  return { gateway, sandbox, sessionAuth, puzzlesAdmin, client };
 }
 
 describe('SandboxGateway', () => {
@@ -52,7 +41,7 @@ describe('SandboxGateway', () => {
       socket: c,
       emit,
       disconnect,
-    } = client({ sub: 2, username: 'Bob', is_admin: false });
+    } = client({ userId: 2, username: 'Bob', isAdmin: false });
 
     gateway.handleConnection(c);
 
@@ -61,6 +50,13 @@ describe('SandboxGateway', () => {
     });
     expect(disconnect).toHaveBeenCalled();
     expect(sandbox.resume).not.toHaveBeenCalled();
+  });
+
+  it('afterInit branche la vérification des sessions', () => {
+    const { gateway, sessionAuth } = setup();
+    const server = {} as never;
+    gateway.afterInit(server);
+    expect(sessionAuth.authenticateSockets).toHaveBeenCalledWith(server);
   });
 
   it('refuse une connexion sans jeton', () => {
@@ -75,9 +71,9 @@ describe('SandboxGateway', () => {
   it('un admin retrouve son sandbox en cours', () => {
     const { gateway, sandbox, client } = setup();
     const { socket: c, disconnect } = client({
-      sub: 4,
+      userId: 4,
       username: 'Admin',
-      is_admin: true,
+      isAdmin: true,
     });
 
     gateway.handleConnection(c);

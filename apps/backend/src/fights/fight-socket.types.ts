@@ -1,8 +1,11 @@
 import type { DefaultEventsMap, Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@pipou/shared';
+import type { SocketUser } from '../auth/auth-user';
 
-/** Renseigné par FightsGateway.handleConnection à partir du cookie JWT. */
+/** Renseigné par FightsGateway.handleConnection à partir de `session`. */
 export interface FightSocketData {
+  /** Posé par SessionService.authenticateSockets, avant la connexion. */
+  session?: SocketUser | null;
   userId: number;
   username: string;
   isAdmin?: boolean;

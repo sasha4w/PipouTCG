@@ -3,12 +3,11 @@ import {
   MessageBody,
   OnGatewayConnection,
   OnGatewayDisconnect,
+  OnGatewayInit,
   SubscribeMessage,
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { HttpException } from '@nestjs/common';
 import type {
   PuzzleSaveBody,
@@ -18,7 +17,7 @@ import type {
   SandboxSavePayload,
   SandboxSetupCommand,
 } from '@pipou/shared';
-import { readSocketUser } from '../fights/socket-auth';
+import { SessionService } from '../auth/session.service';
 import { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import { SandboxService, type SandboxAdmin } from './sandbox.service';
 import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
@@ -31,24 +30,22 @@ import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
   namespace: 'sandbox',
 })
 export class SandboxGateway
-  implements OnGatewayConnection, OnGatewayDisconnect
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
 {
   @WebSocketServer() server!: SandboxServer;
 
   constructor(
     private readonly sandbox: SandboxService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
+    private readonly sessionAuth: SessionService,
     private readonly puzzlesAdmin: PuzzlesAdminService,
   ) {}
 
+  afterInit(server: SandboxServer): void {
+    this.sessionAuth.authenticateSockets(server);
+  }
+
   handleConnection(client: SandboxSocket): void {
-    const user = readSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
-    );
+    const user = client.data.session;
     if (!user?.isAdmin) {
       client.emit('sandbox:error', { message: 'Sandbox réservé aux admins' });
       client.disconnect();

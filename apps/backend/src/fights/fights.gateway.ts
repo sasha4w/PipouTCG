@@ -6,6 +6,7 @@ import {
   MessageBody,
   OnGatewayConnection,
   OnGatewayDisconnect,
+  OnGatewayInit,
 } from '@nestjs/websockets';
 import type {
   AdventureStartPayload,
@@ -24,10 +25,8 @@ import type {
   SummonPayload,
   TutorialStartPayload,
 } from '@pipou/shared';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { FightsService } from './fights.service';
-import { readSocketUser } from './socket-auth';
+import { SessionService } from '../auth/session.service';
 import type { FightServer, FightSocket } from './fight-socket.types';
 
 @WebSocketGateway({
@@ -37,24 +36,24 @@ import type { FightServer, FightSocket } from './fight-socket.types';
   },
   namespace: 'fight',
 })
-export class FightsGateway implements OnGatewayConnection, OnGatewayDisconnect {
+export class FightsGateway
+  implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect
+{
   @WebSocketServer() server!: FightServer;
 
   constructor(
     private readonly fightsService: FightsService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
+    private readonly sessionAuth: SessionService,
   ) {}
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
+  afterInit(server: FightServer): void {
+    this.sessionAuth.authenticateSockets(server);
+  }
+
   handleConnection(client: FightSocket): void {
-    const user = readSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
-    );
+    const user = client.data.session;
     if (!user) {
       console.error('WS auth error: jeton absent ou invalide');
       client.emit('fight:error', { message: 'Authentification invalide' });

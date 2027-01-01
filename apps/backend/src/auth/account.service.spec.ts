@@ -14,6 +14,7 @@ import { UserCard } from '../users/user-card.entity';
 import { User } from '../users/user.entity';
 import type { UsersService } from '../users/users.service';
 import { AccountService, OWNED_ENTITIES } from './account.service';
+import type { SessionService } from './session.service';
 
 jest.mock('uuid', () => ({ v4: () => 'uuid' }));
 
@@ -21,6 +22,7 @@ describe('AccountService', () => {
   const users = { findByIdWithPassword: jest.fn(), updatePassword: jest.fn() };
   const fights = { isBusy: jest.fn() };
   const events = { emit: jest.fn() };
+  const sessions = { sign: jest.fn(() => 'nouveau-jeton') };
   const manager = { find: jest.fn(), update: jest.fn(), delete: jest.fn() };
   const dataSource = {
     transaction: jest.fn((run: (m: typeof manager) => unknown) => run(manager)),
@@ -30,6 +32,7 @@ describe('AccountService', () => {
     fights as unknown as FightsService,
     dataSource as unknown as DataSource,
     events as unknown as EventEmitter2,
+    sessions as unknown as SessionService,
   );
 
   beforeEach(() => {
@@ -45,18 +48,29 @@ describe('AccountService', () => {
 
   describe('changePassword', () => {
     it('enregistre le nouveau mot de passe haché', async () => {
-      await service.changePassword(7, {
-        currentPassword: 'bon-mdp',
-        newPassword: 'nouveau',
-      });
+      const token = await service.changePassword(
+        7,
+        { currentPassword: 'bon-mdp', newPassword: 'nouveau' },
+        600,
+      );
       const [id, hash] = users.updatePassword.mock.calls[0] as [number, string];
       expect(id).toBe(7);
       expect(bcrypt.compareSync('nouveau', hash)).toBe(true);
+      // Jeton signé avec le nouveau hash, sinon il serait refusé aussitôt
+      expect(token).toBe('nouveau-jeton');
+      expect(sessions.sign).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 7, password: hash }),
+        600,
+      );
     });
 
     it('refuse un mauvais mot de passe en 400, avec le champ', async () => {
       const err: unknown = await service
-        .changePassword(7, { currentPassword: 'faux', newPassword: 'nouveau' })
+        .changePassword(
+          7,
+          { currentPassword: 'faux', newPassword: 'nouveau' },
+          600,
+        )
         .catch((e: unknown) => e);
       expect(err).toBeInstanceOf(BadRequestException);
       expect((err as BadRequestException).getResponse()).toMatchObject({

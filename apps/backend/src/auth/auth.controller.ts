@@ -16,7 +16,8 @@ import { LoginDto } from './dto/logindto';
 import { ForgotPasswordDto } from './dto/forgot-password.dto';
 import { ResetPasswordDto } from './dto/reset-password.dto';
 import { JwtAuthGuard } from './jwt.authguard';
-import type { AuthenticatedRequest } from './auth-user';
+import type { AuthenticatedRequest, SessionRequest } from './auth-user';
+import { clearSessionCookie, setSessionCookie } from './session-cookie';
 
 const isTest = process.env.NODE_ENV === 'test';
 
@@ -43,12 +44,11 @@ export class AuthController {
       dto.rememberMe,
     );
 
-    res.cookie('token', result.access_token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-      maxAge: dto.rememberMe ? 30 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000,
-    });
+    setSessionCookie(
+      res,
+      result.access_token,
+      (dto.rememberMe ? 30 : 1) * 24 * 60 * 60,
+    );
 
     return {
       message: 'Connexion réussie',
@@ -61,11 +61,7 @@ export class AuthController {
 
   @Post('logout')
   logout(@Res({ passthrough: true }) res: Response) {
-    res.clearCookie('token', {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'none',
-    });
+    clearSessionCookie(res);
     return { message: 'Déconnecté avec succès' };
   }
 
@@ -73,7 +69,8 @@ export class AuthController {
   @UseGuards(JwtAuthGuard)
   @Get('me')
   getMe(@Request() req: AuthenticatedRequest) {
-    return req.user;
+    const { userId, isAdmin } = req.user;
+    return { userId, isAdmin };
   }
   // -------------------------------
 
@@ -81,7 +78,7 @@ export class AuthController {
   @Throttle({ default: { ttl: 60000, limit: isTest ? 999999 : 30 } })
   @HttpCode(200)
   @Post('sse-ticket')
-  sseTicket(@Request() req: AuthenticatedRequest) {
+  sseTicket(@Request() req: SessionRequest) {
     return this.authService.createSseTicket(req.user);
   }
 

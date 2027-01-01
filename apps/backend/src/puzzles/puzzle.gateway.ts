@@ -7,10 +7,8 @@ import {
   SubscribeMessage,
   WebSocketGateway,
 } from '@nestjs/websockets';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import type { GameAction, PuzzleStartPayload } from '@pipou/shared';
-import { readSocketUser } from '../fights/socket-auth';
+import { SessionService } from '../auth/session.service';
 import { PuzzleSessionService } from './puzzle-session.service';
 import type { PuzzleServer, PuzzleSocket } from './puzzle-socket.types';
 
@@ -26,21 +24,16 @@ export class PuzzleGateway
 {
   constructor(
     private readonly sessions: PuzzleSessionService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
+    private readonly sessionAuth: SessionService,
   ) {}
 
   afterInit(server: PuzzleServer): void {
+    this.sessionAuth.authenticateSockets(server);
     this.sessions.bind(server);
   }
 
   handleConnection(client: PuzzleSocket): void {
-    const user = readSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
-    );
+    const user = client.data.session;
     if (!user) {
       client.emit('puzzle:error', { message: 'Non authentifié.' });
       client.disconnect();

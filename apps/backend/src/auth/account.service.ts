@@ -31,6 +31,7 @@ import { UserQuest } from '../users/user-quest.entity';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 import { ChangePasswordDto } from './dto/change-password.dto';
+import { SessionService } from './session.service';
 
 /**
  * Tout ce qui n'appartient qu'au joueur, effacé avec son compte. Les matchs et
@@ -63,16 +64,25 @@ export class AccountService {
     private readonly fightsService: FightsService,
     private readonly dataSource: DataSource,
     private readonly eventEmitter: EventEmitter2,
+    private readonly sessions: SessionService,
   ) {}
 
-  async changePassword(userId: number, dto: ChangePasswordDto) {
-    await this.checkPassword(userId, dto.currentPassword);
+  /**
+   * Ferme toutes les sessions du joueur et rend le jeton qui garde connecté
+   * l'appareil courant, valable `sessionSeconds`.
+   */
+  async changePassword(
+    userId: number,
+    dto: ChangePasswordDto,
+    sessionSeconds: number,
+  ): Promise<string> {
+    const user = await this.checkPassword(userId, dto.currentPassword);
     const hash = await bcrypt.hash(
       dto.newPassword,
       process.env.NODE_ENV === 'test' ? 1 : 10,
     );
     await this.usersService.updatePassword(userId, hash);
-    return { message: 'Mot de passe mis à jour.' };
+    return this.sessions.sign({ ...user, password: hash }, sessionSeconds);
   }
 
   /**

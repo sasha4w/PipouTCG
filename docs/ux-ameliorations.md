@@ -179,22 +179,25 @@ Textes lisibles, erreurs qui disent quoi faire, Marché plus dense, et gestion d
 - La suppression efface la collection, les decks, l'inventaire et la progression, et retire les annonces du Marché. Tout se fait en une transaction : en cas d'erreur, rien n'est supprimé.
 - Les parties et les ventes passées restent, pour l'historique des autres joueurs. La ligne du compte est gardée mais rendue anonyme (« Compte supprimé (n° …) »), sans pseudo ni e-mail.
 - Les éléments désactivés restent pâles exprès.
+- Changer ou réinitialiser le mot de passe déconnecte tous les autres appareils ; celui qui fait le changement dans les réglages reste connecté. Supprimer le compte les déconnecte tous. Le jeton de session porte une empreinte du mot de passe, comparée à la base à chaque requête et à chaque connexion au duel (`apps/backend/src/auth/session.service.ts`).
+- **Au déploiement, chaque joueur devra se reconnecter une fois** : les anciens jetons n'ont pas cette empreinte.
+- Les réponses du Marché ne donnent que l'identifiant et le pseudo du vendeur et de l'acheteur.
 
 Les messages d'erreur sont choisis dans `apps/frontend/src/utils/playerError.ts`. Le compte est géré dans `apps/backend/src/auth/account.service.ts` et `apps/frontend/src/features/account/`. Une nouvelle entité qui appartient à un joueur doit être ajoutée à `OWNED_ENTITIES` dans ce service, sinon la suppression d'un compte l'oublie ou échoue.
 
 ### Vérifications
 
 - Typecheck, lint et build : OK.
-- Tests : 1982 côté back, 939 côté front, tous verts.
+- Tests : 2004 côté back, 941 côté front, tous verts.
 - Navigateur (390×844), sur une base locale jetable : achat, achat sans assez de gold (trois langues), vente, changement de mot de passe, puis suppression du compte. Après la suppression : compte anonyme en base, cartes et decks effacés, annonces retirées du Marché, connexion refusée.
 - Cet essai a révélé une erreur 500 à la suppression, que les tests simulés ne voyaient pas. Elle est corrigée et un test la surveille.
+- Sessions, avec un même compte ouvert deux fois : après le changement de mot de passe, la page qui l'a fait reste connectée, l'autre est renvoyée à la connexion et l'ancien jeton est refusé. Les annonces ne contiennent plus que `id` et `username` du vendeur.
 - Pages principales parcourues sans débordement horizontal, et une partie entre deux comptes jouée jusqu'au bout.
 - Non vérifié dans le navigateur : les autres messages d'erreur en anglais et en coréen, et la relecture du coréen par une personne qui le parle.
 - Non lancé : les tests e2e Cucumber.
 
 ### Points connus
 
-- Après un changement de mot de passe ou une suppression, une session déjà ouverte sur un autre appareil reste valable jusqu'à son expiration (1 ou 30 jours). Le back ne vérifie pas encore cela.
+- Un duel ou un flux de notifications déjà ouvert sur un autre appareil au moment du changement de mot de passe continue jusqu'à la fermeture de la page. Tout le reste est refusé aussitôt.
 - Les journaux de parties et de l'IA gardent le numéro du compte supprimé, sans son nom.
 - Les textes imprimés sur les cartes miniatures restent très petits : la carte en grand sert à les lire.
-- Problème déjà présent, non corrigé ici : `GET /transactions/offers` renvoie le profil complet du vendeur, dont son solde de gold, aux autres joueurs.
