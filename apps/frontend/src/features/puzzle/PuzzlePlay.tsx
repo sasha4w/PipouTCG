@@ -127,6 +127,7 @@ export function PuzzlePlay({ puzzleId }: Props) {
           timeLeft={null}
           controls={controls}
           highlightInstanceId={state.objective.targetInstanceId}
+          adaptiveMusic={false}
         />
       </div>
 

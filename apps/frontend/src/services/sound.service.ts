@@ -57,6 +57,9 @@ const SFX_PATHS: Record<SfxName, string> = {
 
 const BGM_PATH = "/sounds/bgm/main-theme.mp3";
 
+/** Durée des fondus du thème principal autour d'un combat (ms). */
+const THEME_FADE_MS = 1000;
+
 const LS_VOLUME_MASTER = "pipou_volume_master";
 const LS_VOLUME_BGM = "pipou_volume_bgm";
 const LS_VOLUME_SFX = "pipou_volume_sfx";
@@ -75,6 +78,10 @@ class SoundService {
   private _bgmMuted: boolean;
   private _sfxMuted: boolean;
   private _bgmStarted = false;
+  /** Une autre musique remplace le thème principal (combat). */
+  private _themeDucked = false;
+  private _themePauseTimer: ReturnType<typeof setTimeout> | undefined;
+  private _volumeListeners = new Set<() => void>();
 
   constructor() {
     this._masterVolume = parseFloat(
@@ -103,7 +110,7 @@ class SoundService {
     const start = () => {
       if (!this._bgmStarted) {
         this._bgmStarted = true;
-        this.bgm?.play();
+        if (!this._themeDucked) this.bgm?.play();
       }
       window.removeEventListener("click", start);
       window.removeEventListener("keydown", start);
@@ -127,6 +134,50 @@ class SoundService {
   /** Volume SFX effectif (0 si coupé), pour les sons synthétiques. */
   sfxVolume01(): number {
     return this._sfxEffectiveVolume();
+  }
+
+  /** Volume musique effectif (0 si coupée), pour les musiques jouées hors de ce service. */
+  bgmVolume01(): number {
+    return this._bgmEffectiveVolume();
+  }
+
+  /** Prévient à chaque changement de volume ou de mute ; renvoie le désabonnement. */
+  onVolumeChange(listener: () => void): () => void {
+    this._volumeListeners.add(listener);
+    return () => {
+      this._volumeListeners.delete(listener);
+    };
+  }
+
+  /** Fond le thème principal puis le met en pause : une autre musique prend le relais. */
+  duckTheme() {
+    if (this._themeDucked) return;
+    this._themeDucked = true;
+    this.bgm?.fade(this.bgm.volume(), 0, THEME_FADE_MS);
+    this._themePauseTimer = setTimeout(
+      () => this.bgm?.pause(),
+      THEME_FADE_MS + 100,
+    );
+  }
+
+  /** Reprend le thème principal là où il s'était arrêté. */
+  resumeTheme() {
+    if (!this._themeDucked) return;
+    this._themeDucked = false;
+    clearTimeout(this._themePauseTimer);
+    if (!this._bgmStarted || !this.bgm) return;
+    if (this.bgm.playing()) {
+      this._fadeThemeIn();
+      return;
+    }
+    // Howler n'exécute jamais un `fade` demandé avant que la lecture ait démarré
+    this.bgm.once("play", () => this._fadeThemeIn());
+    this.bgm.play();
+  }
+
+  private _fadeThemeIn() {
+    if (this._themeDucked || !this.bgm) return;
+    this.bgm.fade(this.bgm.volume(), this._bgmEffectiveVolume(), THEME_FADE_MS);
   }
 
   private _getSfx(name: SfxName): Howl {
@@ -203,11 +254,12 @@ class SoundService {
   }
 
   private _applyVolumes() {
-    this.bgm?.volume(this._bgmEffectiveVolume());
+    this.bgm?.volume(this._themeDucked ? 0 : this._bgmEffectiveVolume());
     Howler.volume(this._muted ? 0 : this._masterVolume);
     Object.values(this.sfxCache).forEach((sfx) =>
       sfx?.volume(this._sfxEffectiveVolume()),
     );
+    this._volumeListeners.forEach((listener) => listener());
   }
 }
 

@@ -149,6 +149,7 @@ function TutorialFight({ userId, lessonId }: Props) {
             controls={controls}
             onSurrender={askQuit}
             coach={step?.hint}
+            adaptiveMusic={false}
           />
         </div>
       ) : (

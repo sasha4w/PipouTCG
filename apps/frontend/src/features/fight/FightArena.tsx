@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { TutorialHint } from "@pipou/shared";
 import { IconHourglass } from "../../components/Icons";
+import { useBattleMusic } from "./useBattleMusic";
 import { useHideAppChrome } from "./useHideAppChrome";
 import FightBoard from "./FightBoard";
 import CardPickModal from "./CardPickModal";
@@ -19,6 +20,8 @@ interface FightArenaProps {
   coach?: TutorialHint;
   /** Défi du jour : monstre adverse à détruire, entouré en rouge. */
   highlightInstanceId?: string;
+  /** false : la musique reste calme (tutoriel, défi du jour). */
+  adaptiveMusic?: boolean;
 }
 
 /** Plateau d'une partie en cours : mulligan, plateau, choix de cartes. */
@@ -29,9 +32,11 @@ export default function FightArena({
   onSurrender,
   coach,
   highlightInstanceId,
+  adaptiveMusic = true,
 }: FightArenaProps) {
   const { t } = useTranslation();
   useHideAppChrome();
+  useBattleMusic(gameState, adaptiveMusic);
   if (gameState.phase === "mulligan") {
     return (
       <MulliganPanel
