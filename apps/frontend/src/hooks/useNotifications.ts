@@ -38,6 +38,8 @@ export function useNotificationEvents() {
         // signal, le refetch qui suit l'action relit l'ancienne progression.
         es.addEventListener("quests.updated", () => {
           queryClient.invalidateQueries({ queryKey: QUERY_KEYS.quests });
+          // Les mêmes actions font avancer les succès (point du Profil).
+          queryClient.invalidateQueries({ queryKey: QUERY_KEYS.achievements });
         });
         es.onerror = (err) =>
           console.error("SSE notifications disconnected", err);

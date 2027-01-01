@@ -46,5 +46,16 @@
   color: #7a1c3b;
 }
 .cc-footer__icon {
+  position: relative;
   display: flex;
+}
+.cc-footer__dot {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #f5efe0;
+  border-radius: 50%;
+  background: #c0392b;
 }

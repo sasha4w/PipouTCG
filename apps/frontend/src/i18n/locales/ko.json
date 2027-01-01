@@ -57,7 +57,19 @@
     "settings": "설정",
     "collection": "컬렉션",
     "play": "플레이",
-    "playSub": "아레나, 모험, 덱"
+    "playSub": "아레나, 모험, 덱",
+    "profileClaimable": "프로필, 받을 보상 있음"
+  },
+  "home": {
+    "adventure": "모험 계속하기",
+    "adventureSub": "다음 상대: {{opponent}} ({{world}})",
+    "pvpSub": "다른 플레이어와 대결하세요",
+    "allModes": "모든 모드",
+    "missions": "일일 퀘스트",
+    "seeAll": "모두 보기",
+    "missionsDone": "오늘의 퀘스트를 모두 완료했습니다.",
+    "claimError": "보상을 받지 못했습니다. 다시 시도하세요.",
+    "glossarySub": "모든 카드와 효과"
   },
   "header": {
     "admin": "관리자"
@@ -1339,10 +1351,7 @@
     },
     "hub": {
       "title": "모험",
-      "desc": "월드마다 AI와 대결하고 보스를 쓰러뜨려 부스터와 전설 카드를 획득하세요.",
-      "f1": "월드당 AI 5명, 보스 포함",
-      "f2": "첫 승리마다 부스터 1개",
-      "f3": "매일 파밍 보상",
+      "desc": "월드마다 AI를 이기고 부스터를 획득하세요.",
       "cta": "모험 떠나기"
     },
     "back_arena_label": "모드 변경",
@@ -1558,19 +1567,13 @@
   },
   "arena": {
     "title": "아레나",
-    "subtitle": "덱을 만들고, 상대와 대결하고, 랭킹을 올리세요.",
-    "decksTitle": "덱 빌더",
-    "decksDesc": "덱을 만들고 관리하세요. 카드를 고르고 전략을 다듬어 전투를 준비하세요.",
-    "decksF1": "덱당 최대 {{max}}장",
-    "decksF2": "카드당 최대 {{copies}}장",
-    "decksF3": "필터 가능한 전체 카드 목록",
+    "subtitle": "게임 모드를 선택하세요.",
+    "decksTitle": "내 덱",
+    "decksDesc": "덱을 만들고 편집하세요.",
     "decksCta": "내 덱 관리",
-    "fightTitle": "전투 (개발 중)",
-    "fightDesc": "실시간 1대1로 상대와 대결하세요. 프라임을 쓰고, 상대의 프라임을 빼앗아 승리하세요.",
-    "fightF1": "매치메이킹 아직 미작동",
-    "fightF2": "실시간 ELO 랭킹",
-    "fightF3": "매치 기록",
-    "fightCta": "아레나 입장"
+    "fightTitle": "전투",
+    "fightDesc": "다른 플레이어와 실시간으로 대결하세요.",
+    "fightCta": "상대 찾기"
   },
   "puzzle": {
     "admin": {
@@ -1628,7 +1631,7 @@
     },
     "hub": {
       "title": "오늘의 퍼즐",
-      "desc": "전투 퍼즐: 한 턴 안에 올바른 순서를 찾아보세요.",
+      "desc": "한 턴 안에 올바른 순서를 찾아보세요.",
       "cta": "도전하기",
       "streak_other": "연속: {{count}}일",
       "todo": "도전 가능",

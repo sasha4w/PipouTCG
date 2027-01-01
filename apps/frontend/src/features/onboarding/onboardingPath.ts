@@ -4,7 +4,7 @@ import type {
   TutorialLessonId,
   TutorialOverview,
 } from "@pipou/shared";
-import { sortWorlds } from "../adventure/adventureView";
+import { nextOpponent, opponentPath } from "../adventure/adventureView";
 
 export type OnboardingStepId = "starter" | "lesson" | "fight";
 
@@ -26,14 +26,8 @@ export const FIRST_LESSON: TutorialLessonId = "first-turn";
 
 /** Écran d'aventure qui s'ouvre sur la première IA jouable. */
 export function firstFightUrl(adventure: AdventureOverview): string | null {
-  for (const world of sortWorlds(adventure.worlds)) {
-    if (!world.unlocked) continue;
-    const opponent = [...world.opponents]
-      .sort((a, b) => a.position - b.position)
-      .find((o) => o.state === "available");
-    if (opponent) return `/adventure/${world.id}?opponent=${opponent.id}`;
-  }
-  return null;
+  const next = nextOpponent(adventure);
+  return next ? opponentPath(next) : null;
 }
 
 /**

@@ -6,7 +6,7 @@ Suite à l'audit du parcours complet (création de compte jusqu'au duel, mobile 
 |---|---|---|
 | A | Inscription fiable, et trois bugs de parcours | Fait |
 | B | Première session guidée | Fait |
-| C | Accueil et navigation | À concevoir |
+| C | Accueil et navigation | Fait |
 | D | Duel | À concevoir |
 | E | Finitions (tailles, contrastes, traductions, Marché, compte) | Au fil de l'eau |
 
@@ -81,3 +81,40 @@ La logique est dans `apps/frontend/src/features/onboarding`. Le back n'a pas cha
 
 - « Passer » n'est pas enregistré côté serveur : la carte réapparaît sur un autre appareil tant que le parcours n'est pas fini.
 - Après « Passer », la récompense du jour ne s'ouvre d'elle-même qu'au prochain chargement de l'application.
+
+## Étape C : accueil et navigation
+
+L'accueil répond à « qu'est-ce que je fais maintenant ? », et l'Arène se lit d'un coup d'œil.
+
+| Avant | Maintenant |
+|---|---|
+| Bouton « Jouer » qui ouvre la liste des modes | Bouton « Continuer l'Aventure » qui nomme le prochain adversaire et ouvre sa fiche, avec un lien « Tous les modes » |
+| Missions du jour visibles seulement dans le profil | Trois missions au plus sur l'accueil, celles à réclamer en premier, avec « Réclamer » et « Tout voir » |
+| Boosters à ouvrir placés après la boutique | Boosters à ouvrir placés avant la boutique |
+| Aucun signe qu'une récompense attend | Une pastille sur l'onglet Profil quand une mission ou un succès est à réclamer |
+| Arène : grandes cartes avec listes à puces | Cartes compactes : Aventure, Combat, Défi du jour, Mes decks |
+| Combat annoncé « WIP » et « non fonctionnel » | Mention retirée : le combat entre joueurs fonctionne |
+
+### Règles
+
+- Si toute l'Aventure est terminée, le bouton principal mène au combat entre joueurs. Si l'avancement ne se charge pas, il mène à l'Arène.
+- Les missions de l'accueil restent cachées pendant « Premiers pas ».
+- « Tout voir » ouvre le profil directement sur le bloc des missions (`/profile?tab=missions`).
+- Réclamer une mission met à jour le solde de gold et l'inventaire.
+
+Le calcul des missions à réclamer est dans `apps/frontend/src/features/quests/questView.ts`, commun à l'accueil, au profil et à la barre du bas. Le back n'a pas changé.
+
+### Vérifications
+
+- Typecheck, lint et build du front : OK.
+- Tests : 893 côté front, tous verts avec 4 processus en parallèle.
+- Navigateur (390×844), sur une base locale jetable : accueil pendant et après « Premiers pas », trois missions réclamées (solde passé de 5000 à 5400), « Tout voir », fiche du prochain adversaire, Arène, pastille du profil.
+- Combat entre joueurs avec deux comptes : file d'attente, adversaire trouvé, mains de départ, changement de phase visible par l'adversaire, abandon, résultat et ELO des deux côtés.
+- Non vérifié dans le navigateur : une partie entre joueurs jouée jusqu'au bout sans abandon.
+- Non lancé : les tests e2e Cucumber.
+
+### Points connus
+
+- Sur un écran de 844 px, l'Arène dépasse encore d'environ 75 px : « Mes decks » est visible mais coupé en bas.
+- Un nouveau compte voit tout de suite la pastille du profil : un succès est déjà à réclamer après le choix du deck de départ.
+- `StarterDeckManager.test.tsx` peut dépasser son délai de 5 secondes quand toute la suite tourne sur une machine chargée. Ce test n'a pas été modifié.

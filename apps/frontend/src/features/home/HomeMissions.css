@@ -1,0 +1,107 @@
+.home-missions .home-section__header {
+  margin-bottom: 0.25rem;
+}
+.home-missions__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: #7a1c3b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.home-missions__all:focus-visible {
+  outline: 3px solid #eebc77;
+  outline-offset: 2px;
+}
+.home-missions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-missions__empty,
+.home-missions__error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6a4a30;
+}
+.home-missions__error {
+  margin-top: 0.4rem;
+  color: #a3241b;
+}
+
+.home-mission {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid rgba(61, 16, 32, 0.1);
+  border-radius: 12px;
+  background: #fff;
+}
+.home-mission--done {
+  border-color: #eebc77;
+  background: #fff6ea;
+}
+.home-mission__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.home-mission__title {
+  font-family: "Comfortaa", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #491021;
+}
+.home-mission__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.home-mission__bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(61, 16, 32, 0.1);
+  overflow: hidden;
+}
+.home-mission__bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: #7a1c3b;
+  transition: width 0.4s ease;
+}
+.home-mission__count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #6a4a30;
+}
+.home-mission__side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+/* RewardLabel est dessiné pour le fond sombre du profil. */
+.home-mission .quest-item__reward {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #491021;
+  color: #eebc77;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}

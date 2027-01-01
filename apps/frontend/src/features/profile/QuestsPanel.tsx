@@ -15,6 +15,7 @@ import Button from "../../components/Button";
 import RewardLabel from "../quests/RewardLabel";
 import { useCountdown } from "../quests/useCountdown";
 import { questTitle } from "../quests/questTitle";
+import { isQuestClaimable, questProgress } from "../quests/questView";
 import AchievementsTab from "../achievements/AchievementsTab";
 import "./QuestsPanel.css";
 
@@ -27,15 +28,6 @@ const QUEST_TABS: { key: QuestListKey; labelKey: string; always: boolean }[] = [
   { key: "EVENT", labelKey: "quests.event", always: false },
 ];
 
-function parseProgress(quest: UserQuest): { current: number; target: number } {
-  const conds = quest.progress?.conditions ?? [];
-  if (conds.length === 0) return { current: 0, target: 1 };
-  return {
-    current: conds.reduce((s, c) => s + (c.current ?? 0), 0),
-    target: conds.reduce((s, c) => s + (c.target ?? 1), 0),
-  };
-}
-
 interface QuestItemProps {
   quest: UserQuest;
   busy: boolean;
@@ -47,7 +39,7 @@ interface QuestItemProps {
 
 function QuestItem({ quest, busy, claiming, canReroll, onClaim, onReroll }: QuestItemProps) {
   const { t } = useTranslation();
-  const { current, target } = parseProgress(quest);
+  const { current, target } = questProgress(quest);
   const pct = Math.min(100, Math.round((current / target) * 100));
   const done = quest.isCompleted;
 
@@ -130,7 +122,7 @@ export default function QuestsPanel({ initialTab }: QuestsPanelProps = {}) {
 
   const visibleTabs = QUEST_TABS.filter((tab) => tab.always || quests[tab.key].length > 0);
   const currentList = activeTab === "ACHIEVEMENTS" ? [] : quests[activeTab];
-  const claimable = currentList.filter((q) => q.isCompleted && !q.rewardClaimed);
+  const claimable = currentList.filter(isQuestClaimable);
   const busy = claimMutation.isPending || rerollMutation.isPending || isClaimingAll;
 
   const handleClaimAll = async () => {
@@ -140,6 +132,7 @@ export default function QuestsPanel({ initialTab }: QuestsPanelProps = {}) {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.quests });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.profile });
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.inventory });
     } finally {
       setIsClaimingAll(false);
     }
@@ -166,7 +159,7 @@ export default function QuestsPanel({ initialTab }: QuestsPanelProps = {}) {
             onClick={() => setActiveTab(tab.key)}
           >
             {t(tab.labelKey)}
-            {quests[tab.key].some((q) => q.isCompleted && !q.rewardClaimed) && (
+            {quests[tab.key].some(isQuestClaimable) && (
               <IconBell size={11} color="#eebc77" style={{ marginLeft: 5 }} />
             )}
           </Button>

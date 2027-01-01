@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { IconBulb, IconCheck } from "../../components/Icons";
+import { IconArrowRight, IconBulb, IconCheck } from "../../components/Icons";
 import { PUZZLE_PATH } from "./puzzleView";
 import { useTodayPuzzle } from "./useTodayPuzzle";
 
-/** 4e carte de l'arène : le défi du jour. */
+/** Carte de l'arène : le défi du jour. */
 export default function PuzzleCard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -42,22 +42,25 @@ export default function PuzzleCard() {
     >
       <div className="fh-card__glow" />
       <div className="fh-card__icon">
-        <IconBulb size={44} />
+        <IconBulb size={34} />
       </div>
       <div className="fh-card__body">
         <h2 className="fh-card__title">{t("puzzle.hub.title")}</h2>
         <p className="fh-card__desc">{t("puzzle.hub.desc")}</p>
         {data && (
-          <ul className="fh-card__features">
+          <div className="fh-card__status">
+            {renderBadge()}
             {available && (
-              <li>✦ {t("puzzle.hub.streak", { count: data.streak.current })}</li>
+              <span>
+                {t("puzzle.hub.streak", { count: data.streak.current })}
+              </span>
             )}
-            <li>{renderBadge()}</li>
-          </ul>
+          </div>
         )}
-      </div>
-      <div className="fh-card__cta">
-        {t("puzzle.hub.cta")} <span className="fh-arrow">→</span>
+        <span className="fh-card__cta">
+          {t("puzzle.hub.cta")}{" "}
+          <IconArrowRight size={14} className="fh-arrow" />
+        </span>
       </div>
     </button>
   );

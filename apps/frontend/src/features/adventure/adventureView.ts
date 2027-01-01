@@ -30,6 +30,29 @@ export function sortWorlds(worlds: AdventureWorldView[]): AdventureWorldView[] {
   return [...worlds].sort((a, b) => a.order - b.order || a.id - b.id);
 }
 
+export interface AdventureTarget {
+  world: AdventureWorldView;
+  opponent: AdventureOpponentView;
+}
+
+/** Prochaine IA à battre : la première jouable, dans l'ordre de progression. */
+export function nextOpponent(
+  overview: AdventureOverview,
+): AdventureTarget | null {
+  for (const world of sortWorlds(overview.worlds)) {
+    if (!world.unlocked) continue;
+    const opponent = [...world.opponents]
+      .sort((a, b) => a.position - b.position)
+      .find((o) => o.state === "available");
+    if (opponent) return { world, opponent };
+  }
+  return null;
+}
+
+/** Chemin d'aventure qui s'ouvre sur la fiche de cette IA. */
+export const opponentPath = ({ world, opponent }: AdventureTarget): string =>
+  `/adventure/${world.id}?opponent=${opponent.id}`;
+
 export function findOpponent(
   overview: AdventureOverview,
   opponentId: number,

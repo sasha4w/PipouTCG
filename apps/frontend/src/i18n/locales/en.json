@@ -57,7 +57,19 @@
     "settings": "Settings",
     "collection": "Collection",
     "play": "Play",
-    "playSub": "Arena, adventure and decks"
+    "playSub": "Arena, adventure and decks",
+    "profileClaimable": "Profile, reward to claim"
+  },
+  "home": {
+    "adventure": "Continue the Adventure",
+    "adventureSub": "Next opponent: {{opponent}} ({{world}})",
+    "pvpSub": "Face another player",
+    "allModes": "All modes",
+    "missions": "Daily quests",
+    "seeAll": "See all",
+    "missionsDone": "All daily quests are done.",
+    "claimError": "The reward could not be claimed. Try again.",
+    "glossarySub": "All cards and their effects"
   },
   "header": {
     "admin": "Admin"
@@ -1411,10 +1423,7 @@
     },
     "hub": {
       "title": "Adventure",
-      "desc": "Face AIs world after world, beat the bosses and win boosters and legendaries.",
-      "f1": "5 AIs per world, including a boss",
-      "f2": "A booster for every first victory",
-      "f3": "Farm rewards every day",
+      "desc": "Beat AIs world after world and win boosters.",
       "cta": "Start the adventure"
     },
     "back_arena_label": "Change game mode",
@@ -1636,19 +1645,13 @@
   },
   "arena": {
     "title": "Arena",
-    "subtitle": "Build your deck, face opponents, climb the leaderboard.",
-    "decksTitle": "Deck Builder",
-    "decksDesc": "Create and manage your decks. Pick your cards, refine your strategy, get ready to fight.",
-    "decksF1": "Up to {{max}} cards per deck",
-    "decksF2": "Max {{copies}} copies per card",
-    "decksF3": "Full filterable library",
+    "subtitle": "Pick a game mode.",
+    "decksTitle": "My decks",
+    "decksDesc": "Create and edit your decks.",
     "decksCta": "Manage my decks",
-    "fightTitle": "Fight (WIP)",
-    "fightDesc": "Face an opponent 1v1 in real time. Spend your Primes, steal the enemy's, and claim victory.",
-    "fightF1": "Matchmaking not working yet",
-    "fightF2": "Live ELO leaderboard",
-    "fightF3": "Match history",
-    "fightCta": "Enter the arena"
+    "fightTitle": "Fight",
+    "fightDesc": "Face another player in real time.",
+    "fightCta": "Find an opponent"
   },
   "puzzle": {
     "admin": {
@@ -1707,7 +1710,7 @@
     },
     "hub": {
       "title": "Daily puzzle",
-      "desc": "A combat brain-teaser: find the right sequence in a single turn.",
+      "desc": "Find the right sequence in a single turn.",
       "cta": "Take the challenge",
       "streak_one": "Streak: {{count}} day",
       "streak_other": "Streak: {{count}} days",

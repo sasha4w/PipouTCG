@@ -57,7 +57,19 @@
     "settings": "Réglages",
     "collection": "Collection",
     "play": "Jouer",
-    "playSub": "Arène, aventure et decks"
+    "playSub": "Arène, aventure et decks",
+    "profileClaimable": "Profil, récompense à réclamer"
+  },
+  "home": {
+    "adventure": "Continuer l'Aventure",
+    "adventureSub": "Prochain adversaire : {{opponent}} ({{world}})",
+    "pvpSub": "Affronte un autre joueur",
+    "allModes": "Tous les modes",
+    "missions": "Missions du jour",
+    "seeAll": "Tout voir",
+    "missionsDone": "Toutes les missions du jour sont terminées.",
+    "claimError": "La récompense n'a pas pu être réclamée. Réessaie.",
+    "glossarySub": "Toutes les cartes et leurs effets"
   },
   "header": {
     "admin": "Admin"
@@ -1412,10 +1424,7 @@
     },
     "hub": {
       "title": "Aventure",
-      "desc": "Affronte des IA monde après monde, bats les boss et remporte boosters et légendaires.",
-      "f1": "5 IA par monde, dont un boss",
-      "f2": "Un booster à chaque première victoire",
-      "f3": "Des récompenses à farmer chaque jour",
+      "desc": "Bats les IA monde après monde et gagne des boosters.",
       "cta": "Partir à l'aventure"
     },
     "back_arena_label": "Changer de mode",
@@ -1637,19 +1646,13 @@
   },
   "arena": {
     "title": "Arène",
-    "subtitle": "Construis ton deck, affronte des adversaires, grimpe dans le classement.",
-    "decksTitle": "Deck Builder",
-    "decksDesc": "Crée et gère tes decks. Choisis tes cartes, affine ta stratégie, prépare-toi au combat.",
-    "decksF1": "Jusqu'à {{max}} cartes par deck",
-    "decksF2": "Max {{copies}} exemplaires par carte",
-    "decksF3": "Bibliothèque complète filtrable",
+    "subtitle": "Choisis ton mode de jeu.",
+    "decksTitle": "Mes decks",
+    "decksDesc": "Crée et modifie tes decks.",
     "decksCta": "Gérer mes decks",
-    "fightTitle": "Combat (WIP)",
-    "fightDesc": "Affronte un adversaire en 1v1 en temps réel. Dépense tes Primes, vole celles de l'ennemi, et remporte la victoire.",
-    "fightF1": "Fonction Match non fonctionnelle",
-    "fightF2": "Classement ELO en direct",
-    "fightF3": "Historique des matchs",
-    "fightCta": "Rejoindre l'arène"
+    "fightTitle": "Combat",
+    "fightDesc": "Affronte un autre joueur en temps réel.",
+    "fightCta": "Chercher un adversaire"
   },
   "puzzle": {
     "admin": {
@@ -1708,7 +1711,7 @@
     },
     "hub": {
       "title": "Défi du jour",
-      "desc": "Un casse-tête de combat : trouve le bon enchaînement en un tour.",
+      "desc": "Trouve le bon enchaînement en un tour.",
       "cta": "Relever le défi",
       "streak_one": "Série : {{count}} jour",
       "streak_other": "Série : {{count}} jours",
