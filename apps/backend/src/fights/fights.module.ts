@@ -81,6 +81,6 @@ import { BuffsCalculatorService } from './buffs-calculator.service';
     // Gateway
     FightsGateway,
   ],
-  exports: [GameEngine],
+  exports: [GameEngine, FightsService],
 })
 export class FightsModule {}

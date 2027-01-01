@@ -8,7 +8,7 @@ Suite à l'audit du parcours complet (création de compte jusqu'au duel, mobile 
 | B | Première session guidée | Fait |
 | C | Accueil et navigation | Fait |
 | D | Duel | Fait |
-| E | Finitions (tailles, contrastes, traductions, Marché, compte) | Au fil de l'eau |
+| E | Finitions (lisibilité, messages d'erreur, Marché, compte) | Fait |
 
 ## Étape A : inscription fiable
 
@@ -158,3 +158,43 @@ Le choix de la phrase est dans `barReasonKey` (`apps/frontend/src/features/fight
 - Lors du premier essai, l'onglet de test a planté au tour 38 d'une partie sans aucune carte posée. Une seconde longue partie, arrêtée au tour 34 par deck vide, n'a pas planté et la mémoire est restée stable. La cause n'est pas connue.
 - Le message « Adversaire trouvé » recouvre quelques secondes le titre de l'écran de main de départ.
 - En 360×640 pendant le tutoriel, la bulle laisse peu de hauteur : les zones sont très petites.
+
+## Étape E : finitions
+
+Textes lisibles, erreurs qui disent quoi faire, Marché plus dense, et gestion de son compte dans les réglages.
+
+| Avant | Maintenant |
+|---|---|
+| Petits textes sous 11 px, gris ou beige pâle | Environ 11 px au minimum et couleurs plus foncées, 168 réglages CSS revus |
+| Erreurs techniques ou génériques | Une phrase qui dit quoi faire, en français, anglais et coréen |
+| Messages d'erreur vite disparus, avec des emojis | 6 secondes à l'écran, icônes SVG |
+| Marché : une grande carte par annonce | Une ligne compacte par annonce ; toucher la carte l'ouvre en grand avec ses effets |
+| Mot de passe modifiable seulement par e-mail | Réglages, section « Compte » : changer son mot de passe |
+| Aucun moyen de supprimer son compte | Réglages, section « Compte » : suppression définitive, confirmée par le mot de passe |
+
+### Règles
+
+- Changer le mot de passe et supprimer le compte demandent le mot de passe actuel, avec 5 essais par minute.
+- La suppression est refusée pendant une partie ou une recherche d'adversaire, et pour un compte administrateur.
+- La suppression efface la collection, les decks, l'inventaire et la progression, et retire les annonces du Marché. Tout se fait en une transaction : en cas d'erreur, rien n'est supprimé.
+- Les parties et les ventes passées restent, pour l'historique des autres joueurs. La ligne du compte est gardée mais rendue anonyme (« Compte supprimé (n° …) »), sans pseudo ni e-mail.
+- Les éléments désactivés restent pâles exprès.
+
+Les messages d'erreur sont choisis dans `apps/frontend/src/utils/playerError.ts`. Le compte est géré dans `apps/backend/src/auth/account.service.ts` et `apps/frontend/src/features/account/`. Une nouvelle entité qui appartient à un joueur doit être ajoutée à `OWNED_ENTITIES` dans ce service, sinon la suppression d'un compte l'oublie ou échoue.
+
+### Vérifications
+
+- Typecheck, lint et build : OK.
+- Tests : 1982 côté back, 939 côté front, tous verts.
+- Navigateur (390×844), sur une base locale jetable : achat, achat sans assez de gold (trois langues), vente, changement de mot de passe, puis suppression du compte. Après la suppression : compte anonyme en base, cartes et decks effacés, annonces retirées du Marché, connexion refusée.
+- Cet essai a révélé une erreur 500 à la suppression, que les tests simulés ne voyaient pas. Elle est corrigée et un test la surveille.
+- Pages principales parcourues sans débordement horizontal, et une partie entre deux comptes jouée jusqu'au bout.
+- Non vérifié dans le navigateur : les autres messages d'erreur en anglais et en coréen, et la relecture du coréen par une personne qui le parle.
+- Non lancé : les tests e2e Cucumber.
+
+### Points connus
+
+- Après un changement de mot de passe ou une suppression, une session déjà ouverte sur un autre appareil reste valable jusqu'à son expiration (1 ou 30 jours). Le back ne vérifie pas encore cela.
+- Les journaux de parties et de l'IA gardent le numéro du compte supprimé, sans son nom.
+- Les textes imprimés sur les cartes miniatures restent très petits : la carte en grand sert à les lire.
+- Problème déjà présent, non corrigé ici : `GET /transactions/offers` renvoie le profil complet du vendeur, dont son solde de gold, aux autres joueurs.

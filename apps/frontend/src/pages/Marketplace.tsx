@@ -15,7 +15,7 @@ import {
   type UserInventory,
   type UserMe,
 } from "../services/user.service";
-import { apiErrorMessage } from "../utils/errors";
+import { playerErrorMessage } from "../utils/playerError";
 import { useFilters } from "../hooks/useFilters";
 import "./Marketplace.css";
 import { QUERY_KEYS } from "../utils/querykeys";
@@ -128,7 +128,7 @@ const Marketplace = () => {
   }, [availableItems, selectedInventoryId]);
 
   const getDisplayName = (listing: Transaction) =>
-    listing.itemName || `Objet #${listing.productId}`;
+    listing.itemName || `${t("marketplace.filter.product")} #${listing.productId}`;
 
   /** Quantité déjà en vente + exemplaires encore en inventaire. */
   const getMaxQuantity = (listing: Transaction) => {
@@ -178,13 +178,8 @@ const Marketplace = () => {
       setSelectedInventoryId("");
       addToast(t("marketplace.toast.sell_success"), "success");
     } catch (error) {
-      const message = apiErrorMessage(error) ?? "";
       addToast(
-        message
-          ? t("marketplace.toast.sell_error", { message })
-          : t("marketplace.toast.sell_error", {
-              message: t("marketplace.toast.buy_error_default"),
-            }),
+        playerErrorMessage(error, t, "marketplace.toast.sell_error"),
         "error",
       );
     } finally {
@@ -202,9 +197,12 @@ const Marketplace = () => {
       await transactionService.cancel(id);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.inventory });
       addToast(t("marketplace.toast.cancel_success"), "success");
-    } catch {
+    } catch (error) {
       queryClient.setQueryData(QUERY_KEYS.myListings, snapshot);
-      addToast(t("marketplace.toast.cancel_error"), "error");
+      addToast(
+        playerErrorMessage(error, t, "marketplace.toast.cancel_error"),
+        "error",
+      );
     } finally {
       setLoadingAction(null);
     }
@@ -247,11 +245,8 @@ const Marketplace = () => {
       addToast(t("marketplace.toast.update_success"), "success");
     } catch (error) {
       queryClient.setQueryData(QUERY_KEYS.myListings, snapshot);
-      const message = apiErrorMessage(error);
       addToast(
-        message
-          ? t("marketplace.toast.update_error_detail", { message })
-          : t("marketplace.toast.update_error"),
+        playerErrorMessage(error, t, "marketplace.toast.update_error"),
         "error",
       );
     } finally {
@@ -273,26 +268,10 @@ const Marketplace = () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.salesAll });
       addToast(t("marketplace.toast.buy_success"), "success");
     } catch (error) {
-      const raw = apiErrorMessage(error) ?? "";
-      let userMessage = t("marketplace.toast.buy_error_default");
-      if (
-        raw.toLowerCase().includes("gold") ||
-        raw.toLowerCase().includes("or")
-      )
-        userMessage = t("marketplace.toast.buy_no_gold");
-      else if (
-        raw.toLowerCase().includes("propre") ||
-        raw.toLowerCase().includes("own")
-      )
-        userMessage = t("marketplace.toast.buy_own");
-      else if (
-        raw.toLowerCase().includes("disponible") ||
-        raw.toLowerCase().includes("available")
-      )
-        userMessage = t("marketplace.toast.buy_unavailable");
-      else if (raw)
-        userMessage = t("marketplace.toast.buy_error", { message: raw });
-      addToast(userMessage, "error");
+      addToast(
+        playerErrorMessage(error, t, "marketplace.toast.buy_error"),
+        "error",
+      );
     } finally {
       setLoadingAction(null);
     }

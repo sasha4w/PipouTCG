@@ -131,7 +131,7 @@ describe("DailyRewardModal", () => {
     const client = renderModal(1000);
     await click(await screen.findByRole("button", { name: /réclamer/i }));
     await click(await screen.findByRole("button", { name: /sauver pour 300 gold/i }));
-    expect(await screen.findByText("Erreur lors du rachat.")).toBeInTheDocument();
+    expect(await screen.findByText("daily.claim_error")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /réclamer/i })).toBeEnabled();
     expect(screen.queryByRole("button", { name: /repartir à j1/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /sauver pour/i })).not.toBeInTheDocument();

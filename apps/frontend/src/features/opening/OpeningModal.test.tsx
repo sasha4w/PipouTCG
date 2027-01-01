@@ -111,12 +111,12 @@ describe("OpeningModal", () => {
     );
   });
 
-  it("API failure shows server message, back to tear, no reveal, retry possible", async () => {
-    openBooster.mockRejectedValueOnce(new AppError("Pas assez de boosters", { category: "API", statusCode: 400 }));
+  it("API failure explains what to do, back to tear, no reveal, retry possible", async () => {
+    openBooster.mockRejectedValueOnce(new AppError("Tu ne possèdes pas ce booster", { category: "API", statusCode: 400 }));
     openBooster.mockResolvedValueOnce({ cards: [mk("common")] });
     const { invalidate } = setup(booster({ available: 10 }));
     fireEvent.click(screen.getByText("tear"));
-    expect(await screen.findByText("Pas assez de boosters")).toBeInTheDocument();
+    expect(await screen.findByText("errors.item_gone")).toBeInTheDocument();
     expect(screen.getByTestId("pack-tear")).toBeInTheDocument();
     expect(screen.queryByTestId("reveal-root")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "×5" })).toBeInTheDocument();
@@ -128,11 +128,11 @@ describe("OpeningModal", () => {
     expect(keys).toContainEqual(QUERY_KEYS.inventory);
     fireEvent.click(screen.getByText("tear"));
     await waitFor(() => expect(openBooster).toHaveBeenCalledTimes(2));
-    expect(screen.queryByText("Pas assez de boosters")).not.toBeInTheDocument();
+    expect(screen.queryByText("errors.item_gone")).not.toBeInTheDocument();
   });
 
-  it("network failure falls back to generic message", async () => {
-    openBooster.mockRejectedValue(new Error("Network Error"));
+  it("unknown failure falls back to generic message", async () => {
+    openBooster.mockRejectedValue(new Error("boom"));
     setup(booster());
     fireEvent.click(screen.getByText("tear"));
     expect(await screen.findByText("opening.error")).toBeInTheDocument();

@@ -150,14 +150,17 @@ describe("StarterDeckModal", () => {
 
   it("affiche l'erreur du serveur et revient à la sélection", async () => {
     vi.mocked(starterDeckService.claim).mockRejectedValue(
-      new AppError("Starter indisponible", { category: "API" }),
+      new AppError("Starter Deck déjà réclamé", {
+        category: "API",
+        statusCode: 400,
+      }),
     );
     setup();
     await userEvent.click(chooseName("Pipou"));
     await userEvent.click(
       await screen.findByRole("button", { name: t("starter.confirm") }),
     );
-    expect(await screen.findByText("Starter indisponible")).toBeInTheDocument();
+    expect(await screen.findByText(t("errors.starter_claimed"))).toBeInTheDocument();
     await waitFor(() => expect(chooseName("Pipou")).toBeInTheDocument());
   });
 });

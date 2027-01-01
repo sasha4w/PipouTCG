@@ -73,7 +73,7 @@
   flex-wrap: wrap;
   font-family: "Comfortaa", sans-serif;
   font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.75);
   margin: 0;
   line-height: 1.45;
 }
@@ -91,15 +91,15 @@
   align-items: center;
   gap: 3px;
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-stat strong {
   color: #eebc77;
 }
 .drm-stat-sep {
   color: rgba(255, 255, 255, 0.2);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
 }
 
 /* ── Bloc commun ── */
@@ -124,8 +124,8 @@
 .drm-cal__dow {
   text-align: center;
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.55rem;
-  color: rgba(255, 255, 255, 0.3);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-cal__day {
   height: 24px;
@@ -135,8 +135,8 @@
   border-radius: 6px;
   border: 1.5px solid transparent;
   font-family: "Lilita One", cursive;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-cal__day--claimed {
   background: rgba(112, 184, 112, 0.18);
@@ -152,7 +152,7 @@
 }
 .drm-cal__day--future,
 .drm-cal__day--past {
-  color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.6);
 }
 .drm-cal__day[data-today="true"] {
   border-color: #eebc77;
@@ -191,10 +191,10 @@
 }
 .drm-today__meta {
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.58rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-today__value {
   font-family: "Lilita One", cursive;
@@ -204,8 +204,8 @@
 }
 .drm-today__label {
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 /* ── Prochain palier ── */
@@ -224,8 +224,8 @@
 }
 .drm-ms__count {
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-ms__bar {
   height: 6px;
@@ -256,11 +256,11 @@
 }
 .drm-ms__chip {
   font-family: "Lilita One", cursive;
-  font-size: 0.56rem;
+  font-size: 0.68rem;
   padding: 2px 7px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-ms__chip.is-done {
   border-color: rgba(112, 184, 112, 0.5);
@@ -300,15 +300,15 @@
 }
 .drm-reward__type {
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-reward__badge {
   display: flex;
   align-items: center;
   gap: 3px;
   font-family: "Comfortaa", sans-serif;
-  font-size: 0.55rem;
+  font-size: 0.72rem;
   color: #eebc77;
   background: rgba(238, 188, 119, 0.15);
   padding: 2px 6px;
@@ -342,7 +342,7 @@
 .drm-loading-text {
   font-family: "Comfortaa", sans-serif;
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.75);
 }
 .drm-error {
   margin: 0;

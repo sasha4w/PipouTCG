@@ -1,4 +1,5 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
+import i18n from "../i18n";
 import { logError, AppError } from "../utils/errors";
 import Button from "./Button";
 import { IconAlert } from "./Icons";
@@ -85,11 +86,10 @@ export class ErrorBoundary extends Component<Props, State> {
                 <IconAlert size={48} />
               </div>
               <h1 className="error-boundary-title">
-                Oups! Une erreur s'est produite
+                {i18n.t("errors.boundary_title")}
               </h1>
               <p className="error-boundary-message">
-                Nous nous excusons pour le désagrément. Veuillez rafraîchir la
-                page ou réessayer.
+                {i18n.t("errors.boundary_text")}
               </p>
 
               {import.meta.env.DEV && this.state.error && (
@@ -111,14 +111,14 @@ export class ErrorBoundary extends Component<Props, State> {
                   className="error-boundary-action"
                   onClick={this.handleReset}
                 >
-                  Réessayer
+                  {i18n.t("errors.boundary_retry")}
                 </Button>
                 <Button
                   variant="ghost-bordeaux"
                   className="error-boundary-action"
                   onClick={() => (window.location.href = "/")}
                 >
-                  Accueil
+                  {i18n.t("errors.boundary_home")}
                 </Button>
               </div>
             </div>

@@ -1,135 +1,107 @@
-/* ── Grille des annonces ── */
+/* ══════════════════════════════════════════════
+   ANNONCE (onglets Achat et Vente)
+   Une ligne : la carte à gauche, les infos et l'action à droite.
+══════════════════════════════════════════════ */
 .marketplace-listings {
-  display: flex;
-  gap: 2rem;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
-  flex-direction: column;
-  align-items: center;
-}
-/* ── La Carte (Base Uiverse adaptée) ── */
-.marketplace-listing {
-  width: 280px;
-  height: 270px;
-  background: #1a1a1a; /* Fond sombre */
-  border-radius: 20px;
-  box-shadow: -8px 8px 0px 0px rgba(122, 28, 59, 0.2); /* Ombre bordeaux */
-  border: solid 2px #333;
-  overflow: hidden;
-  position: relative;
-  transition: all 0.4s ease;
-  font-family: "Comfortaa", sans-serif;
-  transform: rotate(2deg) skewX(2deg); /* L'effet incliné */
-  display: flex;
-  flex-direction: column;
-  cursor: default;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 0.75rem;
 }
 
-/* Effet de brillance (cardbrightfilter) */
-.marketplace-listing::after {
-  content: "";
-  width: 450px;
-  height: 200px;
-  background-color: rgba(255, 255, 255, 0.1);
+.marketplace-listing {
+  display: flex;
+  gap: 0.85rem;
+  padding: 0.7rem;
+  background: #fff;
+  border: 1.5px solid rgba(61, 16, 32, 0.12);
+  border-radius: 16px;
+  font-family: "Comfortaa", system-ui, sans-serif;
+}
+
+/* ── Vignette ── */
+.marketplace-listing__preview {
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+  width: 88px;
+}
+
+.marketplace-listing__card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.marketplace-listing__card:focus-visible {
+  outline: 2px solid #7a1c3b;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.marketplace-listing__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88px;
+  border-radius: 12px;
+  background: rgba(238, 188, 119, 0.25);
+}
+
+.marketplace-listing__qty {
   position: absolute;
-  transform: rotate(-40deg) translateX(-15%) translateY(-160%);
-  transition: all 0.6s ease;
-  z-index: 1;
+  top: -6px;
+  right: -6px;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #7a1c3b;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
   pointer-events: none;
 }
 
-.marketplace-listing:hover {
-  transform: translateY(-10px) rotate(0deg) skewX(0deg); /* Se redresse au hover */
-  box-shadow: 0px 15px 30px rgba(0, 0, 0, 0.5);
-  border-color: #7a1c3b;
-}
-
-.marketplace-listing:hover::after {
-  transform: rotate(-42deg) translateX(-15%) translateY(-70%);
-}
-
-/* ── Haut de la carte (Image / Nom) ── */
-.marketplace-listing__top {
-  width: 100%;
-  height: 65%;
+/* ── Infos et action ── */
+.marketplace-listing__body {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  color: #fff;
-  padding: 1rem;
-  text-align: center;
-  background: linear-gradient(to bottom, #252525, #1a1a1a);
+  gap: 0.35rem;
 }
 
 .marketplace-listing__name {
+  margin: 0;
   font-family: "Lilita One", cursive;
-  font-size: 1.2rem;
-  margin-top: 10px;
-  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #491021;
+  overflow-wrap: anywhere;
 }
 
-/* Badge Quantité (cardnewfilter) */
-.marketplace-listing__qty {
-  position: absolute;
-  top: 0;
-  left: 20px;
-  width: 60px;
-  height: 25px;
-  background-color: #7a1c3b;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0 0 10px 10px;
-  font-weight: bold;
+.marketplace-listing__seller,
+.marketplace-listing__total {
   font-size: 0.8rem;
-  z-index: 2;
+  color: #6b4a3a;
+  overflow-wrap: anywhere;
 }
 
-/* ── Bas de la carte (Prix / Vendeur / Bouton) ── */
-.marketplace-listing__bottom {
-  width: 100%;
-  height: 35%;
-  background-color: #fff;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.3s ease;
-}
-
-.marketplace-listing__seller {
-  font-size: 0.75rem;
-  color: #666;
-}
-
-.marketplace-listing__price {
-  font-family: "Lilita One", cursive;
-  font-size: 1.1rem;
+.marketplace-listing__unit-price {
+  font-size: 0.9rem;
+  font-weight: 700;
   color: #7a1c3b;
-  border-top: 1px solid #eee;
-  padding-top: 5px;
+}
+
+.marketplace-listing__actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
-
-/* ── Annonce de carte : la carte (CardDisplay) remplace l'icône ── */
-.marketplace-listing.marketplace-listing--card {
-  height: auto;
-}
-
-.marketplace-listing--card .marketplace-listing__top {
-  height: auto;
-  padding: 1.5rem 1rem 1.1rem;
-}
-
-.marketplace-listing--card .marketplace-listing__bottom {
-  height: auto;
-}
-
-.marketplace-listing__card-preview {
-  width: 120px;
-  pointer-events: none;
+.marketplace-listing__actions > * {
+  flex: 1 1 auto;
 }

@@ -1,7 +1,14 @@
+import type { ReactNode } from "react";
 import type { Toast, ToastType } from "../hooks/useToast";
 import Button from "./Button";
-import { IconClose } from "./Icons";
+import { IconAlert, IconCheck, IconClose } from "./Icons";
 import "../hooks/useToast.css";
+
+const ICONS: Record<ToastType, ReactNode> = {
+  success: <IconCheck size={18} />,
+  error: <IconAlert size={18} />,
+  warning: <IconAlert size={18} />,
+};
 
 export const ToastContainer = ({
   toasts,
@@ -10,12 +17,6 @@ export const ToastContainer = ({
   toasts: Toast[];
   onRemove: (id: number) => void;
 }) => {
-  const icons: Record<ToastType, string> = {
-    success: "✓",
-    error: "✕",
-    warning: "⚠",
-  };
-
   return (
     <div className="toast-container">
       {toasts.map((toast) => (
@@ -24,7 +25,7 @@ export const ToastContainer = ({
           className={`toast toast--${toast.type}`}
           onClick={() => onRemove(toast.id)}
         >
-          <span className="toast__icon">{icons[toast.type]}</span>
+          <span className="toast__icon">{ICONS[toast.type]}</span>
           <span className="toast__message">{toast.message}</span>
           <Button
             variant="ghost-bordeaux"

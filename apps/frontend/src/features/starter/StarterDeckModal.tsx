@@ -11,7 +11,7 @@ import {
 import type { Card } from "../../services/card.service";
 import { starterDeckService } from "../../services/starterDeck.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import type { ToastType } from "../../hooks/useToast";
 import Button from "../../components/Button";
 import {
@@ -100,7 +100,7 @@ export default function StarterDeckModal({
       setPhase("done");
     },
     onError: (e) => {
-      setError(apiErrorMessage(e) ?? t("starter.error"));
+      setError(playerErrorMessage(e, t, "starter.error"));
       setPhase("browse");
     },
     onSettled: () => {

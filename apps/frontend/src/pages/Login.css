@@ -215,7 +215,7 @@
     box-shadow 0.2s ease;
 }
 .login-input::placeholder {
-  color: #c4a898;
+  color: #857068;
   font-size: 0.85rem;
 }
 .login-input:focus {
@@ -246,7 +246,7 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #c4a898;
+  color: #75645c;
   cursor: pointer;
   transition: color 0.2s ease;
 }

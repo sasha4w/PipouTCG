@@ -37,9 +37,9 @@
   line-height: 1.15;
 }
 .card-row__meta {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
 }
 .card-row__eye {
   flex: none;

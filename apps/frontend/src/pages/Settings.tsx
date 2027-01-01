@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import SoundSettings from "../components/SoundSettings";
 import AnimationSettings from "../components/AnimationSettings";
 import Button from "../components/Button";
+import AccountSettings from "../features/account/AccountSettings";
 import i18n from "../i18n";
 import "./Settings.css";
 
@@ -88,6 +89,10 @@ const Settings = () => {
           </select>
         </div>
       </div>
+
+      <Section label={t("settings.account.title")}>
+        <AccountSettings />
+      </Section>
 
       <Button
         variant="danger"

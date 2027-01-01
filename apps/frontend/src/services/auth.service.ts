@@ -1,4 +1,8 @@
 import { api } from "../api/api";
+import type {
+  ChangePasswordRequest,
+  DeleteAccountRequest,
+} from "@pipou/shared";
 import { clearAuthToken, setAuthToken } from "../api/authToken";
 
 export const authService = {
@@ -24,6 +28,17 @@ export const authService = {
       clearAuthToken();
     }
   },
+  async changePassword(currentPassword: string, newPassword: string) {
+    const body: ChangePasswordRequest = { currentPassword, newPassword };
+    await api.patch("/account/password", body);
+  },
+
+  async deleteAccount(password: string) {
+    const body: DeleteAccountRequest = { password };
+    await api.post("/account/delete", body);
+    clearAuthToken();
+  },
+
   async checkAuth() {
     try {
       const res = await api.get("/auth/me");

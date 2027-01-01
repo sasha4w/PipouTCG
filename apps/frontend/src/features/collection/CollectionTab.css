@@ -25,7 +25,7 @@
   font-size: 0.78rem;
 }
 .collection-tab__lock-text {
-  color: #a08070;
+  color: #75645c;
 }
 
 .collection-tab {
@@ -38,7 +38,7 @@
 .collection-tab__result-count {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   text-align: left;
 }
 /* ── Pagination ── */
@@ -51,14 +51,14 @@
 .collection-tab__pagination-info {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
 }
 /* ── Empty state ── */
 .collection-tab__empty {
   text-align: center;
   padding: 1.5rem 1rem;
   font-size: 0.82rem;
-  color: #a08070;
+  color: #75645c;
   font-weight: 600;
 }
 /* ── Toggle cartes manquantes ── */
@@ -68,7 +68,7 @@
   gap: 6px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   cursor: pointer;
   user-select: none;
 }
@@ -93,7 +93,7 @@
 .collection-tab__set-count {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   background: rgba(122, 28, 59, 0.08);
   padding: 2px 8px;
   border-radius: 10px;

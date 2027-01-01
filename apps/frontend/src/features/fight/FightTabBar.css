@@ -18,8 +18,8 @@
   background: transparent;
   cursor: pointer;
   font-family: Comfortaa, sans-serif;
-  font-size: 10px;
-  color: #bbb;
+  font-size: 0.72rem;
+  color: #75645c;
   font-weight: 700;
   transition:
     background 0.15s,
@@ -30,7 +30,7 @@
 
 .ftb-tab:hover {
   background: #fdf6f0;
-  color: #a07060;
+  color: #6b4a3a;
 }
 
 .ftb-tab--active {

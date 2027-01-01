@@ -123,7 +123,7 @@ describe("AdventureFight", () => {
   it("affiche un refus de lancement sans partie reprise", () => {
     renderFight();
     serverSends("fight:error", { message: "Deck invalide" });
-    expect(screen.getByText("Le combat n'a pas pu démarrer : Deck invalide")).toBeInTheDocument();
+    expect(screen.getByText(/Le combat n'a pas pu démarrer\. Retourne à l'aventure/)).toBeInTheDocument();
   });
 
   it("renvoie vers le duel JcJ si la partie reprise n'est pas contre une IA", () => {
@@ -209,7 +209,7 @@ describe("AdventureFight", () => {
     renderFight();
     serverSends("fight:game_over", { winner: 1, endReason: "primes_depleted" });
     expect(screen.getByText("VICTOIRE !")).toBeInTheDocument();
-    expect(screen.getByText("Récompenses indisponibles")).toBeInTheDocument();
+    expect(screen.getByText(/Ta victoire est bien enregistrée/)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 

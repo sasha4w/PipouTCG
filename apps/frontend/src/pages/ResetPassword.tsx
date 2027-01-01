@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { PASSWORD_MIN_LENGTH } from "@pipou/shared";
 import Button from "../components/Button";
+import { IconAlert, IconCheck } from "../components/Icons";
 import { api } from "../api/api";
+import { playerErrorMessage } from "../utils/playerError";
 import "./Login.css";
 
 const ResetPassword = () => {
@@ -18,7 +21,7 @@ const ResetPassword = () => {
   const handleSubmit = async () => {
     setError("");
     setSuccess("");
-    if (password.length < 6) {
+    if (password.length < PASSWORD_MIN_LENGTH) {
       setError(t("login.err_too_short"));
       return;
     }
@@ -30,8 +33,8 @@ const ResetPassword = () => {
       await api.post("/auth/reset-password", { token, newPassword: password });
       setSuccess(t("login.success_updated"));
       setTimeout(() => navigate("/login"), 2000);
-    } catch {
-      setError(t("login.err_invalid_token"));
+    } catch (e) {
+      setError(playerErrorMessage(e, t, "login.err_invalid_token"));
     }
   };
 
@@ -47,12 +50,12 @@ const ResetPassword = () => {
         </div>
         {error && (
           <div className="login-message login-message--error">
-            <span>⚠</span> {error}
+            <IconAlert size={16} /> {error}
           </div>
         )}
         {success && (
           <div className="login-message login-message--success">
-            <span>✓</span> {success}
+            <IconCheck size={16} /> {success}
           </div>
         )}
         <div className="login-form">

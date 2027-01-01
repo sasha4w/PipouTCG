@@ -168,7 +168,7 @@ button.hud-phase-chip {
   cursor: pointer;
 }
 .hud-icon-btn--opp {
-  color: #888;
+  color: #75645c;
 }
 .hud-icon-btn:disabled {
   opacity: 0.35;
@@ -240,7 +240,7 @@ button.hud-phase-chip {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 9px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #eebc77;
   opacity: 0.85;

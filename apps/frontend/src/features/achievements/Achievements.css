@@ -107,7 +107,7 @@
 .ach-sheet__tier--claimed { opacity: 0.6; }
 .ach-sheet__tier--ready { border: 1px solid rgba(238, 188, 119, 0.5); }
 .ach-sheet__goal { display: flex; flex-direction: column; min-width: 0; }
-.ach-sheet__tier-name { font-size: 0.68rem; font-weight: 800; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; }
-.ach-sheet__state { font-size: 0.68rem; color: rgba(255, 255, 255, 0.45); }
+.ach-sheet__tier-name { font-size: 0.72rem; font-weight: 800; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; }
+.ach-sheet__state { font-size: 0.72rem; color: rgba(255, 255, 255, 0.45); }
 .ach-sheet__title-reward { margin: 0; font-size: 0.78rem; font-weight: 700; color: #eebc77; }
 .ach-sheet__done { margin: 0; text-align: center; font-size: 0.8rem; color: rgba(255, 255, 255, 0.5); }

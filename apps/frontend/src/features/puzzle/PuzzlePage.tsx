@@ -10,7 +10,7 @@ import {
   IconGold,
 } from "../../components/Icons";
 import { QUERY_KEYS } from "../../utils/querykeys";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import {
   PUZZLE_PLAY_PATH,
   countdown,
@@ -69,7 +69,7 @@ export default function PuzzlePage() {
         {isLoading && <Loading message={t("puzzle.loading")} />}
         {error && (
           <p className="pz-msg">
-            {apiErrorMessage(error) ?? t("puzzle.errors.load")}
+            {playerErrorMessage(error, t, "puzzle.errors.load")}
           </p>
         )}
         {data && !puzzle && <p className="pz-msg">{t("puzzle.none_today")}</p>}

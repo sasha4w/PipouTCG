@@ -25,6 +25,7 @@ import {
   parseLessonId,
 } from "./tutorialView";
 import "../fight/FightPage.css";
+import { translateServerText } from "../../utils/playerError";
 import "./Tutorial.css";
 
 /** Données que la fin d'une leçon peut changer. */
@@ -166,7 +167,10 @@ function TutorialFight({ userId, lessonId }: Props) {
         <div className="tut-wait">
           <IconScroll size={48} />
           <p className={startError !== null ? "tut-error" : undefined}>
-            {startError ?? t("tutorial.ui.starting")}
+            {startError === null
+              ? t("tutorial.ui.starting")
+              : (translateServerText(startError, t) ??
+                t("tutorial.ui.startError"))}
           </p>
           <Button variant="ghost-bordeaux" onClick={backToLessons}>
             <IconArrowLeft size={16} />

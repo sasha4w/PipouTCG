@@ -59,6 +59,28 @@ export interface ResetPasswordRequest {
   newPassword: string;
 }
 
+/** Corps de `PATCH /account/password`. */
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
+/** Corps de `POST /account/delete` : le mot de passe confirme la demande. */
+export interface DeleteAccountRequest {
+  password: string;
+}
+
+/** Ce qui bloque une action sur le compte : mauvais mot de passe, partie en cours. */
+export type AccountErrorField = "password" | "match";
+
+/** Corps des refus 400 et 409 des routes `/account`. */
+export interface AccountErrorResponse {
+  statusCode: 400 | 409;
+  error: string;
+  message: string;
+  field: AccountErrorField;
+}
+
 // ─── Cards & sets ─────────────────────────────────────────────────────────────
 
 export interface CreateCardRequest {

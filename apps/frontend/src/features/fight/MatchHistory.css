@@ -13,7 +13,7 @@
 }
 
 .mh-muted {
-  color: #aaa;
+  color: #75645c;
   font-size: 13px;
 }
 
@@ -48,7 +48,7 @@
 
 .mh-stat-label {
   font-size: 12px;
-  color: #aaa;
+  color: #75645c;
 }
 
 /* History list */
@@ -80,7 +80,7 @@
 
 .mh-row-meta {
   font-size: 12px;
-  color: #aaa;
+  color: #75645c;
 }
 
 .mh-row-result {

@@ -8,24 +8,24 @@
 }
 
 /* ══════════════════════════════════════════════
-   SÉLECTEUR DE QUANTITÉ (sur chaque listing)
+   SÉLECTEUR DE QUANTITÉ (annonce de plusieurs exemplaires)
 ══════════════════════════════════════════════ */
 .marketplace-listing__qty-selector {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.5rem 0.75rem;
-  border-top: 1px solid rgba(122, 28, 59, 0.12);
-  border-bottom: 1px solid rgba(122, 28, 59, 0.12);
 }
 
-.marketplace-qty-input {
+.marketplace-listing .marketplace-qty-input {
+  flex: 1;
+  min-width: 0;
   width: 44px;
+  max-width: 64px;
   padding: 0.3rem 0.4rem;
   border-radius: 7px;
   border: 1px solid rgba(122, 28, 59, 0.3);
-  background: rgba(255, 255, 255, 0.04);
-  color: #f5e6d0;
+  background: #fdfbf6;
+  color: #491021;
   font-size: 0.85rem;
   font-weight: 600;
   font-family: "JetBrains Mono", monospace;
@@ -36,42 +36,16 @@
   appearance: textfield;
 }
 
-.marketplace-qty-input::-webkit-inner-spin-button,
-.marketplace-qty-input::-webkit-outer-spin-button {
+.marketplace-listing .marketplace-qty-input::-webkit-inner-spin-button,
+.marketplace-listing .marketplace-qty-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   appearance: none;
 }
 
-.marketplace-qty-input:focus {
+.marketplace-listing .marketplace-qty-input:focus {
   border-color: rgba(122, 28, 59, 0.65);
 }
 
-.marketplace-qty-input:disabled {
+.marketplace-listing .marketplace-qty-input:disabled {
   opacity: 0.4;
-}
-
-.marketplace-qty-max {
-  margin-left: auto;
-}
-
-/* ══════════════════════════════════════════════
-   PRIX (bloc inférieur du listing)
-══════════════════════════════════════════════ */
-.marketplace-listing__price-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.marketplace-listing__unit-price {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #d4a85c;
-  font-family: "JetBrains Mono", monospace;
-}
-
-.marketplace-listing__total-price {
-  font-size: 0.72rem;
-  color: rgba(245, 230, 208, 0.5);
-  font-family: "Comfortaa", system-ui, sans-serif;
 }

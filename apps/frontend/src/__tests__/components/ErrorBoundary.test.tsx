@@ -1,5 +1,6 @@
-import { describe, it, expect, vi } from "vitest";
+import { beforeAll, describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import i18n from "../../i18n";
 import { ErrorBoundary } from "../../components/ErrorBoundary";
 
 /**
@@ -15,6 +16,10 @@ const ThrowError = () => {
 const SafeComponent = () => <div>Safe content</div>;
 
 describe("ErrorBoundary", () => {
+  beforeAll(async () => {
+    await i18n.changeLanguage("fr");
+  });
+
   it("should render children when there is no error", () => {
     render(
       <ErrorBoundary>
@@ -36,10 +41,10 @@ describe("ErrorBoundary", () => {
     );
 
     expect(
-      screen.getByText(/Oups! Une erreur s'est produite/i)
+      screen.getByText(/Oups ! Une erreur s'est produite/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Veuillez rafraîchir la page/i)
+      screen.getByText(/recharge la page ou retourne à l'accueil/i)
     ).toBeInTheDocument();
   });
 

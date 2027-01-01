@@ -223,7 +223,7 @@ describe("DestroyTab", () => {
     await waitFor(() => expect(forgeService.usable).toHaveBeenCalled());
     const before = vi.mocked(forgeService.usable).mock.calls.length;
     fireEvent.click(within(dialog).getByRole("button", { name: "Détruire" }));
-    expect(await screen.findByText("Copies insuffisantes")).toBeInTheDocument();
+    expect(await screen.findByText(/La destruction n'a pas abouti/)).toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await waitFor(() =>
       expect(vi.mocked(forgeService.usable).mock.calls.length).toBeGreaterThan(

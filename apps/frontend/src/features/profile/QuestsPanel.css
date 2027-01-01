@@ -49,7 +49,7 @@
 
 .quests-panel__empty {
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.75);
   text-align: center;
   padding: 0.5rem 0;
   font-weight: 600;
@@ -124,7 +124,7 @@
 .quest-item__progress-text {
   font-size: 0.7rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
   white-space: nowrap;
   min-width: 36px;
   text-align: right;
@@ -136,14 +136,14 @@
 }
 .quest-item__claimed {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.75);
   align-self: flex-end;
 }
 
 .quests-panel__reset {
   font-size: 0.72rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .quest-item__reroll {

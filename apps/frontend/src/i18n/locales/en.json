@@ -49,6 +49,40 @@
     "btn_register_loading": "Creating account…",
     "btn_forgot_loading": "Sending…"
   },
+  "errors": {
+    "network": "Can't reach the server. Check your connection, then try again.",
+    "rate_limit": "Too many actions at once. Wait a minute, then try again.",
+    "server": "The server ran into a problem. Try again in a moment.",
+    "no_gold": "You don't have enough gold. Finish quests or sell cards on the market to earn some.",
+    "listing_gone": "This listing is no longer available. Pick another one.",
+    "own_listing": "This is your own listing. You can edit or cancel it in the Sell tab.",
+    "quantity": "That quantity is no longer available. Pick a smaller one.",
+    "not_owned": "You don't have enough free copies. Lower the quantity or unlock copies in your collection.",
+    "already_claimed": "This reward has already been claimed.",
+    "not_ready": "The goal isn't reached yet. Finish it, then come back to claim your reward.",
+    "reroll_used": "You already swapped a quest today. Come back tomorrow.",
+    "no_other_quest": "There is no other quest to offer right now. Try again tomorrow.",
+    "rescue_expired": "This streak can no longer be saved. Start again from day 1.",
+    "banner_gone": "This banner has ended. Check the other offers in the shop.",
+    "item_gone": "You no longer own this item. Reload the page to see your current inventory.",
+    "starter_claimed": "You already received your Starter Deck. You'll find it in your decks.",
+    "starter_unavailable": "Starter Decks aren't available right now. Try again later.",
+    "puzzle_expired": "This is no longer today's puzzle. Reload the page to play the new one.",
+    "match_running": "You already have a game in progress. Finish it before starting another.",
+    "boundary_title": "Oops! Something went wrong",
+    "boundary_text": "Try again. If the error comes back, reload the page or go back home.",
+    "boundary_retry": "Try again",
+    "boundary_home": "Home"
+  },
+  "daily": {
+    "claim_error": "The reward couldn't be claimed. Try again in a moment.",
+    "rescue_error": "Your streak couldn't be saved. Try again in a moment.",
+    "restart_error": "The streak couldn't restart. Try again in a moment.",
+    "rescued": "Streak saved! {{gold}} gold spent."
+  },
+  "shop": {
+    "buy_error": "The purchase didn't go through and no gold was spent. Try again in a moment."
+  },
   "nav": {
     "home": "Home",
     "profile": "Profile",
@@ -83,7 +117,26 @@
     "animations_label": "Duel animations",
     "animations_auto": "Auto (system)",
     "animations_full": "Full",
-    "animations_reduced": "Reduced"
+    "animations_reduced": "Reduced",
+    "account": {
+      "title": "Account",
+      "password_title": "Change my password",
+      "current_password": "Current password",
+      "password_submit": "Save",
+      "password_done": "Password changed.",
+      "password_error": "The password wasn't changed. Try again in a moment.",
+      "err_wrong_password": "That isn't your current password. Check it, then try again.",
+      "delete_title": "Delete my account",
+      "delete_text": "Your cards, decks, gold and progress will be erased, and your listings removed from the market. This is permanent.",
+      "delete_kept": "Your past opponents keep their games in their history, without your username.",
+      "delete_open": "Delete my account",
+      "delete_password": "Enter your password to confirm",
+      "delete_confirm": "Delete permanently",
+      "delete_cancel": "Keep my account",
+      "delete_error": "Your account wasn't deleted. Try again in a moment.",
+      "delete_match": "You have a game in progress or you're looking for an opponent. Finish that first, then try again.",
+      "delete_admin": "An admin account can't be deleted here."
+    }
   },
   "privacy": {
     "private": "Private profile",
@@ -143,7 +196,7 @@
     "destroy_submit": "Destroy",
     "destroy_cancel": "Cancel",
     "destroy_pending": "Destroying...",
-    "destroy_error": "Could not destroy.",
+    "destroy_error": "The cards weren't destroyed and you still have them. Reload the page, then try again.",
     "destroy_success_one": "{{count}} copy destroyed: +{{dust}} dust.",
     "destroy_success_other": "{{count}} copies destroyed: +{{dust}} dust.",
     "destroy_manual_title": "Card by card",
@@ -166,7 +219,7 @@
     "forge_forging": "Forging...",
     "forge_reforge": "Forge again",
     "forge_success": "Forge successful: {{name}} obtained.",
-    "forge_error": "Forge failed.",
+    "forge_error": "The forge didn't go through and you still have your cards. Reload the page, then try again.",
     "forge_no_inputs": "No forgeable card.",
     "forge_pick_target": "Choose {{name}}",
     "forge_not_owned": "not owned",
@@ -178,8 +231,8 @@
     "lock_label": "Lock copies of {{name}}",
     "locked_count_one": "{{count}} locked",
     "locked_count_other": "{{count}} locked",
-    "lock_error": "Could not lock.",
-    "error": "Could not load the collection."
+    "lock_error": "The lock wasn't saved. Reload the page, then try again.",
+    "error": "Your collection didn't load. Reload the page."
   },
   "quests": {
     "title": "Quests",
@@ -246,10 +299,10 @@
       "information": "Information",
       "reward": "Rewards"
     },
-    "empty": "Nothing new 🎉",
-    "error": "Couldn't load the inbox",
+    "empty": "Nothing new",
+    "error": "Your inbox didn't load. Reload the page.",
     "retry": "Retry",
-    "claim_error": "Couldn't claim the reward",
+    "claim_error": "The reward couldn't be claimed. Try again in a moment.",
     "quest_completed": "Quest completed",
     "drop_title": "Booster opened: {{booster}}",
     "drop_new": "New",
@@ -273,7 +326,7 @@
     "xp": "XP",
     "level": "lvl",
     "loading": "Loading profile...",
-    "error": "Failed to load profile",
+    "error": "The profile didn't load. Reload the page.",
     "collection_tab": "Collection",
     "stats_tab": "Statistics"
   },
@@ -319,13 +372,13 @@
       "buy": "Buy",
       "sell": "Sell"
     },
+    "inspect": "View {{name}} up close",
     "buy": {
       "title": "Market",
       "empty": "No listing matches your search.",
       "search_placeholder": "Search an item or seller...",
       "seller": "By:",
       "unit_price": "{{price}} G / unit",
-      "total_price": "Total: {{total}} G",
       "btn_buy": "Buy ({{total}} G)",
       "loading": "...",
       "history_title": "Recent Market Sales",
@@ -356,7 +409,7 @@
       "type_bundles": "Bundles",
       "stock_count": "{{count}} {{type}} in stock",
       "stock_empty": "No {{type}} available",
-      "inventory_empty": "Your inventory is empty for this item type.",
+      "inventory_empty": "You have no item of this type to sell.",
       "no_filter_results": "No card matches the filters.",
       "no_results": "No results for \"{{search}}\".",
       "search_placeholder": "Search...",
@@ -368,9 +421,9 @@
       "btn_sell": "Sell ×{{qty}} — {{total}} G",
       "btn_sell_default": "Sell",
       "btn_selling": "Listing...",
-      "warn_no_item": "Please select an item.",
+      "warn_no_item": "Pick an item to sell first.",
       "warn_qty": "Quantity must be at least 1.",
-      "warn_stock": "Insufficient stock. You have {{count}} copy(ies).",
+      "warn_stock": "You only have {{count}} copy(ies). Lower the quantity.",
       "warn_price": "Price must be at least 1 gold."
     },
     "filter": {
@@ -416,29 +469,23 @@
       "units_suffix": "{{count}} u",
       "per_unit": "{{price}} G/u",
       "show_player": "Show {{name}}'s sales",
-      "error": "Stats unavailable: {{message}}",
-      "error_default": "Stats unavailable.",
+      "error": "The stats didn't load. Reload the page.",
       "unknown_item": "Item #{{id}}"
     },
     "toast": {
-      "buy_success": "🎉 Purchase successful! The item is in your inventory.",
-      "buy_no_gold": "Purchase failed: not enough gold. 💰",
-      "buy_own": "Purchase failed: you cannot buy your own listing.",
-      "buy_unavailable": "Purchase failed: this listing is no longer available.",
-      "buy_error": "Purchase failed: {{message}}",
-      "buy_error_default": "Purchase failed.",
-      "sell_success": "✨ Listing created successfully!",
-      "sell_error": "Listing failed: {{message}}",
-      "cancel_success": "Listing cancelled. The item has been returned to your inventory.",
-      "cancel_error": "Unable to cancel listing.",
+      "buy_success": "Purchase complete! The item is in your inventory.",
+      "buy_error": "The purchase didn't go through and no gold was spent. Reload the page, then try again.",
+      "sell_success": "Your listing is live!",
+      "sell_error": "The listing wasn't created. Check the quantity and price, then try again.",
+      "cancel_success": "Listing cancelled. The item is back in your inventory.",
+      "cancel_error": "The listing couldn't be cancelled. Reload the page: it may already be sold.",
       "update_success": "Listing updated.",
-      "update_error": "Unable to update listing.",
-      "update_error_detail": "Unable to update listing: {{message}}",
+      "update_error": "The listing wasn't updated. Check the quantity and price, then try again.",
       "update_warn": "Quantity and price must be greater than 0.",
-      "warn_no_item": "Please select an item to sell.",
+      "warn_no_item": "Pick an item to sell first.",
       "warn_qty": "Quantity must be greater than 0.",
       "warn_price": "Price must be greater than 0.",
-      "warn_stock": "Insufficient stock. You only have {{count}} copy(ies)."
+      "warn_stock": "You only have {{count}} copy(ies). Lower the quantity."
     },
     "qty": {
       "reduce": "Decrease quantity",
@@ -1292,7 +1339,7 @@
   },
   "achievements": {
     "tab": "Achievements",
-    "error": "Couldn't load achievements.",
+    "error": "Your achievements didn't load. Reload the page.",
     "loading": "Loading achievements…",
     "unlocked": "{{count}} / {{total}} tiers",
     "title_label": "Title",
@@ -1381,7 +1428,7 @@
     "back_arena": "Modes",
     "back_worlds": "Worlds",
     "loading": "Loading adventure…",
-    "error": "Could not load the adventure.",
+    "error": "The adventure didn't load. Reload the page.",
     "empty": "No world available yet.",
     "rewards_today": "Today's farm rewards",
     "world_label": "World {{order}} · {{name}}",
@@ -1425,7 +1472,7 @@
       "preparing": "Preparing the fight against {{name}}…",
       "preparing_generic": "Preparing the fight…",
       "no_deck": "Pick a deck on the AI sheet first.",
-      "failed": "The fight could not start: {{message}}",
+      "failed": "The fight couldn't start. Go back to the adventure, then try again.",
       "back": "Back to the world",
       "surrender_confirm": "Surrender the fight?"
     },
@@ -1445,7 +1492,7 @@
       "unlocked": "{{name}} unlocked!",
       "replay": "Play again",
       "back": "Back to the world",
-      "unavailable": "Rewards unavailable",
+      "unavailable": "The rewards can't be shown. Your win is saved.",
       "worlds": "Change world"
     },
     "hub": {
@@ -1558,7 +1605,7 @@
     "confirm_title": "Confirm your choice",
     "confirm_text": "You will receive the {{name}} deck and {{gold}} gold. This choice is final: there is no second Starter Deck.",
     "confirm": "Confirm",
-    "error": "Could not confirm your choice. Please try again in a moment.",
+    "error": "Your choice wasn't saved. Try again in a moment.",
     "done_title": "{{name}} is yours!",
     "how_to_play": "How to play it",
     "done_button": "Let's go!",
@@ -1586,7 +1633,7 @@
     "count_other": "{{count}} cards",
     "back": "Back",
     "loading": "Loading cards...",
-    "error": "Couldn't load the cards",
+    "error": "The cards didn't load. Reload the page.",
     "empty": "No card matches.",
     "view": "View {{name}}",
     "noEffect": "No effect",
@@ -1792,7 +1839,7 @@
     "unlimited": "Unlimited attempts. Next puzzle in {{time}}",
     "none_today": "No puzzle today. Come back tomorrow!",
     "errors": {
-      "load": "Could not load the daily puzzle"
+      "load": "The daily puzzle didn't load. Reload the page."
     }
   },
   "starter_admin": {
@@ -1821,7 +1868,7 @@
     "quantity": "Quantity to open",
     "seeResults": "See results",
     "bundleContents": "Bundle contents",
-    "error": "Error while opening.",
+    "error": "The opening didn't go through. Check your inventory, then try again.",
     "open": "Open",
     "title": "Open",
     "availableLabel_one": "available",
@@ -1854,7 +1901,8 @@
       "quitConfirm": "Leave the lesson? You will earn nothing unless you finish it.",
       "opponentPlaying": "The opponent is playing…",
       "yourMove": "Your move",
-      "loadError": "Could not load the lessons.",
+      "loadError": "The lessons didn't load. Reload the page.",
+      "startError": "The lesson couldn't start. Go back to the list, then try again.",
       "starting": "Preparing the lesson…",
       "resultTitleDone": "Lesson complete!",
       "resultTitleQuit": "Lesson interrupted",

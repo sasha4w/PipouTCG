@@ -78,93 +78,86 @@ const BuyTab = ({
         )}
         {filteredListings?.map((listing: Transaction) => {
           const qty = getQty(listing.id);
-          const totalForQty = listing.unitPrice * qty;
           const isLoading = loadingAction === listing.id;
 
           return (
             <div
               key={listing.id}
-              className={`marketplace-listing${listing.card ? " marketplace-listing--card" : ""}`}
+              className="marketplace-listing"
             >
               <ListingPreview
                 listing={listing}
                 name={getDisplayName(listing)}
               />
 
-              <div className="marketplace-listing__qty-selector">
-                <Button
-                  variant="ghost-gold"
-                  size="icon"
-                  onClick={() => setQty(listing.id, listing.quantity, qty - 1)}
-                  disabled={qty <= 1 || isLoading}
-                  aria-label={t("marketplace.qty.reduce")}
-                >
-                  <IconMinus size={16} />
-                </Button>
-                <input
-                  className="marketplace-qty-input"
-                  type="number"
-                  min={1}
-                  max={listing.quantity}
-                  value={qty}
-                  onChange={(e) =>
-                    setQty(listing.id, listing.quantity, Number(e.target.value))
-                  }
-                  disabled={isLoading}
-                />
-                <Button
-                  variant="ghost-gold"
-                  size="icon"
-                  onClick={() => setQty(listing.id, listing.quantity, qty + 1)}
-                  disabled={qty >= listing.quantity || isLoading}
-                  aria-label={t("marketplace.qty.increase")}
-                >
-                  <IconPlus size={16} />
-                </Button>
-                {listing.quantity > 1 && (
-                  <Button
-                    variant="ghost-gold"
-                    size="sm"
-                    className="marketplace-qty-max"
-                    onClick={() =>
-                      setQty(listing.id, listing.quantity, listing.quantity)
-                    }
-                    disabled={isLoading}
-                  >
-                    {t("marketplace.qty.max")}
-                  </Button>
-                )}
-              </div>
-
-              <div className="marketplace-listing__bottom">
+              <div className="marketplace-listing__body">
+                <h3 className="marketplace-listing__name">
+                  {getDisplayName(listing)}
+                </h3>
                 <span className="marketplace-listing__seller">
                   {t("marketplace.buy.seller")}{" "}
                   <strong>{listing.seller?.username || "—"}</strong>
                 </span>
-                <div className="marketplace-listing__price">
-                  <div className="marketplace-listing__price-info">
-                    <span className="marketplace-listing__unit-price">
-                      {t("marketplace.buy.unit_price", {
-                        price: listing.unitPrice,
-                      })}
-                    </span>
-                    {qty > 1 && (
-                      <span className="marketplace-listing__total-price">
-                        {t("marketplace.buy.total_price", {
-                          total: totalForQty,
-                        })}
-                      </span>
-                    )}
+                <span className="marketplace-listing__unit-price">
+                  {t("marketplace.buy.unit_price", {
+                    price: listing.unitPrice,
+                  })}
+                </span>
+                {listing.quantity > 1 && (
+                  <div className="marketplace-listing__qty-selector">
+                    <Button
+                      variant="ghost-bordeaux"
+                      size="icon"
+                      onClick={() => setQty(listing.id, listing.quantity, qty - 1)}
+                      disabled={qty <= 1 || isLoading}
+                      aria-label={t("marketplace.qty.reduce")}
+                    >
+                      <IconMinus size={16} />
+                    </Button>
+                    <input
+                      className="marketplace-qty-input"
+                      type="number"
+                      aria-label={t("marketplace.modal.quantity")}
+                      min={1}
+                      max={listing.quantity}
+                      value={qty}
+                      onChange={(e) =>
+                        setQty(listing.id, listing.quantity, Number(e.target.value))
+                      }
+                      disabled={isLoading}
+                    />
+                    <Button
+                      variant="ghost-bordeaux"
+                      size="icon"
+                      onClick={() => setQty(listing.id, listing.quantity, qty + 1)}
+                      disabled={qty >= listing.quantity || isLoading}
+                      aria-label={t("marketplace.qty.increase")}
+                    >
+                      <IconPlus size={16} />
+                    </Button>
+                    <Button
+                      variant="ghost-bordeaux"
+                      size="sm"
+                      onClick={() =>
+                        setQty(listing.id, listing.quantity, listing.quantity)
+                      }
+                      disabled={isLoading}
+                    >
+                      {t("marketplace.qty.max")}
+                    </Button>
                   </div>
-                  <Button
-                    onClick={() => onBuyListing(listing.id, qty)}
-                    disabled={isLoading}
-                  >
-                    {isLoading
-                      ? t("marketplace.buy.loading")
-                      : t("marketplace.buy.btn_buy", { total: totalForQty })}
-                  </Button>
-                </div>
+                )}
+                <Button
+                  fullWidth
+                  onClick={() => onBuyListing(listing.id, qty)}
+                  disabled={isLoading}
+                >
+                  {isLoading
+                    ? t("marketplace.buy.loading")
+                    : t("marketplace.buy.btn_buy", {
+                        total: listing.unitPrice * qty,
+                      })}
+                </Button>
               </div>
             </div>
           );

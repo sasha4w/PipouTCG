@@ -5,7 +5,7 @@
 
 .zr-label {
   font-size: 11px;
-  color: #bbb;
+  color: #75645c;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -78,7 +78,7 @@
 
 .zr-empty-name {
   color: #75645c;
-  font-size: 10px;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -733,7 +733,7 @@
   justify-content: center;
   gap: 3px;
   padding: 1px 3px;
-  font-size: 9px;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -830,7 +830,7 @@
   position: absolute;
   top: 4px;
   right: 6px;
-  font-size: 9px;
+  font-size: 0.68rem;
   letter-spacing: 1px;
   color: rgba(230, 230, 255, 0.85);
   animation: zr-status-float 1.6s ease-in-out infinite;

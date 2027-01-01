@@ -61,7 +61,7 @@
   justify-content: center;
   color: #3d1020;
   font-family: "Lilita One", cursive;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
@@ -96,7 +96,7 @@
 }
 .banner-card__price-original {
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: line-through;
   font-family: "Comfortaa", sans-serif;
 }
@@ -141,9 +141,15 @@
   opacity: 0.5;
 }
 
+.banner-card__error {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffc4da;
+}
 .banner-card__timer {
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
   font-family: "Comfortaa", sans-serif;
   text-align: center;
 }

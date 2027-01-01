@@ -49,6 +49,40 @@
     "btn_register_loading": "Création du compte…",
     "btn_forgot_loading": "Envoi…"
   },
+  "errors": {
+    "network": "Serveur injoignable. Vérifie ta connexion, puis réessaie.",
+    "rate_limit": "Trop d'actions d'un coup. Attends une minute, puis réessaie.",
+    "server": "Le serveur a rencontré un problème. Réessaie dans un instant.",
+    "no_gold": "Tu n'as pas assez de gold. Termine des quêtes ou vends des cartes au marché pour en gagner.",
+    "listing_gone": "Cette annonce n'est plus disponible. Choisis-en une autre.",
+    "own_listing": "C'est ta propre annonce. Tu peux la modifier ou l'annuler dans l'onglet Vente.",
+    "quantity": "Cette quantité n'est plus disponible. Choisis-en une plus petite.",
+    "not_owned": "Tu n'as pas assez d'exemplaires libres. Baisse la quantité ou déverrouille des copies dans ta collection.",
+    "already_claimed": "Cette récompense a déjà été réclamée.",
+    "not_ready": "L'objectif n'est pas encore atteint. Termine-le, puis reviens réclamer ta récompense.",
+    "reroll_used": "Tu as déjà changé une quête aujourd'hui. Reviens demain.",
+    "no_other_quest": "Aucune autre quête à te proposer pour le moment. Réessaie demain.",
+    "rescue_expired": "Cette série ne peut plus être sauvée. Repars au jour 1.",
+    "banner_gone": "Cette bannière est terminée. Regarde les autres offres de la boutique.",
+    "item_gone": "Tu ne possèdes plus cet objet. Recharge la page pour voir ton inventaire à jour.",
+    "starter_claimed": "Tu as déjà reçu ton Starter Deck. Retrouve-le dans tes decks.",
+    "starter_unavailable": "Les Starter Decks ne sont pas disponibles pour le moment. Réessaie plus tard.",
+    "puzzle_expired": "Ce défi n'est plus celui du jour. Recharge la page pour jouer le nouveau.",
+    "match_running": "Tu as déjà une partie en cours. Termine-la avant d'en lancer une autre.",
+    "boundary_title": "Oups ! Une erreur s'est produite",
+    "boundary_text": "Réessaie. Si l'erreur revient, recharge la page ou retourne à l'accueil.",
+    "boundary_retry": "Réessayer",
+    "boundary_home": "Accueil"
+  },
+  "daily": {
+    "claim_error": "La récompense n'a pas pu être réclamée. Réessaie dans un instant.",
+    "rescue_error": "Ta série n'a pas pu être sauvée. Réessaie dans un instant.",
+    "restart_error": "La série n'a pas pu repartir. Réessaie dans un instant.",
+    "rescued": "Série sauvée ! {{gold}} gold dépensés."
+  },
+  "shop": {
+    "buy_error": "L'achat n'a pas abouti et aucun gold n'a été dépensé. Réessaie dans un instant."
+  },
   "nav": {
     "home": "Accueil",
     "profile": "Profil",
@@ -83,7 +117,26 @@
     "animations_label": "Animations de duel",
     "animations_auto": "Auto (système)",
     "animations_full": "Complètes",
-    "animations_reduced": "Réduites"
+    "animations_reduced": "Réduites",
+    "account": {
+      "title": "Compte",
+      "password_title": "Changer mon mot de passe",
+      "current_password": "Mot de passe actuel",
+      "password_submit": "Enregistrer",
+      "password_done": "Mot de passe changé.",
+      "password_error": "Le mot de passe n'a pas été changé. Réessaie dans un instant.",
+      "err_wrong_password": "Ce n'est pas ton mot de passe actuel. Vérifie-le, puis réessaie.",
+      "delete_title": "Supprimer mon compte",
+      "delete_text": "Tes cartes, tes decks, ton gold et ta progression seront effacés, et tes annonces retirées du marché. C'est définitif.",
+      "delete_kept": "Tes anciens adversaires garderont leurs matchs dans leur historique, sans ton pseudo.",
+      "delete_open": "Supprimer mon compte",
+      "delete_password": "Entre ton mot de passe pour confirmer",
+      "delete_confirm": "Supprimer définitivement",
+      "delete_cancel": "Garder mon compte",
+      "delete_error": "Ton compte n'a pas été supprimé. Réessaie dans un instant.",
+      "delete_match": "Tu as une partie en cours ou tu cherches un adversaire. Termine d'abord, puis réessaie.",
+      "delete_admin": "Un compte admin ne peut pas être supprimé ici."
+    }
   },
   "privacy": {
     "private": "Profil privé",
@@ -143,7 +196,7 @@
     "destroy_submit": "Détruire",
     "destroy_cancel": "Annuler",
     "destroy_pending": "Destruction...",
-    "destroy_error": "Destruction impossible.",
+    "destroy_error": "La destruction n'a pas abouti et tes cartes sont intactes. Recharge la page, puis réessaie.",
     "destroy_success_one": "{{count}} copie détruite : +{{dust}} de poussière.",
     "destroy_success_other": "{{count}} copies détruites : +{{dust}} de poussière.",
     "destroy_manual_title": "Carte par carte",
@@ -166,7 +219,7 @@
     "forge_forging": "Forge en cours...",
     "forge_reforge": "Reforger",
     "forge_success": "Forge réussie : {{name}} obtenue.",
-    "forge_error": "Forge impossible.",
+    "forge_error": "La forge n'a pas abouti et tes cartes sont intactes. Recharge la page, puis réessaie.",
     "forge_no_inputs": "Aucune carte forgeable.",
     "forge_pick_target": "Choisir {{name}}",
     "forge_not_owned": "non possédée",
@@ -178,8 +231,8 @@
     "lock_label": "Verrouiller des copies de {{name}}",
     "locked_count_one": "{{count}} verrouillée",
     "locked_count_other": "{{count}} verrouillées",
-    "lock_error": "Impossible de verrouiller.",
-    "error": "Impossible de charger la collection."
+    "lock_error": "Le verrou n'a pas été enregistré. Recharge la page, puis réessaie.",
+    "error": "Ta collection ne s'est pas chargée. Recharge la page."
   },
   "quests": {
     "title": "Missions",
@@ -246,10 +299,10 @@
       "information": "Information",
       "reward": "Récompense"
     },
-    "empty": "Rien de nouveau 🎉",
-    "error": "Impossible de charger la boîte",
+    "empty": "Rien de nouveau",
+    "error": "Ta boîte ne s'est pas chargée. Recharge la page.",
     "retry": "Réessayer",
-    "claim_error": "Impossible de réclamer la récompense",
+    "claim_error": "La récompense n'a pas pu être réclamée. Réessaie dans un instant.",
     "quest_completed": "Quête terminée",
     "drop_title": "Booster ouvert : {{booster}}",
     "drop_new": "Nouvelle",
@@ -273,7 +326,7 @@
     "xp": "XP",
     "level": "lvl",
     "loading": "Chargement du profil...",
-    "error": "Impossible de charger le profil",
+    "error": "Le profil ne s'est pas chargé. Recharge la page.",
     "collection_tab": "Collection",
     "stats_tab": "Statistiques"
   },
@@ -319,13 +372,13 @@
       "buy": "Achat",
       "sell": "Vente"
     },
+    "inspect": "Voir {{name}} en grand",
     "buy": {
       "title": "Marché",
-      "empty": "Aucune annonce ne correspond à votre recherche.",
+      "empty": "Aucune annonce ne correspond à ta recherche.",
       "search_placeholder": "Rechercher un objet ou un vendeur...",
       "seller": "Par :",
       "unit_price": "{{price}} G / unité",
-      "total_price": "Total : {{total}} G",
       "btn_buy": "Acheter ({{total}} G)",
       "loading": "...",
       "history_title": "Ventes Récentes du Marché",
@@ -356,7 +409,7 @@
       "type_bundles": "Bundles",
       "stock_count": "{{count}} {{type}} en stock",
       "stock_empty": "Aucun(e) {{type}} disponible",
-      "inventory_empty": "Votre inventaire est vide pour ce type d'objet.",
+      "inventory_empty": "Tu n'as aucun objet de ce type à vendre.",
       "no_filter_results": "Aucune carte ne correspond aux filtres.",
       "no_results": "Aucun résultat pour « {{search}} ».",
       "search_placeholder": "Rechercher...",
@@ -368,9 +421,9 @@
       "btn_sell": "Vendre ×{{qty}} — {{total}} G",
       "btn_sell_default": "Vendre",
       "btn_selling": "Mise en vente...",
-      "warn_no_item": "Veuillez sélectionner un objet.",
+      "warn_no_item": "Choisis d'abord un objet à vendre.",
       "warn_qty": "La quantité doit être d'au moins 1.",
-      "warn_stock": "Stock insuffisant. Vous avez {{count}} exemplaire(s).",
+      "warn_stock": "Tu n'as que {{count}} exemplaire(s). Baisse la quantité.",
       "warn_price": "Le prix doit être d'au moins 1 gold."
     },
     "filter": {
@@ -416,29 +469,23 @@
       "units_suffix": "{{count}} u",
       "per_unit": "{{price}} G/u",
       "show_player": "Voir les ventes de {{name}}",
-      "error": "Statistiques indisponibles : {{message}}",
-      "error_default": "Statistiques indisponibles.",
+      "error": "Les statistiques ne se sont pas chargées. Recharge la page.",
       "unknown_item": "Objet #{{id}}"
     },
     "toast": {
-      "buy_success": "🎉 Achat réussi ! L'objet est dans votre inventaire.",
-      "buy_no_gold": "Achat impossible : vous n'avez pas assez de gold. 💰",
-      "buy_own": "Achat impossible : vous ne pouvez pas acheter votre propre annonce.",
-      "buy_unavailable": "Achat impossible : cette annonce n'est plus disponible.",
-      "buy_error": "Achat impossible : {{message}}",
-      "buy_error_default": "Achat impossible.",
-      "sell_success": "✨ Mise en vente réussie !",
-      "sell_error": "Mise en vente impossible : {{message}}",
-      "cancel_success": "Annonce annulée. L'objet a été remis dans votre inventaire.",
-      "cancel_error": "Impossible d'annuler l'annonce.",
+      "buy_success": "Achat réussi ! L'objet est dans ton inventaire.",
+      "buy_error": "L'achat n'a pas abouti et aucun gold n'a été dépensé. Recharge la page, puis réessaie.",
+      "sell_success": "Ton annonce est en ligne !",
+      "sell_error": "L'annonce n'a pas été créée. Vérifie la quantité et le prix, puis réessaie.",
+      "cancel_success": "Annonce annulée. L'objet est revenu dans ton inventaire.",
+      "cancel_error": "L'annonce n'a pas pu être annulée. Recharge la page : elle est peut-être déjà vendue.",
       "update_success": "Annonce mise à jour.",
-      "update_error": "Impossible de modifier l'annonce.",
-      "update_error_detail": "Impossible de modifier l'annonce : {{message}}",
+      "update_error": "L'annonce n'a pas été modifiée. Vérifie la quantité et le prix, puis réessaie.",
       "update_warn": "Quantité et prix doivent être supérieurs à 0.",
-      "warn_no_item": "Veuillez sélectionner un objet à vendre.",
+      "warn_no_item": "Choisis d'abord un objet à vendre.",
       "warn_qty": "La quantité doit être supérieure à 0.",
       "warn_price": "Le prix doit être supérieur à 0.",
-      "warn_stock": "Stock insuffisant. Vous avez seulement {{count}} exemplaire(s)."
+      "warn_stock": "Tu n'as que {{count}} exemplaire(s). Baisse la quantité."
     },
     "qty": {
       "reduce": "Réduire la quantité",
@@ -1294,7 +1341,7 @@
   },
   "achievements": {
     "tab": "Succès",
-    "error": "Impossible de charger les succès.",
+    "error": "Tes succès ne se sont pas chargés. Recharge la page.",
     "loading": "Chargement des succès…",
     "unlocked": "{{count}} / {{total}} paliers",
     "title_label": "Titre",
@@ -1383,7 +1430,7 @@
     "back_arena": "Modes",
     "back_worlds": "Mondes",
     "loading": "Chargement de l'aventure…",
-    "error": "Impossible de charger l'aventure.",
+    "error": "L'aventure ne s'est pas chargée. Recharge la page.",
     "empty": "Aucun monde disponible pour le moment.",
     "rewards_today": "Récompenses de farm du jour",
     "world_label": "Monde {{order}} · {{name}}",
@@ -1426,7 +1473,7 @@
       "preparing": "Préparation du combat contre {{name}}…",
       "preparing_generic": "Préparation du combat…",
       "no_deck": "Choisis d'abord un deck sur la fiche de l'IA.",
-      "failed": "Le combat n'a pas pu démarrer : {{message}}",
+      "failed": "Le combat n'a pas pu démarrer. Retourne à l'aventure, puis réessaie.",
       "back": "Retour au monde",
       "surrender_confirm": "Abandonner le combat ?"
     },
@@ -1446,7 +1493,7 @@
       "unlocked": "{{name}} débloqué !",
       "replay": "Rejouer",
       "back": "Retour au monde",
-      "unavailable": "Récompenses indisponibles",
+      "unavailable": "Les récompenses ne s'affichent pas. Ta victoire est bien enregistrée.",
       "worlds": "Changer de monde"
     },
     "hub": {
@@ -1559,7 +1606,7 @@
     "confirm_title": "Confirmer ton choix",
     "confirm_text": "Tu vas recevoir le deck {{name}} et {{gold}} gold. Ce choix est définitif : tu n'auras pas de second Starter Deck.",
     "confirm": "Confirmer",
-    "error": "Impossible de valider ton choix. Réessaie dans un instant.",
+    "error": "Ton choix n'a pas été enregistré. Réessaie dans un instant.",
     "done_title": "{{name}} est à toi !",
     "how_to_play": "Comment le jouer",
     "done_button": "C'est parti !",
@@ -1587,7 +1634,7 @@
     "count_other": "{{count}} cartes",
     "back": "Retour",
     "loading": "Chargement des cartes...",
-    "error": "Impossible de charger les cartes",
+    "error": "Les cartes ne se sont pas chargées. Recharge la page.",
     "empty": "Aucune carte ne correspond.",
     "view": "Voir {{name}}",
     "noEffect": "Aucun effet",
@@ -1793,7 +1840,7 @@
     "unlimited": "Essais illimités. Prochain défi dans {{time}}",
     "none_today": "Pas de défi aujourd'hui. Reviens demain !",
     "errors": {
-      "load": "Impossible de charger le défi du jour"
+      "load": "Le défi du jour ne s'est pas chargé. Recharge la page."
     }
   },
   "starter_admin": {
@@ -1822,7 +1869,7 @@
     "quantity": "Quantité à ouvrir",
     "seeResults": "Voir les résultats",
     "bundleContents": "Contenu du bundle",
-    "error": "Erreur lors de l'ouverture.",
+    "error": "L'ouverture n'a pas abouti. Vérifie ton inventaire, puis réessaie.",
     "open": "Ouvrir",
     "title": "Ouvrir",
     "availableLabel_one": "disponible",
@@ -1855,7 +1902,8 @@
       "quitConfirm": "Quitter la leçon ? Tu ne gagneras rien si tu ne la termines pas.",
       "opponentPlaying": "L'adversaire joue…",
       "yourMove": "À toi de jouer",
-      "loadError": "Impossible de charger les leçons.",
+      "loadError": "Les leçons ne se sont pas chargées. Recharge la page.",
+      "startError": "La leçon n'a pas pu démarrer. Retourne à la liste, puis réessaie.",
       "starting": "Préparation de la leçon…",
       "resultTitleDone": "Leçon terminée !",
       "resultTitleQuit": "Leçon interrompue",

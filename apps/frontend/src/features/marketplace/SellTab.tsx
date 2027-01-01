@@ -85,29 +85,33 @@ const SellTab = ({
             return (
               <div
                 key={listing.id}
-                className={`marketplace-listing${listing.card ? " marketplace-listing--card" : ""}`}
+                className="marketplace-listing"
               >
                 <ListingPreview
                   listing={listing}
                   name={getDisplayName(listing)}
                 />
 
-                <div className="marketplace-listing__bottom marketplace-listing__bottom--sell">
-                  <div className="marketplace-listing__sell-prices">
-                    <span className="marketplace-listing__sell-unit">
-                      {t("marketplace.sell.unit_price", {
-                        price: listing.unitPrice,
-                      })}
-                    </span>
-                    <span className="marketplace-listing__sell-total">
+                <div className="marketplace-listing__body">
+                  <h3 className="marketplace-listing__name">
+                    {getDisplayName(listing)}
+                  </h3>
+                  <span className="marketplace-listing__unit-price">
+                    {t("marketplace.sell.unit_price", {
+                      price: listing.unitPrice,
+                    })}
+                  </span>
+                  {listing.quantity > 1 && (
+                    <span className="marketplace-listing__total">
                       {t("marketplace.sell.total", {
                         total: listing.unitPrice * listing.quantity,
                       })}
                     </span>
-                  </div>
+                  )}
                   <div className="marketplace-listing__actions">
                     <Button
                       variant="ghost-bordeaux"
+                      size="sm"
                       onClick={() => setEditingId(listing.id)}
                       disabled={busy}
                     >
@@ -115,6 +119,7 @@ const SellTab = ({
                     </Button>
                     <Button
                       variant="danger"
+                      size="sm"
                       onClick={() => onCancelListing(listing.id)}
                       disabled={busy}
                     >

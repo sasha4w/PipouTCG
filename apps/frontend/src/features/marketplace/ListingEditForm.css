@@ -4,23 +4,13 @@
    quel que soit l'ordre de chargement.
 ══════════════════════════════════════════════ */
 .marketplace-listing.marketplace-listing--editing {
-  height: auto;
+  flex-direction: column;
   gap: 0.9rem;
   padding: 1.1rem 1.1rem 1.2rem;
   background: linear-gradient(to bottom, #262022, #1a1a1a);
   border-color: #7a1c3b;
   box-shadow: 0 14px 30px rgba(73, 16, 33, 0.35);
-  transform: none;
   color: #f5e6d0;
-}
-
-.marketplace-listing.marketplace-listing--editing:hover {
-  transform: none;
-}
-
-/* Pas de reflet animé pendant la saisie */
-.marketplace-listing.marketplace-listing--editing::after {
-  display: none;
 }
 
 /* ── En-tête ── */
@@ -33,7 +23,7 @@
 }
 
 .listing-edit__eyebrow {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -56,7 +46,7 @@
 }
 
 .listing-edit__label {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -64,8 +54,8 @@
 }
 
 .listing-edit__hint {
-  font-size: 0.7rem;
-  color: rgba(245, 230, 208, 0.55);
+  font-size: 0.78rem;
+  color: rgba(245, 230, 208, 0.8);
 }
 
 .listing-edit__input {

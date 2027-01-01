@@ -8,7 +8,7 @@ import Button from "../../../components/Button";
 import { IconChevronDown } from "../../../components/Icons";
 import { transactionService } from "../../../services/transaction.service";
 import { QUERY_KEYS } from "../../../utils/querykeys";
-import { apiErrorMessage } from "../../../utils/errors";
+import { playerErrorMessage } from "../../../utils/playerError";
 import GoldChart from "./GoldChart";
 import SalesFilterBar from "./SalesFilterBar";
 import SalesList from "./SalesList";
@@ -104,8 +104,6 @@ const SalesHistory = ({
     );
   }
 
-  const errorMessage = stats.isError ? apiErrorMessage(stats.error) : null;
-  const listErrorMessage = list.isError ? apiErrorMessage(list.error) : null;
   const scopeKey = `${filter?.userId ?? "market"}-${filter?.role ?? "both"}`;
 
   return (
@@ -114,9 +112,7 @@ const SalesHistory = ({
 
       {stats.isError ? (
         <p className="sales-history__error" role="alert">
-          {errorMessage
-            ? t("marketplace.sales.error", { message: errorMessage })
-            : t("marketplace.sales.error_default")}
+          {playerErrorMessage(stats.error, t, "marketplace.sales.error")}
         </p>
       ) : (
         <>
@@ -154,9 +150,7 @@ const SalesHistory = ({
             )}
             {list.isError ? (
               <p className="sales-history__error" role="alert">
-                {listErrorMessage
-                  ? t("marketplace.sales.error", { message: listErrorMessage })
-                  : t("marketplace.sales.error_default")}
+                {playerErrorMessage(list.error, t, "marketplace.sales.error")}
               </p>
             ) : (
               <SalesList

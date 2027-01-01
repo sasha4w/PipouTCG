@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import {
   stripEmoji,
   type ClaimDailyResult,
@@ -11,7 +12,7 @@ import { dailyRewardService } from "../services/dailyReward.service";
 import { userService } from "../services/user.service";
 import { QUERY_KEYS } from "../utils/querykeys";
 import type { ToastType } from "../hooks/useToast";
-import { apiErrorMessage } from "../utils/errors";
+import { playerErrorMessage } from "../utils/playerError";
 import Button from "./Button";
 import MonthCalendar from "./daily-reward/MonthCalendar";
 import MilestoneCard from "./daily-reward/MilestoneCard";
@@ -71,6 +72,7 @@ function RewardList({ rewards }: { rewards: DailyRewardGain[] }) {
 }
 
 export default function DailyRewardModal({ onClose, addToast }: DailyRewardModalProps) {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [phase, setPhase] = useState<Phase>("idle");
   const [claimResult, setClaimResult] = useState<ClaimedDailyResult | null>(null);
@@ -110,27 +112,30 @@ export default function DailyRewardModal({ onClose, addToast }: DailyRewardModal
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.dailyRewardStatus });
   };
 
-  // `settle` lets the action move the fallback phase once the streak state has changed server-side.
+  // `settle` lets the action move the fallback phase once the streak state has changed server-side:
+  // from there only the claim can fail, so the message changes too.
   const run = async (
     action: (settle: (phase: Phase) => void) => Promise<void>,
-    fallback: string,
+    fallbackKey: string,
     initialErrorPhase: Phase,
   ) => {
     let errorPhase = initialErrorPhase;
+    let errorKey = fallbackKey;
     setPhase("claiming");
     setError("");
     try {
       await action((phase) => {
         errorPhase = phase;
+        errorKey = "daily.claim_error";
       });
     } catch (e) {
-      setError(apiErrorMessage(e) ?? fallback);
+      setError(playerErrorMessage(e, t, errorKey));
       setPhase(errorPhase);
     }
   };
 
   const handleClaim = () =>
-    run(async () => showResult(await dailyRewardService.claimDaily()), "Erreur lors du claim.", "idle");
+    run(async () => showResult(await dailyRewardService.claimDaily()), "daily.claim_error", "idle");
 
   const handleRescue = () =>
     run(
@@ -138,10 +143,10 @@ export default function DailyRewardModal({ onClose, addToast }: DailyRewardModal
         const res = await dailyRewardService.rescueStreak();
         refreshQueries();
         settle("idle");
-        addToast(`Série sauvée ! ${res.goldSpent} gold dépensés.`, "success");
+        addToast(t("daily.rescued", { gold: res.goldSpent }), "success");
         showResult(await dailyRewardService.claimDaily());
       },
-      "Erreur lors du rachat.",
+      "daily.rescue_error",
       "rescue",
     );
 
@@ -153,7 +158,7 @@ export default function DailyRewardModal({ onClose, addToast }: DailyRewardModal
         settle("idle");
         showResult(await dailyRewardService.claimDaily(), rescue?.streak);
       },
-      "Erreur lors de la réinitialisation.",
+      "daily.restart_error",
       "rescue",
     );
 

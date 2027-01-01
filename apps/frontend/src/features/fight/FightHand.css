@@ -100,7 +100,7 @@
 .fhand-selected-badge {
   background: #7a1c3b;
   color: #fff;
-  font-size: 9px;
+  font-size: 0.68rem;
 }
 
 .fhand-free-label {
@@ -110,7 +110,7 @@
   transform: translateX(-50%);
   background: #27ae60;
   color: #fff;
-  font-size: 8px;
+  font-size: 0.68rem;
   font-weight: 700;
   border-radius: 99px;
   padding: 1px 5px;

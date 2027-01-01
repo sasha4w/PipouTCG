@@ -37,12 +37,12 @@
 
 .lobby-hero-sub {
   font-size: 15px;
-  color: #888;
+  color: #75645c;
   margin: 0;
 }
 
 .lobby-muted {
-  color: #aaa;
+  color: #75645c;
   font-size: 13px;
   margin: 0;
 }
@@ -93,7 +93,7 @@
 .lobby-elo__delta {
   font-weight: 700;
   font-size: 15px;
-  color: #888;
+  color: #75645c;
 }
 .lobby-elo__delta--up {
   color: #27ae60;

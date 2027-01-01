@@ -18,6 +18,7 @@ import AdventureResult from "./AdventureResult";
 import { findOpponent, resumeTarget } from "./adventureView";
 import { useAdventureOverview } from "./useAdventureOverview";
 import "../fight/FightPage.css";
+import { translateServerText } from "../../utils/playerError";
 import "./Adventure.css";
 
 /** Données que la fin d'un combat d'aventure peut changer. */
@@ -156,7 +157,8 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
   const renderWaiting = () => {
     const message =
       startError !== null
-        ? t("adventure.fight.failed", { message: startError })
+        ? (translateServerText(startError, t) ??
+          t("adventure.fight.failed"))
         : deckId === null
           ? t("adventure.fight.no_deck")
           : found

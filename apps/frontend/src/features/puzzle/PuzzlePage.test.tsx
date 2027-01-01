@@ -69,7 +69,7 @@ describe("PuzzlePage", () => {
 
   it("erreur de chargement : message de repli", async () => {
     renderPage(new Error("boom"));
-    expect(await screen.findByText("Impossible de charger le défi du jour")).toBeInTheDocument();
+    expect(await screen.findByText("Le défi du jour ne s'est pas chargé. Recharge la page.")).toBeInTheDocument();
   });
 
   it("retour vers l'arène", async () => {

@@ -245,7 +245,7 @@ describe("ForgeTab", () => {
       await screen.findByRole("radio", { name: "Choisir Griffe" }),
     );
     fireEvent.click(screen.getByRole("button", { name: "Forger" }));
-    expect(await screen.findByText("Copies insuffisantes")).toBeInTheDocument();
+    expect(await screen.findByText(/La forge n'a pas abouti/)).toBeInTheDocument();
   });
 
   it("après succès : reste à l'étape 2, cible cochée, message ; Reforger complet active Forger", async () => {

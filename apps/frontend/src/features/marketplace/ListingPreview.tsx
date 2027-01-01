@@ -1,45 +1,45 @@
-import CardDisplay from "../cards/CardDisplay";
-import type { Transaction } from "../../services/transaction.service";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { IconBooster, IconBundle } from "../../components/Icons";
+import CardFace from "../cards/CardFace";
+import CardInspect from "../fight/CardInspect";
+import {
+  ProductType,
+  type Transaction,
+} from "../../services/transaction.service";
 
 interface ListingPreviewProps {
   listing: Transaction;
   name: string;
 }
 
-/** Haut d'une annonce : la carte vendue si c'en est une, sinon une icône + le nom. */
+/** Vignette d'une annonce : la carte vendue (touche pour la lire), sinon une icône. */
 export default function ListingPreview({ listing, name }: ListingPreviewProps) {
+  const { t } = useTranslation();
+  const [inspecting, setInspecting] = useState(false);
+  const { card } = listing;
+  const Icon = listing.productType === ProductType.BUNDLE ? IconBundle : IconBooster;
+
   return (
-    <div
-      className={`marketplace-listing__top${listing.card ? " marketplace-listing__top--card" : ""}`}
-    >
-      {listing.card ? (
-        <div className="marketplace-listing__card-preview">
-          <CardDisplay
-            card={listing.card}
-            size="sm"
-            interactive={false}
-            flippable={false}
-          />
-        </div>
+    <div className="marketplace-listing__preview">
+      {card ? (
+        <button
+          type="button"
+          className="marketplace-listing__card"
+          aria-label={t("marketplace.inspect", { name })}
+          onClick={() => setInspecting(true)}
+        >
+          <CardFace card={card} size="sm" />
+        </button>
       ) : (
-        <>
-          <svg
-            width="36"
-            height="36"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#7a1c3b"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <rect x="3" y="3" width="18" height="18" rx="2" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <path d="M20.4 14.5L16 10 4 20" />
-          </svg>
-          <div className="marketplace-listing__name">{name}</div>
-        </>
+        <div className="marketplace-listing__icon">
+          <Icon size={40} color="#7a1c3b" />
+        </div>
       )}
-      <div className="marketplace-listing__qty">×{listing.quantity}</div>
+      <span className="marketplace-listing__qty">×{listing.quantity}</span>
+      {card && inspecting && (
+        <CardInspect card={card} onClose={() => setInspecting(false)} />
+      )}
     </div>
   );
 }

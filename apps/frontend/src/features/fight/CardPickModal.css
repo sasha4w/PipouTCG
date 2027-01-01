@@ -44,7 +44,7 @@
   margin: 0;
   padding: 10px 16px 4px;
   font-size: 12px;
-  color: #999;
+  color: #75645c;
 }
 
 /* ── Grille de cartes ─────────────────────────────────────────────────────── */
@@ -148,13 +148,13 @@
 .cpm-source {
   margin-top: 4px;
   text-align: center;
-  font-size: 9px;
-  color: #888;
+  font-size: 0.72rem;
+  color: #75645c;
 }
 
 /* ── Hint d'action (destroy, retour, forcer) ─────────────────────────────── */
 .cpm-action-hint {
-  font-size: 9px;
+  font-size: 0.72rem;
   font-weight: 700;
   margin-top: 5px;
   text-transform: uppercase;

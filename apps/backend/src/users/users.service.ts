@@ -132,6 +132,15 @@ export class UsersService {
       .getOne();
   }
 
+  /** Avec `password` (`select: false`) : pour confirmer une action sensible. */
+  async findByIdWithPassword(id: number) {
+    return this.userRepository
+      .createQueryBuilder('user')
+      .addSelect('user.password')
+      .where('user.id = :id', { id })
+      .getOne();
+  }
+
   async findByUsername(username: string) {
     return this.userRepository.findOneBy({ username });
   }
