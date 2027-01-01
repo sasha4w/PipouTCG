@@ -1,8 +1,11 @@
+import { UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
 import { JwtStrategy } from './jwt.strategy';
 import { sseTicketSecret } from './sse-ticket';
+import type { DeletedUsersCache } from '../users/deleted-users.cache';
+import type { AuthUser, JwtPayload } from './auth-user';
 
 const SECRET = 'secret-de-test-assez-long-pour-hs256';
 
@@ -17,11 +20,14 @@ type Opts = {
 
 describe('JwtStrategy', () => {
   const jwt = new JwtService();
-  const strategy = new JwtStrategy({
-    getOrThrow: () => SECRET,
-  } as unknown as ConfigService) as unknown as {
+  const isDeleted = jest.fn().mockResolvedValue(false);
+  const strategy = new JwtStrategy(
+    { getOrThrow: () => SECRET } as unknown as ConfigService,
+    { isDeleted } as unknown as DeletedUsersCache,
+  ) as unknown as {
     _jwtFromRequest: Opts['jwtFromRequest'];
     _secretOrKeyProvider: Opts['secretOrKeyProvider'];
+    validate: (p: JwtPayload) => Promise<AuthUser>;
   };
 
   const req = (r: Partial<Request>) =>
@@ -60,6 +66,20 @@ describe('JwtStrategy', () => {
   it('refuse un jeton en query hors des routes /events', () => {
     const r = req({ query: { token: 't' }, path: '/users/me' });
     expect(strategy._jwtFromRequest(r)).toBeNull();
+  });
+
+  it('valide le jeton d’un compte actif', async () => {
+    isDeleted.mockResolvedValueOnce(false);
+    await expect(
+      strategy.validate({ sub: 4, is_admin: false } as JwtPayload),
+    ).resolves.toEqual({ userId: 4, isAdmin: false });
+  });
+
+  it('refuse le jeton d’un compte supprimé', async () => {
+    isDeleted.mockResolvedValueOnce(true);
+    await expect(
+      strategy.validate({ sub: 4, is_admin: false } as JwtPayload),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('un jeton de session passé en query est rejeté (secret SSE différent)', () => {

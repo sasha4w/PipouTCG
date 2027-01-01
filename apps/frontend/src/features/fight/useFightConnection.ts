@@ -164,9 +164,16 @@ export function useFightConnection({
         );
       }
     });
-    socket.on("fight:error", ({ message }) => {
+    const onServerError = (message: string) => {
       if (callbacksRef.current.onError?.(message)) return;
       showToast(message, "err");
+    };
+    socket.on("fight:error", ({ message }) => onServerError(message));
+    // Handshake refusé par le serveur (jeton invalide, compte supprimé) :
+    // socket.active passe à false, pas de reconnexion. Sinon, coupure réseau
+    // que socket.io retente seul : rien à afficher.
+    socket.on("connect_error", (err) => {
+      if (!socket.active) onServerError(err.message);
     });
 
     return () => {

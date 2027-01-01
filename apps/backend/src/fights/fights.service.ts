@@ -160,6 +160,11 @@ export class FightsService {
     this.matchmaking.leaveQueue(userId);
   }
 
+  /** Vrai si le joueur a une partie en cours (JcJ, aventure ou tutoriel). */
+  isInGame(userId: number): boolean {
+    return this.userToMatch.has(userId);
+  }
+
   /** Prend en charge une partie déjà construite (matchmaking, tests, sandbox). */
   adopt(game: GameState): void {
     this.games.set(game.matchId, game);

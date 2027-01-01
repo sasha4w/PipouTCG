@@ -4,7 +4,7 @@ import {
   BadRequestException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, MoreThan, EntityManager, In } from 'typeorm';
+import { Repository, MoreThan, EntityManager, In, IsNull } from 'typeorm';
 import { createHash } from 'crypto';
 import { CardType, Rarity } from '@pipou/shared';
 import type { CardLockResponse } from '@pipou/shared';
@@ -81,6 +81,7 @@ export class UsersService {
         'experience',
         'isPrivate',
       ],
+      where: { deletedAt: IsNull() },
       skip: (page - 1) * limit,
       take: limit,
       order: { id: 'ASC' },

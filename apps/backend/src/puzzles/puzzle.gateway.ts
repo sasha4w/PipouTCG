@@ -10,7 +10,9 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import type { GameAction, PuzzleStartPayload } from '@pipou/shared';
-import { readSocketUser } from '../fights/socket-auth';
+import { socketAuthMiddleware } from '../fights/socket-auth';
+import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { UserSockets, userRoom } from '../users/user-sockets';
 import { PuzzleSessionService } from './puzzle-session.service';
 import type { PuzzleServer, PuzzleSocket } from './puzzle-socket.types';
 
@@ -28,27 +30,26 @@ export class PuzzleGateway
     private readonly sessions: PuzzleSessionService,
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
+    private readonly deletedUsers: DeletedUsersCache,
+    private readonly userSockets: UserSockets,
   ) {}
 
   afterInit(server: PuzzleServer): void {
+    server.use(
+      socketAuthMiddleware(
+        this.jwtService,
+        this.configService,
+        this.deletedUsers,
+        { rejectMessage: 'Non authentifié.' },
+      ),
+    );
     this.sessions.bind(server);
+    this.userSockets.register(server);
   }
 
+  /** Identité déjà posée par le middleware d'authentification (afterInit). */
   handleConnection(client: PuzzleSocket): void {
-    const user = readSocketUser(
-      client.handshake.headers.cookie,
-      this.jwtService,
-      this.configService.getOrThrow<string>('JWT_SECRET'),
-      client.handshake.auth?.token,
-    );
-    if (!user) {
-      client.emit('puzzle:error', { message: 'Non authentifié.' });
-      client.disconnect();
-      return;
-    }
-    client.data.userId = user.userId;
-    client.data.username = user.username;
-    client.data.isAdmin = user.isAdmin;
+    void client.join(userRoom(client.data.userId));
   }
 
   handleDisconnect(client: PuzzleSocket): void {

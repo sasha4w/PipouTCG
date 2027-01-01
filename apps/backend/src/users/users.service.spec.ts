@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { NotFoundException, BadRequestException } from '@nestjs/common';
 import { getRepositoryToken } from '@nestjs/typeorm';
+import { IsNull } from 'typeorm';
 import { UsersService } from './users.service';
 import { User } from './user.entity';
 import { UserCard } from './user-card.entity';
@@ -99,6 +100,14 @@ describe('UsersService', () => {
       expect(result.data).toEqual(fakeUsers);
       expect(result.meta.total).toBe(1);
       expect(result.meta.totalPages).toBe(1);
+    });
+
+    it('exclut les comptes supprimés de la liste admin', async () => {
+      mockUserRepo.findAndCount.mockResolvedValue([[], 0]);
+      await service.findAll({ page: 1, limit: 20 });
+      expect(mockUserRepo.findAndCount).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { deletedAt: IsNull() } }),
+      );
     });
   });
 
