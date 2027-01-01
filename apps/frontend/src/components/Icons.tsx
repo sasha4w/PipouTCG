@@ -1296,6 +1296,15 @@ export function IconSnowflake(props: IconProps) {
   );
 }
 
+/** Ne peut pas encore attaquer : deux « z ». */
+export function IconSleep(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M3 9h9l-9 11h9M14 4h7l-7 8h7" />
+    </StrokeIcon>
+  );
+}
+
 /** Compte à rebours : un sablier. */
 export function IconHourglass(props: IconProps) {
   return (

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import type { ClientCard, SupportType } from "@pipou/shared";
 import { IconGuard } from "../../components/Icons";
 import "./CardFace.css";
@@ -64,6 +65,7 @@ export default function CardFace({
   spent = false,
   badges,
 }: CardFaceProps) {
+  const { t } = useTranslation();
   const isSupport = card.type.toLowerCase() === "support";
   const supportLabel = card.supportType
     ? (SUPPORT_TYPE_LABELS[card.supportType] ?? card.supportType)
@@ -114,7 +116,9 @@ export default function CardFace({
           </div>
         )}
 
-        {spent && <div className="card-face__spent-label">a attaqué</div>}
+        {spent && (
+          <div className="card-face__spent-label">{t("fight.badge.spent")}</div>
+        )}
 
         {!isSupport && (
           <div className="card-face__stats-overlay">

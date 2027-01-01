@@ -1149,6 +1149,7 @@
       "confirmEvolve": "Recycle & Evolve"
     },
     "badge": {
+      "spent": "attacked",
       "sleep": "Can't attack this turn",
       "attacksLeft_one": "{{count}} attack left this turn",
       "attacksLeft_other": "{{count}} attacks left this turn",

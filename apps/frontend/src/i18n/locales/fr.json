@@ -1151,6 +1151,7 @@
       "confirmEvolve": "Recycler & Évoluer"
     },
     "badge": {
+      "spent": "a attaqué",
       "sleep": "Ne peut pas attaquer ce tour",
       "attacksLeft_one": "Encore {{count}} attaque ce tour",
       "attacksLeft_other": "Encore {{count}} attaques ce tour",

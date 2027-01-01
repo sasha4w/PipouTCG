@@ -47,6 +47,31 @@ describe("monsterBadges", () => {
     ]);
   });
 
+  it("ce qui empêche d'agir passe en premier, avec les tours de gel", () => {
+    const badges = monsterBadges(
+      monster({
+        mode: "guard",
+        blockAttackTurns: 2,
+        summonedThisTurn: true,
+        cannotAttackOnSummonTurn: true,
+        guardLocked: true,
+        forcedAttackMode: true,
+        immunities: [Immunity.COMBAT_DAMAGE],
+      }),
+    );
+    expect(badges.map((b) => b.id)).toEqual([
+      "freeze",
+      "guard",
+      "guardLock",
+      "forcedAttack",
+      "combatShield",
+    ]);
+    expect(badges[0].count).toBe(2);
+    expect(
+      ids({ summonedThisTurn: true, cannotAttackOnSummonTurn: true }),
+    ).toEqual(["stun"]);
+  });
+
   it("le badge de réduction porte les tours restants", () => {
     const badges = monsterBadges(
       monster({ damageReduction: 2, reductionTurns: 1 }),
@@ -91,6 +116,17 @@ describe("splitBadges", () => {
     const { shown, hidden } = splitBadges(badges);
     expect(shown.map((b) => b.id)).toEqual(["reflect", "piercing", "ignoreTaunt"]);
     expect(hidden).toBe(2);
+  });
+
+  it("le badge de Garde, plus large, laisse une place de moins s'il y a « +N »", () => {
+    const guard = { mode: "guard", reflectPercent: 10, hasPiercing: true } as const;
+    expect(splitBadges(monsterBadges(monster(guard)))).toMatchObject({
+      shown: { length: 3 },
+      hidden: 0,
+    });
+    expect(
+      splitBadges(monsterBadges(monster({ ...guard, ignoresTaunt: true }))),
+    ).toMatchObject({ shown: { length: 2 }, hidden: 2 });
   });
 });
 

@@ -16,6 +16,8 @@
   gap: 4px;
   justify-content: center;
   margin-top: 4px;
+  /* Devant la teinte d'état de la zone */
+  position: relative;
 }
 
 .zr-mode-btn {
@@ -56,11 +58,24 @@
   left: 2%;
   right: 2%;
 }
-.zr-badge--guard {
+.zr-badge--guard,
+.zr-badge--guardLock {
   color: #5d6d7e;
 }
+.zr-badge--freeze {
+  color: #1c6f9f;
+}
+.zr-badge--stun {
+  color: #5b4a8a;
+}
+.zr-badge--forcedAttack {
+  color: #b5321f;
+}
+.zr-badge--combatShield {
+  color: #0b7a94;
+}
 .zr-badge--endure {
-  color: #e05a4f;
+  color: #c9453a;
 }
 .zr-badge--reflect {
   color: #9b3fc0;
@@ -69,29 +84,29 @@
   color: #5f6b75;
 }
 .zr-badge--attacks {
-  color: #c47f00;
+  color: #945c00;
 }
 .zr-badge--piercing {
   color: #c0392b;
 }
 .zr-badge--ignoreTaunt {
-  color: #a5850a;
+  color: #786000;
 }
 .zr-badge--immunity {
-  color: #1e9e77;
+  color: #157a5b;
   padding: 1px 3px;
 }
 .zr-badge--immunity-full {
-  color: #d4a017;
+  color: #a07400;
 }
 .zr-badge--hatch {
-  color: #b9770e;
+  color: #945c00;
 }
 .zr-badge--countdown {
   color: #2471a3;
 }
 .zr-badge--evolve {
-  color: #239b56;
+  color: #1b7a43;
 }
 .zr-badge--more {
   color: #7a1c3b;
@@ -100,13 +115,14 @@
   color: #c0392b;
   animation: zr-counter-blink 0.8s ease-in-out infinite;
 }
+/* Le contour clignote, pas le texte : le chiffre reste lisible */
 @keyframes zr-counter-blink {
   0%,
   100% {
-    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(192, 57, 43, 0);
   }
   50% {
-    opacity: 0.35;
+    box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.85);
   }
 }
 
@@ -125,7 +141,8 @@
 .zr-equip-pips {
   position: absolute;
   right: -6px;
-  top: 8px;
+  /* Sous le bouton « i » */
+  top: 24px;
   display: flex;
   flex-direction: column;
   gap: 3px;

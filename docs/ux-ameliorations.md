@@ -201,3 +201,31 @@ Les messages d'erreur sont choisis dans `apps/frontend/src/utils/playerError.ts`
 - Un duel ou un flux de notifications déjà ouvert sur un autre appareil au moment du changement de mot de passe continue jusqu'à la fermeture de la page. Tout le reste est refusé aussitôt.
 - Les journaux de parties et de l'IA gardent le numéro du compte supprimé, sans son nom.
 - Les textes imprimés sur les cartes miniatures restent très petits : la carte en grand sert à les lire.
+
+## Revue des effets en duel
+
+Chaque effet de monstre a été affiché sur le vrai plateau, seul puis combiné avec d'autres.
+
+| Problème vu à l'écran | Correction |
+|---|---|
+| Les teintes (gel, étourdi, garde verrouillée) couvraient le nom, les badges et les stats | La teinte ne couvre plus que l'illustration et le fond de la case |
+| Le nombre de tours de gel n'était pas visible | Badge flocon avec le nombre de tours |
+| Étourdi, garde verrouillée, attaque forcée et immunité au combat n'avaient pas de badge | Un badge chacun ; les états qui empêchent d'agir passent en premier |
+| L'immunité au combat ressemblait au gel | Un reflet qui passe, sans teinte bleue fixe |
+| Les badges urgents s'effaçaient en clignotant | Seul leur contour clignote |
+| Les badges passaient sur deux lignes | Une seule ligne, puis « +N » |
+| Les pastilles d'équipement couvraient le bouton « i » | Elles sont placées dessous |
+| Les cartes Charge, trop hautes, faisaient chevaucher les rangées sur petit écran | Elles suivent la taille des autres cartes ; le compteur est posé sur l'illustration |
+| « a attaqué » restait en français dans toutes les langues | Texte traduit en anglais et en coréen |
+
+La fiche du monstre explique aussi l'état « ne peut pas attaquer ce tour ». La liste et l'ordre des badges sont dans `apps/frontend/src/features/fight/statusBadges.ts`.
+
+### Vérifications
+
+- Typecheck et lint : OK. Tests front : 943, tous verts.
+- Navigateur, avec des états de partie simulés : provocation, gel, étourdissement, immunités, attaques multiples, garde, renvoi, réduction, endurance, perçant, ignore la provocation, évolution, éclosion, compte à rebours, bonus et malus, en 390×844. Les états combinés ont aussi été vus en 360×640.
+- Non vérifié à l'écran : l'anglais et le mode « mouvement réduit ». Le coréen n'a été vu que sur un plateau.
+
+### Points connus
+
+- Les types de carte de soutien (« Persistant », « Charge »…) imprimés sur les cartes restent en français dans toutes les langues.

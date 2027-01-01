@@ -1082,6 +1082,7 @@
       "confirmEvolve": "재활용 후 진화"
     },
     "badge": {
+      "spent": "공격함",
       "sleep": "이번 턴 공격 불가",
       "attacksLeft": "이번 턴 남은 공격 {{count}}회",
       "more": "외 {{count}}개 효과 (카드 확인)"

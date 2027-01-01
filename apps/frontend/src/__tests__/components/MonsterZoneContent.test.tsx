@@ -52,7 +52,7 @@ describe("MonsterZoneContent", () => {
     expect(badge).not.toHaveClass("zr-badge--urgent");
   });
 
-  it("montre 3 badges puis « +N »", () => {
+  it("montre les badges qui tiennent sur une ligne puis « +N »", () => {
     const { container } = render(
       <MonsterZoneContent
         zone={monster({
@@ -71,12 +71,11 @@ describe("MonsterZoneContent", () => {
     expect(badges.map((b) => b.classList[1])).toEqual([
       "zr-badge--guard",
       "zr-badge--reflect",
-      "zr-badge--piercing",
       "zr-badge--more",
     ]);
     expect(badges[0]).toHaveTextContent("1/2");
     expect(badges[0]).toHaveClass("zr-badge--urgent");
-    expect(badges[3]).toHaveTextContent("+2");
+    expect(badges[2]).toHaveTextContent("+3");
   });
 
   it("grise un monstre qui a fini d'attaquer", () => {

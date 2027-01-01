@@ -6,7 +6,7 @@ import {
   describeCardEffects,
   effectPlainText,
 } from "../effectText";
-import { attacksAllowed } from "./zoneRow.helpers";
+import { attacksAllowed, isBlockedFromAttacking } from "./zoneRow.helpers";
 import {
   IconEgg,
   IconEvolve,
@@ -14,6 +14,7 @@ import {
   IconHp,
   IconImmunity,
   IconReflect,
+  IconSleep,
   IconSwords,
 } from "../../../components/Icons";
 import { immunityQuarters, immunityText } from "../statusBadges";
@@ -138,6 +139,12 @@ export function getMonsterStatusEntries(
     entries.push({
       icon: <KeywordIcon id="freeze" />,
       label: t("effects.status.freeze", { count: zone.blockAttackTurns }),
+      type: "debuff",
+    });
+  else if (isBlockedFromAttacking(zone))
+    entries.push({
+      icon: <IconSleep size={14} />,
+      label: t("fight.badge.sleep"),
       type: "debuff",
     });
   if (zone.turnCounter !== undefined && zone.turnCounter > 0)

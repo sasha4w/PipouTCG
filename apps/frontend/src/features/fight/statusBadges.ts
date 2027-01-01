@@ -8,7 +8,12 @@ import {
 
 /** Badges sous le nom d'un monstre, dans l'ordre d'affichage. */
 export const STATUS_BADGE_IDS = [
+  "freeze",
+  "stun",
   "guard",
+  "guardLock",
+  "forcedAttack",
+  "combatShield",
   "endure",
   "reflect",
   "reduce",
@@ -62,10 +67,18 @@ function attacksBadge(monster: MonsterOnBoard): StatusBadge | null {
 
 export function monsterBadges(monster: MonsterOnBoard): StatusBadge[] {
   const badges: (StatusBadge | null)[] = [];
+  // Ce qui empêche d'agir passe en premier : jamais caché derrière « +N »
+  if ((monster.blockAttackTurns ?? 0) > 0)
+    badges.push({ id: "freeze", count: monster.blockAttackTurns });
+  else if (isBlockedFromAttacking(monster)) badges.push({ id: "stun" });
   if (monster.mode === "guard") {
     const held = monster.guardTurns ?? 0;
     badges.push({ id: "guard", count: held, urgent: held + 1 >= GUARD_MAX_TURNS });
   }
+  if (monster.guardLocked) badges.push({ id: "guardLock" });
+  if (monster.forcedAttackMode) badges.push({ id: "forcedAttack" });
+  if (hasImmunity(monster, Immunity.COMBAT_DAMAGE))
+    badges.push({ id: "combatShield" });
   if (hasImmunity(monster, Immunity.COMBAT_DESTRUCTION)) badges.push({ id: "endure" });
   if ((monster.reflectPercent ?? 0) > 0) badges.push({ id: "reflect" });
   if ((monster.damageReduction ?? 0) > 1)
@@ -96,12 +109,20 @@ export function monsterBadges(monster: MonsterOnBoard): StatusBadge[] {
   return badges.filter((b): b is StatusBadge => b !== null);
 }
 
-/** Les premiers badges, et combien restent cachés derrière « +N ». */
+/**
+ * Les premiers badges, et combien restent cachés derrière « +N ». Tout tient
+ * sur une ligne : le badge de Garde (« 1/2 ») compte double dès qu'il y a « +N ».
+ */
 export function splitBadges(
   badges: StatusBadge[],
   max = MAX_VISIBLE_BADGES,
 ): { shown: StatusBadge[]; hidden: number } {
-  return { shown: badges.slice(0, max), hidden: Math.max(0, badges.length - max) };
+  const wide = badges.length > max && badges.some((b) => b.id === "guard");
+  const visible = wide ? max - 1 : max;
+  return {
+    shown: badges.slice(0, visible),
+    hidden: Math.max(0, badges.length - visible),
+  };
 }
 
 /**
