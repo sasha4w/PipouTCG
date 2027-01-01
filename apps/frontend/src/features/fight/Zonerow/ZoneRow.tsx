@@ -99,9 +99,12 @@ export default function ZoneRow({
       ? zones.find((z) => z?.instanceId === inspectId)
       : undefined;
 
+  // Rangée de supports vide : réduite, les monstres prennent sa place
+  const bare = isSupport && zones.every((z) => !z) && dyingZones.size === 0;
+
   return (
     <div
-      className={`zr-wrap${isOpponent ? " zr-wrap--opponent" : ""}${isSupport ? " zr-wrap--support" : ""}`}
+      className={`zr-wrap${isOpponent ? " zr-wrap--opponent" : ""}${isSupport ? " zr-wrap--support" : ""}${bare ? " zr-wrap--bare" : ""}`}
     >
       <div className="zr-label">
         {label}{" "}

@@ -1,5 +1,7 @@
+/* Le panneau s'ancre sur .cc-header : il occupe la largeur de l'app et n'est
+   jamais coupé par son cadre, où que soit le bouton */
 .inbox {
-  position: relative;
+  position: static;
 }
 
 .inbox__badge {
@@ -22,9 +24,9 @@
 
 .inbox__dropdown {
   position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: min(340px, calc(100vw - 24px));
+  top: calc(100% + 4px);
+  left: 12px;
+  right: 12px;
   background: #3d1020;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -221,15 +223,4 @@
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.8);
   white-space: pre-wrap;
-}
-
-/* Mobile : le bouton n'est plus au bord droit, le panneau s'ancre à l'écran. */
-@media (max-width: 480px) {
-  .inbox__dropdown {
-    position: fixed;
-    top: 74px;
-    right: 12px;
-    left: 12px;
-    width: auto;
-  }
 }

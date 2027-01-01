@@ -229,3 +229,32 @@ La fiche du monstre explique aussi l'état « ne peut pas attaquer ce tour ». L
 ### Points connus
 
 - Les types de carte de soutien (« Persistant », « Charge »…) imprimés sur les cartes restent en français dans toutes les langues.
+
+## Reprise de la lisibilité sur ordinateur
+
+Les contrôles précédents se faisaient seulement en taille téléphone. Sur ordinateur, l'application s'affiche dans un cadre de 430 px moins haut, et plusieurs écrans y étaient illisibles.
+
+| Problème vu à l'écran | Correction |
+|---|---|
+| Connexion : barre de défilement et bouton du son posé sur le formulaire | Plus de barre ; le bouton du son est à côté des langues |
+| Marché : illustration invisible sur les petites cartes | Carte plus grande, statistiques en colonne, illustration visible |
+| Notifications : fenêtre coupée par le bord du cadre | Fenêtre alignée dans le cadre |
+| Bac à sable et duel : zones décalées, cartes plus petites que leur case | Les cartes remplissent leur case ; les réductions par paliers de hauteur sont supprimées |
+| Main : défilement nécessaire, noms coupés au milieu d'un mot | Cartes en éventail, noms coupés entre les mots |
+| Leçons : le texte écrasait le plateau | Consigne dans une fenêtre centrée, réductible en bandeau ; un clic sur le bandeau la rouvre |
+| Textes de leçon trop longs | 22 textes raccourcis en français, anglais et coréen |
+| Petits téléphones : bouton des réglages coupé | L'étoile décorative de l'en-tête disparaît sous 400 px |
+
+Pendant une leçon, la fenêtre se rouvre à chaque nouvelle étape. Quand l'adversaire joue, seul le bandeau s'affiche.
+
+### Vérifications
+
+- Typecheck et lint : OK. Tests front : 945, tous verts.
+- Écrans vus en 1536×745, 1920×940, 390×844 et 360×640 : connexion, Marché, bac à sable, leçon et duel. Notifications vues en 1536×745, 390×844 et 360×640.
+- Plateaux du bac à sable, de la leçon et du duel affichés avec des états de partie simulés.
+- Défi du jour joué sur le serveur local en 1536×745 : lancement, attaque, récompense et série. Deux autres défis ont été ouverts sans être joués.
+
+### Points connus
+
+- Sur 360 px, une consigne longue est coupée dans le bandeau ; la fenêtre la montre en entier.
+- Sur un plateau bas, un nom long est raccourci avec « … » ; la fiche de la carte donne le nom complet.

@@ -231,7 +231,9 @@ export default function SandboxPage() {
           onDecide={controls.decideMulligan}
         />
       ) : (
-        <FightBoard gs={view} {...controls.board} timeLeft={null} />
+        <div className="fp-fight-area">
+          <FightBoard gs={view} {...controls.board} timeLeft={null} />
+        </div>
       )}
       {view.pendingChoice && (
         <CardPickModal

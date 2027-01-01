@@ -23,7 +23,59 @@
   position: relative;
   flex-shrink: 0;
   align-self: center;
-  width: 88px;
+  width: 96px;
+}
+
+/* Le nom est écrit à côté : la vignette montre l'illustration, pas l'en-tête */
+.marketplace-listing__preview .card-face {
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+}
+.marketplace-listing__preview .card-face__header {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+}
+.marketplace-listing__preview .card-face__name {
+  display: none;
+}
+.marketplace-listing__preview .card-face__cost {
+  top: 4px;
+  left: 4px;
+  right: auto;
+  width: 22px;
+  font-size: 0.8rem;
+  z-index: 3;
+}
+.marketplace-listing__preview .card-face__image-wrap {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.marketplace-listing__preview .card-face__image {
+  position: absolute;
+  inset: 0;
+}
+.marketplace-listing__preview .card-face__stats-overlay {
+  padding: 0 3px 3px;
+}
+.marketplace-listing__preview .card-face__stat-badge {
+  min-width: 0;
+  padding: 1px 4px;
+}
+.marketplace-listing__preview .card-face__stat-label {
+  font-size: 8px;
+  letter-spacing: 0;
+  line-height: 1;
+  opacity: 1;
+}
+.marketplace-listing__preview .card-face__stat-value {
+  font-size: 12px;
+}
+.marketplace-listing__preview .card-face__support-badge {
+  bottom: 4px;
+  font-size: 9px;
 }
 
 .marketplace-listing__card {

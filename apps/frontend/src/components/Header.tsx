@@ -200,9 +200,9 @@ function StarPink({ width, height }: { width: number; height: number }) {
 function TitleStars() {
   return (
     <span
+      className="cc-header__stars"
       style={{
         position: "relative",
-        display: "inline-flex",
         alignItems: "flex-start",
         width: 52,
         height: 54,

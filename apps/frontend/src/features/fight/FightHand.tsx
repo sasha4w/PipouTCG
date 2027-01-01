@@ -12,7 +12,7 @@ import CardDrawer from "./CardDrawer";
 import { fanLayout } from "./fanLayout";
 
 /** Largeur d'une carte de la main (px) — doit suivre .fhand-card. */
-const HAND_CARD_WIDTH = 64;
+const HAND_CARD_WIDTH = 72;
 /** Largeur utilisée avant la première mesure (coque mobile 430px). */
 const DEFAULT_HAND_WIDTH = 400;
 

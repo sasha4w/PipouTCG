@@ -58,6 +58,12 @@
   left: 2%;
   right: 2%;
 }
+@media (max-width: 389px) {
+  .zr-badge svg {
+    width: 10px;
+    height: 10px;
+  }
+}
 .zr-badge--guard,
 .zr-badge--guardLock {
   color: #5d6d7e;

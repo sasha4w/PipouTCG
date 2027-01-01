@@ -1,7 +1,13 @@
 import { useTranslation } from "react-i18next";
 import type { Seat } from "@pipou/shared";
 import Button from "../../components/Button";
-import { IconBulb } from "../../components/Icons";
+import {
+  IconBulb,
+  IconClose,
+  IconSave,
+  IconUndo,
+  IconWrench,
+} from "../../components/Icons";
 
 interface Props {
   /** Siège affiché. */
@@ -76,7 +82,7 @@ export default function SandboxToolbar({
           disabled={!canUndo}
           onClick={onUndo}
         >
-          ↶
+          <IconUndo />
         </Button>
         <Button
           size="icon"
@@ -86,7 +92,7 @@ export default function SandboxToolbar({
           disabled={!canRedo}
           onClick={onRedo}
         >
-          ↷
+          <IconUndo style={{ transform: "scaleX(-1)" }} />
         </Button>
         <Button
           size="icon"
@@ -96,7 +102,7 @@ export default function SandboxToolbar({
           title="Deck, mise en place, main adverse"
           onClick={onToggleTools}
         >
-          🛠
+          <IconWrench size={18} />
         </Button>
         <Button
           size="icon"
@@ -112,7 +118,7 @@ export default function SandboxToolbar({
             onSave(name, description || undefined);
           }}
         >
-          💾
+          <IconSave size={18} />
         </Button>
         <Button
           size="icon"
@@ -142,7 +148,7 @@ export default function SandboxToolbar({
               onClose();
           }}
         >
-          ✖
+          <IconClose size={16} />
         </Button>
       </div>
     </div>

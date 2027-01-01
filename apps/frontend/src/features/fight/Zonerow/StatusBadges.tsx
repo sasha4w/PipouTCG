@@ -27,7 +27,7 @@ import {
   type StatusBadge,
 } from "../statusBadges";
 
-const ICON_SIZE = 11;
+const ICON_SIZE = 13;
 
 function badgeIcon(badge: StatusBadge): ReactNode {
   switch (badge.id) {
