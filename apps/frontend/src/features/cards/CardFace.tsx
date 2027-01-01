@@ -29,7 +29,7 @@ export interface CardFaceStats {
   hp: number;
   atkState?: StatState;
   hpState?: StatState;
-  /** PV max actuels (base + buffs) : affiche « hp/max » dans le badge quand la carte est blessée. */
+  /** PV max actuels (base + buffs) : affiche « hp/max » dans le badge. */
   maxHp?: number;
 }
 
@@ -130,7 +130,7 @@ export default function CardFace({
               <span className="card-face__stat-label">HP</span>
               <span className="card-face__stat-value">
                 {current.hp}
-                {current.maxHp !== undefined && current.maxHp !== current.hp && (
+                {current.maxHp !== undefined && (
                   <span className="card-face__stat-max">/{current.maxHp}</span>
                 )}
               </span>

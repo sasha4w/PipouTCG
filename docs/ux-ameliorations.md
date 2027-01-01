@@ -261,12 +261,18 @@ Pendant une leçon, la fenêtre se rouvre à chaque nouvelle étape. Quand l'adv
 
 ## Illustrations entières sur le plateau
 
-Les illustrations sont enregistrées en 600×800. Sur la plupart, le dessin est un carré centré, avec environ 12 % de vide en haut et en bas. Sur le plateau de duel, la reprise précédente étirait le cadre en largeur : le dessin était coupé, et il n'en restait qu'un tiers à la moitié quand les boutons de mode étaient affichés.
+Les illustrations sont enregistrées en 600×800. Sur la plupart, le dessin est un carré centré, avec environ 12 % de vide en haut et en bas. Sur le plateau de duel, une reprise précédente étirait le cadre en largeur et coupait le dessin.
 
-- Le cadre de l'illustration n'est plus jamais plus large que haut sur le plateau : le dessin reste entier.
-- Quand la case est large, ATK et HP sont à droite du dessin au lieu d'être posés dessus. Il en va de même pour le type et le décompte des supports.
+- Un monstre posé est une vraie carte verticale : le nom en haut, l'illustration dans son cadre, puis une bande ATK et PV. Le dessin reste entier.
+- Les PV s'affichent toujours avec leur maximum (« 1500/1500 »), même sans blessure. Cette forme remplace le libellé HP.
+- Les boutons attaque et défense sont en colonne à droite de la carte.
+- Pour les supports, le type et le décompte sont à droite du dessin quand la rangée est basse.
 - La main, le Marché et la Collection montraient déjà le dessin entier : rien n'y change.
 
-Cadres mesurés et écrans vus en 1536×745, 1920×940, 390×844 et 360×640, avec les vraies illustrations et des états de partie simulés.
+Cadres et débordements de texte mesurés en 1536×745, 1920×940, 390×844 et 360×640, avec les vraies illustrations et des états de partie simulés.
 
-Points connus : sur un téléphone de 360 px, une carte qui porte trois états ou plus a son dessin en partie caché par les pastilles. Une carte blessée affiche « PV/PV max », qui déborde un peu sur le dessin.
+Points connus :
+
+- Les noms longs sont coupés par « … » sur un téléphone de 360 px, dans le bac à sable et dans les leçons.
+- Le libellé ATK disparaît sur les cartes étroites : l'ATK est alors la valeur de gauche, les PV celle de droite.
+- Une carte qui porte trois états ou plus a son dessin en partie caché par les pastilles.
