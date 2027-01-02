@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { bannerService } from "../../services/banner.service";
 import { shopService } from "../../services/shop.service";
 import Button from "../../components/Button";
+import { playerErrorMessage } from "../../utils/playerError";
 import BannerCard from "./BannerCard";
 import BannerCarousel from "./BannerCarousel";
 import { QUERY_KEYS } from "../../utils/querykeys";
@@ -34,6 +36,7 @@ function ShopItemCard({
   price,
   onBought,
 }: ShopItemCardProps) {
+  const { t } = useTranslation();
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -48,8 +51,8 @@ function ShopItemCard({
           ? await shopService.buyBooster(id, quantity)
           : await shopService.buyBundle(id, quantity);
       onBought?.(res.newBalance);
-    } catch {
-      setError("Solde insuffisant");
+    } catch (e) {
+      setError(playerErrorMessage(e, t, "shop.buy_error"));
     } finally {
       setBuying(false);
     }
@@ -102,7 +105,11 @@ function ShopItemCard({
         </Button>
       </div>
 
-      {error && <span className="shop-item__error">{error}</span>}
+      {error && (
+        <span className="shop-item__error" role="alert">
+          {error}
+        </span>
+      )}
       <Button fullWidth onClick={handleBuy} disabled={buying}>
         {buying ? `Achat ${quantity}x...` : `Acheter ×${quantity}`}
       </Button>

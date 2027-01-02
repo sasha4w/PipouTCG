@@ -2,7 +2,7 @@
   "login": {
     "title": "PipouTCG",
     "account_deleted": "Your account has been deleted.",
-    "subtitle_login": "Welcome back!",
+    "subtitle_login": "Collect cards, build your deck and fight duels.",
     "subtitle_register": "Create your account and start collecting!",
     "subtitle_forgot": "Reset your password",
     "email": "Email",
@@ -21,13 +21,13 @@
     "no_account": "No account yet?",
     "has_account": "Already have an account?",
     "remember_it": "Remember it?",
-    "sign_up": "Sign up",
+    "sign_up": "Create an account",
     "sign_in": "Log in",
-    "err_used": "Email already in use",
+    "err_used": "This email already has an account.",
     "err_credentials": "Invalid email or password",
-    "err_generic": "An error occurred",
-    "success_created": "Account created! You can now log in 🎉",
-    "success_reset": "If this email exists, a reset link has been sent 📬",
+    "err_generic": "The server ran into a problem. Try again in a moment.",
+    "success_created": "Account created! Log in to play.",
+    "success_reset": "If this email exists, a reset link has been sent.",
     "new_password": "New password",
     "confirm_password": "Confirm",
     "confirm_placeholder": "Repeat your password",
@@ -36,7 +36,53 @@
     "err_mismatch": "Passwords do not match",
     "err_invalid_token": "Invalid or expired link. Please request a new one.",
     "success_updated": "Password updated! Redirecting...",
-    "subtitle_reset": "Choose a new password"
+    "subtitle_reset": "Choose a new password",
+    "err_username_used": "This username is already taken.",
+    "err_username_length": "Username must be {{min}} to {{max}} characters long.",
+    "err_email_invalid": "Enter a valid email address.",
+    "err_password_required": "Enter your password.",
+    "err_invalid": "Check the information you entered.",
+    "err_rate_limit": "Too many attempts. Wait a minute, then try again.",
+    "err_network": "Server unreachable. Check your connection, then try again.",
+    "username_hint": "{{min}} to {{max}} characters",
+    "login_password_placeholder": "Your password",
+    "btn_login_loading": "Logging in…",
+    "btn_register_loading": "Creating account…",
+    "btn_forgot_loading": "Sending…"
+  },
+  "errors": {
+    "network": "Can't reach the server. Check your connection, then try again.",
+    "rate_limit": "Too many actions at once. Wait a minute, then try again.",
+    "server": "The server ran into a problem. Try again in a moment.",
+    "no_gold": "You don't have enough gold. Finish quests or sell cards on the market to earn some.",
+    "listing_gone": "This listing is no longer available. Pick another one.",
+    "own_listing": "This is your own listing. You can edit or cancel it in the Sell tab.",
+    "quantity": "That quantity is no longer available. Pick a smaller one.",
+    "not_owned": "You don't have enough free copies. Lower the quantity or unlock copies in your collection.",
+    "already_claimed": "This reward has already been claimed.",
+    "not_ready": "The goal isn't reached yet. Finish it, then come back to claim your reward.",
+    "reroll_used": "You already swapped a quest today. Come back tomorrow.",
+    "no_other_quest": "There is no other quest to offer right now. Try again tomorrow.",
+    "rescue_expired": "This streak can no longer be saved. Start again from day 1.",
+    "banner_gone": "This banner has ended. Check the other offers in the shop.",
+    "item_gone": "You no longer own this item. Reload the page to see your current inventory.",
+    "starter_claimed": "You already received your Starter Deck. You'll find it in your decks.",
+    "starter_unavailable": "Starter Decks aren't available right now. Try again later.",
+    "puzzle_expired": "This is no longer today's puzzle. Reload the page to play the new one.",
+    "match_running": "You already have a game in progress. Finish it before starting another.",
+    "boundary_title": "Oops! Something went wrong",
+    "boundary_text": "Try again. If the error comes back, reload the page or go back home.",
+    "boundary_retry": "Try again",
+    "boundary_home": "Home"
+  },
+  "daily": {
+    "claim_error": "The reward couldn't be claimed. Try again in a moment.",
+    "rescue_error": "Your streak couldn't be saved. Try again in a moment.",
+    "restart_error": "The streak couldn't restart. Try again in a moment.",
+    "rescued": "Streak saved! {{gold}} gold spent."
+  },
+  "shop": {
+    "buy_error": "The purchase didn't go through and no gold was spent. Try again in a moment."
   },
   "nav": {
     "home": "Home",
@@ -46,7 +92,19 @@
     "settings": "Settings",
     "collection": "Collection",
     "play": "Play",
-    "playSub": "Arena, adventure and decks"
+    "playSub": "Arena, adventure and decks",
+    "profileClaimable": "Profile, reward to claim"
+  },
+  "home": {
+    "adventure": "Continue the Adventure",
+    "adventureSub": "Next opponent: {{opponent}} ({{world}})",
+    "pvpSub": "Face another player",
+    "allModes": "All modes",
+    "missions": "Daily quests",
+    "seeAll": "See all",
+    "missionsDone": "All daily quests are done.",
+    "claimError": "The reward could not be claimed. Try again.",
+    "glossarySub": "All cards and their effects"
   },
   "header": {
     "admin": "Admin"
@@ -77,7 +135,16 @@
     "animations_label": "Duel animations",
     "animations_auto": "Auto (system)",
     "animations_full": "Full",
-    "animations_reduced": "Reduced"
+    "animations_reduced": "Reduced",
+    "account": {
+      "title": "Account",
+      "password_title": "Change my password",
+      "current_password": "Current password",
+      "password_submit": "Save",
+      "password_done": "Password changed.",
+      "password_error": "The password wasn't changed. Try again in a moment.",
+      "err_wrong_password": "That isn't your current password. Check it, then try again."
+    }
   },
   "privacy": {
     "private": "Private profile",
@@ -137,7 +204,7 @@
     "destroy_submit": "Destroy",
     "destroy_cancel": "Cancel",
     "destroy_pending": "Destroying...",
-    "destroy_error": "Could not destroy.",
+    "destroy_error": "The cards weren't destroyed and you still have them. Reload the page, then try again.",
     "destroy_success_one": "{{count}} copy destroyed: +{{dust}} dust.",
     "destroy_success_other": "{{count}} copies destroyed: +{{dust}} dust.",
     "destroy_manual_title": "Card by card",
@@ -160,7 +227,7 @@
     "forge_forging": "Forging...",
     "forge_reforge": "Forge again",
     "forge_success": "Forge successful: {{name}} obtained.",
-    "forge_error": "Forge failed.",
+    "forge_error": "The forge didn't go through and you still have your cards. Reload the page, then try again.",
     "forge_no_inputs": "No forgeable card.",
     "forge_pick_target": "Choose {{name}}",
     "forge_not_owned": "not owned",
@@ -172,8 +239,8 @@
     "lock_label": "Lock copies of {{name}}",
     "locked_count_one": "{{count}} locked",
     "locked_count_other": "{{count}} locked",
-    "lock_error": "Could not lock.",
-    "error": "Could not load the collection."
+    "lock_error": "The lock wasn't saved. Reload the page, then try again.",
+    "error": "Your collection didn't load. Reload the page."
   },
   "quests": {
     "title": "Quests",
@@ -240,10 +307,10 @@
       "information": "Information",
       "reward": "Rewards"
     },
-    "empty": "Nothing new 🎉",
-    "error": "Couldn't load the inbox",
+    "empty": "Nothing new",
+    "error": "Your inbox didn't load. Reload the page.",
     "retry": "Retry",
-    "claim_error": "Couldn't claim the reward",
+    "claim_error": "The reward couldn't be claimed. Try again in a moment.",
     "quest_completed": "Quest completed",
     "drop_title": "Booster opened: {{booster}}",
     "drop_new": "New",
@@ -267,7 +334,7 @@
     "xp": "XP",
     "level": "lvl",
     "loading": "Loading profile...",
-    "error": "Failed to load profile",
+    "error": "The profile didn't load. Reload the page.",
     "collection_tab": "Collection",
     "stats_tab": "Statistics"
   },
@@ -313,13 +380,13 @@
       "buy": "Buy",
       "sell": "Sell"
     },
+    "inspect": "View {{name}} up close",
     "buy": {
       "title": "Market",
       "empty": "No listing matches your search.",
       "search_placeholder": "Search an item or seller...",
       "seller": "By:",
       "unit_price": "{{price}} G / unit",
-      "total_price": "Total: {{total}} G",
       "btn_buy": "Buy ({{total}} G)",
       "loading": "...",
       "history_title": "Recent Market Sales",
@@ -350,7 +417,7 @@
       "type_bundles": "Bundles",
       "stock_count": "{{count}} {{type}} in stock",
       "stock_empty": "No {{type}} available",
-      "inventory_empty": "Your inventory is empty for this item type.",
+      "inventory_empty": "You have no item of this type to sell.",
       "no_filter_results": "No card matches the filters.",
       "no_results": "No results for \"{{search}}\".",
       "search_placeholder": "Search...",
@@ -362,9 +429,9 @@
       "btn_sell": "Sell ×{{qty}} — {{total}} G",
       "btn_sell_default": "Sell",
       "btn_selling": "Listing...",
-      "warn_no_item": "Please select an item.",
+      "warn_no_item": "Pick an item to sell first.",
       "warn_qty": "Quantity must be at least 1.",
-      "warn_stock": "Insufficient stock. You have {{count}} copy(ies).",
+      "warn_stock": "You only have {{count}} copy(ies). Lower the quantity.",
       "warn_price": "Price must be at least 1 gold."
     },
     "filter": {
@@ -410,29 +477,23 @@
       "units_suffix": "{{count}} u",
       "per_unit": "{{price}} G/u",
       "show_player": "Show {{name}}'s sales",
-      "error": "Stats unavailable: {{message}}",
-      "error_default": "Stats unavailable.",
+      "error": "The stats didn't load. Reload the page.",
       "unknown_item": "Item #{{id}}"
     },
     "toast": {
-      "buy_success": "🎉 Purchase successful! The item is in your inventory.",
-      "buy_no_gold": "Purchase failed: not enough gold. 💰",
-      "buy_own": "Purchase failed: you cannot buy your own listing.",
-      "buy_unavailable": "Purchase failed: this listing is no longer available.",
-      "buy_error": "Purchase failed: {{message}}",
-      "buy_error_default": "Purchase failed.",
-      "sell_success": "✨ Listing created successfully!",
-      "sell_error": "Listing failed: {{message}}",
-      "cancel_success": "Listing cancelled. The item has been returned to your inventory.",
-      "cancel_error": "Unable to cancel listing.",
+      "buy_success": "Purchase complete! The item is in your inventory.",
+      "buy_error": "The purchase didn't go through and no gold was spent. Reload the page, then try again.",
+      "sell_success": "Your listing is live!",
+      "sell_error": "The listing wasn't created. Check the quantity and price, then try again.",
+      "cancel_success": "Listing cancelled. The item is back in your inventory.",
+      "cancel_error": "The listing couldn't be cancelled. Reload the page: it may already be sold.",
       "update_success": "Listing updated.",
-      "update_error": "Unable to update listing.",
-      "update_error_detail": "Unable to update listing: {{message}}",
+      "update_error": "The listing wasn't updated. Check the quantity and price, then try again.",
       "update_warn": "Quantity and price must be greater than 0.",
-      "warn_no_item": "Please select an item to sell.",
+      "warn_no_item": "Pick an item to sell first.",
       "warn_qty": "Quantity must be greater than 0.",
       "warn_price": "Price must be greater than 0.",
-      "warn_stock": "Insufficient stock. You only have {{count}} copy(ies)."
+      "warn_stock": "You only have {{count}} copy(ies). Lower the quantity."
     },
     "qty": {
       "reduce": "Decrease quantity",
@@ -970,6 +1031,15 @@
       "discard_other": "Discard {{count}} cards"
     },
     "bar": {
+      "reason": {
+        "oppTurn": "Opponent's turn",
+        "choicePending": "Make your choice first",
+        "pickCard": "Pick a card from your hand",
+        "handEmpty": "Your hand is empty: change phase",
+        "pickCardEnd": "Pick a card to play or discard",
+        "pickAttacker": "Tap one of your monsters to attack",
+        "noSummon": "No summoning during the control phase"
+      },
       "play": "Play",
       "terrainHint": "Tap an empty support zone",
       "equipHint": "Tap an allied monster to equip",
@@ -988,6 +1058,11 @@
     "target": "Target",
     "opponentChoosing": "{{name}} is making a choice…",
     "zone": {
+      "monster": "Monster",
+      "support": "Support",
+      "oppSide": "Opponent",
+      "mySide": "You",
+      "placeZeta": "Place Zeta",
       "oppSupports": "Opponent — Supports",
       "oppMonsters": "Opponent — Monsters",
       "myMonsters": "My Monsters",
@@ -995,6 +1070,15 @@
       "me": "Me"
     },
     "hud": {
+      "phasePrefix": "Phase:",
+      "phaseEnd": "Control",
+      "primesTaken": "{{name}}'s Primes: {{taken}} of {{total}}. See the rule",
+      "primesHelp": {
+        "title": "Primes",
+        "goal": "The first player to take their {{count}} Primes wins the game.",
+        "win": "You take one when you destroy an opposing monster in Attack, or with a direct attack if the opponent has no monster.",
+        "guard": "A monster destroyed in Guard gives none, unless your attacker is Piercing."
+      },
       "log": "Log",
       "myGraveyard": "My graveyard ({{count}})",
       "oppGraveyard": "Opponent graveyard ({{count}})",
@@ -1004,9 +1088,7 @@
       "deck_one": "{{count}} card in the deck",
       "deck_other": "{{count}} cards in the deck",
       "hand_one": "{{count}} card in hand",
-      "hand_other": "{{count}} cards in hand",
-      "primes_one": "{{count}} prime",
-      "primes_other": "{{count}} primes"
+      "hand_other": "{{count}} cards in hand"
     },
     "graveyard": {
       "title": "Graveyard ({{count}})",
@@ -1075,6 +1157,7 @@
       "confirmEvolve": "Recycle & Evolve"
     },
     "badge": {
+      "spent": "attacked",
       "sleep": "Can't attack this turn",
       "attacksLeft_one": "{{count}} attack left this turn",
       "attacksLeft_other": "{{count}} attacks left this turn",
@@ -1094,6 +1177,13 @@
     },
     "effectsSection": "Effects",
     "lobby": {
+      "myPrimes": "Your Primes",
+      "oppPrimes": "{{name}}'s Primes",
+      "turns": "Turns",
+      "history": "History",
+      "backToArena": "Back to the Arena",
+      "deckSent": "Your deck is sent. The game starts as soon as {{name}} is ready.",
+      "deckRefused": "Your deck was refused: {{reason}}",
       "draw": "Draw",
       "win": "Victory!",
       "loss": "Defeat",
@@ -1126,7 +1216,7 @@
     "toast": {
       "matched": "Opponent found: {{name}}!",
       "resumed": "Game in progress restored",
-      "deckAccepted": "Deck accepted — waiting for the opponent…",
+      "resumedElsewhere": "You already had a game in progress. Finish it or surrender to start another one.",
       "draw": "Draw ({{reason}})",
       "win": "Victory! ({{reason}})",
       "loss": "Defeat… ({{reason}})"
@@ -1258,7 +1348,7 @@
   },
   "achievements": {
     "tab": "Achievements",
-    "error": "Couldn't load achievements.",
+    "error": "Your achievements didn't load. Reload the page.",
     "loading": "Loading achievements…",
     "unlocked": "{{count}} / {{total}} tiers",
     "title_label": "Title",
@@ -1347,7 +1437,7 @@
     "back_arena": "Modes",
     "back_worlds": "Worlds",
     "loading": "Loading adventure…",
-    "error": "Could not load the adventure.",
+    "error": "The adventure didn't load. Reload the page.",
     "empty": "No world available yet.",
     "rewards_today": "Today's farm rewards",
     "world_label": "World {{order}} · {{name}}",
@@ -1391,7 +1481,7 @@
       "preparing": "Preparing the fight against {{name}}…",
       "preparing_generic": "Preparing the fight…",
       "no_deck": "Pick a deck on the AI sheet first.",
-      "failed": "The fight could not start: {{message}}",
+      "failed": "The fight couldn't start. Go back to the adventure, then try again.",
       "back": "Back to the world",
       "surrender_confirm": "Surrender the fight?"
     },
@@ -1411,15 +1501,12 @@
       "unlocked": "{{name}} unlocked!",
       "replay": "Play again",
       "back": "Back to the world",
-      "unavailable": "Rewards unavailable",
+      "unavailable": "The rewards can't be shown. Your win is saved.",
       "worlds": "Change world"
     },
     "hub": {
       "title": "Adventure",
-      "desc": "Face AIs world after world, beat the bosses and win boosters and legendaries.",
-      "f1": "5 AIs per world, including a boss",
-      "f2": "A booster for every first victory",
-      "f3": "Farm rewards every day",
+      "desc": "Beat AIs world after world and win boosters.",
       "cta": "Start the adventure"
     },
     "back_arena_label": "Change game mode",
@@ -1488,6 +1575,30 @@
       "no_cards": "No card in this set."
     }
   },
+  "onboarding": {
+    "title": "First steps",
+    "skip": "Skip",
+    "done": "(done)",
+    "start_lesson": "Start lesson 1",
+    "first_fight": "First fight",
+    "step": {
+      "starter": {
+        "title": "Choose your deck",
+        "desc": "Three ready-to-play decks. You keep one, with extra gold.",
+        "action": "Claim Starter Deck"
+      },
+      "lesson": {
+        "title": "Finish lesson 1",
+        "desc": "The basics of a turn, guided step by step.",
+        "action": "Start lesson 1"
+      },
+      "fight": {
+        "title": "Win an Adventure fight",
+        "desc": "A first computer-controlled opponent, with a reward.",
+        "action": "First fight"
+      }
+    }
+  },
   "starter": {
     "title": "Choose your Starter Deck",
     "close": "Close",
@@ -1503,7 +1614,7 @@
     "confirm_title": "Confirm your choice",
     "confirm_text": "You will receive the {{name}} deck and {{gold}} gold. This choice is final: there is no second Starter Deck.",
     "confirm": "Confirm",
-    "error": "Could not confirm your choice. Please try again in a moment.",
+    "error": "Your choice wasn't saved. Try again in a moment.",
     "done_title": "{{name}} is yours!",
     "how_to_play": "How to play it",
     "done_button": "Let's go!",
@@ -1531,7 +1642,7 @@
     "count_other": "{{count}} cards",
     "back": "Back",
     "loading": "Loading cards...",
-    "error": "Couldn't load the cards",
+    "error": "The cards didn't load. Reload the page.",
     "empty": "No card matches.",
     "view": "View {{name}}",
     "noEffect": "No effect",
@@ -1617,19 +1728,13 @@
   },
   "arena": {
     "title": "Arena",
-    "subtitle": "Build your deck, face opponents, climb the leaderboard.",
-    "decksTitle": "Deck Builder",
-    "decksDesc": "Create and manage your decks. Pick your cards, refine your strategy, get ready to fight.",
-    "decksF1": "Up to {{max}} cards per deck",
-    "decksF2": "Max {{copies}} copies per card",
-    "decksF3": "Full filterable library",
+    "subtitle": "Pick a game mode.",
+    "decksTitle": "My decks",
+    "decksDesc": "Create and edit your decks.",
     "decksCta": "Manage my decks",
-    "fightTitle": "Fight (WIP)",
-    "fightDesc": "Face an opponent 1v1 in real time. Spend your Primes, steal the enemy's, and claim victory.",
-    "fightF1": "Matchmaking not working yet",
-    "fightF2": "Live ELO leaderboard",
-    "fightF3": "Match history",
-    "fightCta": "Enter the arena"
+    "fightTitle": "Fight",
+    "fightDesc": "Face another player in real time.",
+    "fightCta": "Find an opponent"
   },
   "puzzle": {
     "admin": {
@@ -1688,7 +1793,7 @@
     },
     "hub": {
       "title": "Daily puzzle",
-      "desc": "A combat brain-teaser: find the right sequence in a single turn.",
+      "desc": "Find the right sequence in a single turn.",
       "cta": "Take the challenge",
       "streak_one": "Streak: {{count}} day",
       "streak_other": "Streak: {{count}} days",
@@ -1743,7 +1848,7 @@
     "unlimited": "Unlimited attempts. Next puzzle in {{time}}",
     "none_today": "No puzzle today. Come back tomorrow!",
     "errors": {
-      "load": "Could not load the daily puzzle"
+      "load": "The daily puzzle didn't load. Reload the page."
     }
   },
   "starter_admin": {
@@ -1772,7 +1877,7 @@
     "quantity": "Quantity to open",
     "seeResults": "See results",
     "bundleContents": "Bundle contents",
-    "error": "Error while opening.",
+    "error": "The opening didn't go through. Check your inventory, then try again.",
     "open": "Open",
     "title": "Open",
     "availableLabel_one": "available",
@@ -1805,7 +1910,9 @@
       "quitConfirm": "Leave the lesson? You will earn nothing unless you finish it.",
       "opponentPlaying": "The opponent is playing…",
       "yourMove": "Your move",
-      "loadError": "Could not load the lessons.",
+      "reopen": "Show the instructions again",
+      "loadError": "The lessons didn't load. Reload the page.",
+      "startError": "The lesson couldn't start. Go back to the list, then try again.",
       "starting": "Preparing the lesson…",
       "resultTitleDone": "Lesson complete!",
       "resultTitleQuit": "Lesson interrupted",
@@ -1857,7 +1964,7 @@
     "common": {
       "toBattle": "Your main phase is over: go to the <b>battle phase</b> with the highlighted button.",
       "toControl": "Combat is over: go to the <b>control phase</b> with the phase menu (the green chip).",
-      "endTurn": "Nothing left to do this turn: open the phase menu (the green chip) and choose <b>End turn</b>. No need to step through each phase. Your hand must not exceed 7 cards.",
+      "endTurn": "Done for this turn? Open the phase menu (green chip) and choose <b>End turn</b>. Keep 7 cards in hand at most.",
       "opponentEnd": "The opponent ends their turn: it is back to you."
     },
     "first-turn": {
@@ -1865,7 +1972,7 @@
       "hand": "This is your hand. Each turn starts with a draw. Playing a card costs <b>Energy</b>, which you get by recycling cards from your hand.",
       "recycle": "<b>Recycle</b> the highlighted card with the Recycle button: 1 recycled card = 1 Energy.",
       "summonEnergy": "Tap <b>Lieutenant Bidouille</b> (cost 1), then the highlighted zone. Your Energy pays its cost.",
-      "summonPay": "No Energy left? Pay by <b>discarding</b> cards. First tap <b>Guerrier Bafouille</b> (the card to summon), then <b>Caporal Gazouille</b> (the card to discard, it pays the cost), then the highlighted zone. Rule: the first card you tap is summoned, the following ones are discarded.",
+      "summonPay": "No Energy? Pay by <b>discarding</b>. Tap <b>Guerrier Bafouille</b> (to summon), then <b>Caporal Gazouille</b> (to discard), then the highlighted zone.",
       "board": "Both your monsters are in play. On turn 1 nobody attacks: you can end your turn.",
       "opponentRecycle": "The opponent recycles a card to gain Energy.",
       "opponentSummon": "Then they summon a monster with Taunt.",
@@ -1885,7 +1992,7 @@
       "direct": "Direct attack with <b>Chevalier Touille</b>: you take 1 Prime. It is your last one: <b>you win the game</b>!"
     },
     "guard": {
-      "intro": "A monster in <b>Guard</b> can neither attack nor strike back, but it protects your Prime: destroyed in Guard, it gives <b>no Prime</b>. Put your three monsters in Guard.",
+      "intro": "A monster in <b>Guard</b> does not attack or strike back. Destroyed in Guard, it gives <b>no Prime</b>. Put your three monsters in Guard.",
       "guardBidouille": "Put <b>Lieutenant Bidouille</b> in Guard mode.",
       "guardChevalier": "Put <b>Chevalier Touille</b> in Guard mode.",
       "guardPretre": "Put <b>Prêtre Fouille</b> in Guard mode.",
@@ -1895,27 +2002,27 @@
       "piercingInfo": "A <b>Piercing</b> attacker ignores Guard's protection: Chevalier is destroyed and the opponent takes its Prime.",
       "opponentToBattle": "The opponent moves to their battle phase.",
       "turnHeld": "Prêtre Fouille held its first opposing turn. You can stay in Guard for <b>2 opposing turns at most</b>. Let's pass this turn.",
-      "counter": "Two turns held: Prêtre leaves Guard with a <b>counter-offensive</b> of +100 ATK per turn held, for this turn. It cannot go straight back to Guard.",
+      "counter": "Prêtre leaves Guard with a <b>counter-offensive</b>: +100 ATK per turn held, for this turn. It cannot go straight back.",
       "counterAttack": "Go to battle and strike the Archer with <b>Prêtre Fouille</b>.",
       "done": "You know Guard: it holds back Primes, but not for more than two turns, and not against Piercing."
     },
     "supports": {
       "intro": "<b>Supports</b> cost no Energy. Four families: Ephemeral, Equipment, Persistent (Field) and Charge.",
-      "ephemeral": "Tap the Ephemeral <b>Frappe Préventive</b>, press <b>Play</b>, then pick the opposing <b>Archer</b> in the window and confirm with <b>Target</b>. An Ephemeral acts once, then goes to the graveyard.",
+      "ephemeral": "An <b>Ephemeral</b> acts once. Tap <b>Frappe Préventive</b>, then <b>Play</b>, pick the opposing <b>Archer</b> and confirm with <b>Target</b>.",
       "ephemeralDone": "The Archer loses 300 HP (600 if you had a Fire Drakon).",
       "equipment": "An <b>Equipment</b> attaches to one of your monsters. Equip <b>Noyau Beta</b> with the Calculation Processor.",
-      "slot": "Each monster has <b>slots</b>: one Offensive, one Defensive, two Accessories. The Cannon is also Offensive: choose to <b>replace</b> the Processor.",
+      "slot": "A monster holds one Offensive, one Defensive and two Accessory items. The Cannon is Offensive: choose to <b>replace</b> the Processor.",
       "terrain": "A <b>Persistent</b> stays in play and acts continuously. A Field is a Persistent: only one at a time. Play <b>Tactique Gang Gang</b>.",
       "terrainDone": "Your Pipou monsters gain +300 ATK while the Tactic is there.",
-      "charge": "A <b>Charge</b> gains a counter at the start of each of your turns and acts once full. Play <b>Alerte générale</b>: it requires Général Chatouille on your board.",
+      "charge": "A <b>Charge</b> gains a counter on each of your turns and acts once full. Play <b>Alerte générale</b> (it needs Général Chatouille in play).",
       "chargeDone": "In 3 turns, your monsters will attack once more. If the General leaves the board, the Charge fades away."
     },
     "control": {
-      "intro": "After combat comes the <b>control phase</b>: a last chance to rearrange your board before passing the turn. Let's go through combat first.",
+      "intro": "After combat comes the <b>control phase</b>, to rearrange your board before passing the turn. Combat first.",
       "battle": "Attack the Sentinel with <b>Chevalier Touille</b>.",
       "controlPhase": "You are in the control phase. Here you can still play <b>Supports</b>, summon by <b>Relief</b> or evolve a Drakon.",
-      "support": "Heal <b>Chevalier Touille</b>: tap the Support <b>Soin d'urgence</b>, press <b>Play</b>, then pick Chevalier in the window and confirm with <b>Target</b>.",
-      "noSummon": "What you <b>cannot</b> do here: <b>normal summons</b>, recycling, Transform and mode changes are forbidden (the game does not even let you try). Supports, Relief and evolution are still allowed.",
+      "support": "Heal <b>Chevalier Touille</b>: tap <b>Soin d'urgence</b>, then <b>Play</b>, pick Chevalier and confirm with <b>Target</b>.",
+      "noSummon": "<b>Forbidden</b> here: normal summons, recycling, Transform and mode changes. <b>Allowed</b>: Supports, Relief and evolution.",
       "handLimit": "You have more than <b>7 cards</b> in hand: you cannot end your turn like this. You must discard the excess.",
       "discard": "Tap <b>Gardien Ratouile</b> to select it, then the <b>Discard</b> button at the bottom.",
       "done": "You now know what you can do in the control phase, and why your hand is capped at 7 cards."
@@ -1937,16 +2044,16 @@
       "done": "Pipou win through numbers and synergies. Next family: Drakon."
     },
     "drakon": {
-      "intro": "<b>Drakon</b> grow up: Egg, Baby, Young, Adult, Ancestral. Only Eggs and Babies are played directly; the others arrive by evolution.",
+      "intro": "<b>Drakon</b> grow up: Egg, Baby, Young, Adult, Ancestral. Only Eggs and Babies are played directly.",
       "recycle": "Recycle the highlighted card for 1 Energy.",
       "egg": "Tap the <b>Œuf de la Genèse</b>, then the highlighted zone (cost 1, paid by your Energy).",
       "eggInfo": "The Egg hatches after <b>2 turns</b>: you then pick a Baby from your deck or graveyard. But you can speed it up.",
       "incubation": "Tap <b>Incubation Rapide</b>, press <b>Play</b>, pick your Egg and confirm with <b>Target</b>: it advances hatching by 2 turns.",
       "hatch": "The Egg hatches: choose <b>Bébé Tempestu</b> in the window.",
-      "stages": "A Young or an Adult is <b>never played from hand</b>: the game refuses to summon Adulte Feros directly. They arrive by <b>evolution</b>, stage by stage.",
-      "evolve": "Evolve <b>Bébé Tempestu</b>: tap <b>Jeune Tempestu</b>, then <b>Archer Crapouille</b> (discarded to pay the cost difference), then <b>Bébé Tempestu</b> on your board.",
+      "stages": "A Young or an Adult, like Adulte Feros, is <b>never played from hand</b>. It arrives by <b>evolution</b>, stage by stage.",
+      "evolve": "Tap <b>Jeune Tempestu</b>, then <b>Archer Crapouille</b> (discarded to pay the cost difference), then <b>Bébé Tempestu</b> on your board.",
       "evolveDone": "Tempestu can evolve as soon as it arrives; other Drakon wait a turn before they can evolve.",
-      "transform": "A Young or Adult stuck in hand is not lost: select <b>Adulte Feros</b> then the <b>Transform</b> button. It is discarded and you fetch a Baby of its lineage (once per turn).",
+      "transform": "Select <b>Adulte Feros</b>, then <b>Transform</b>: it is discarded and you fetch a Baby of its lineage (once per turn).",
       "transformPick": "Choose <b>Bébé Feros</b>.",
       "done": "Egg, hatching, evolution, Transform: you know the Drakon cycle."
     },
@@ -1955,9 +2062,9 @@
       "equipment": "Tap the <b>Particle Cannon</b>, then <b>Noyau Delta</b> to equip it.",
       "plasma": "<b>Force Plasma</b> needs a Core on your board. Tap it, press <b>Play</b>, pick the opposing <b>Archer</b> and confirm with <b>Target</b>.",
       "noPrime": "The Archer is destroyed, but your Prime does not move: a destruction <b>caused by an effect</b> never gives a Prime.",
-      "zetaCountdown": "Look at the <b>Noyau Zeta</b> on the opposing board: it is <b>yours</b>. It is a parasite you implanted on the enemy: it threatens <b>the opponent</b> (−300 ATK to their monsters), not you. Its countdown drops at the start of each of your turns.",
+      "zetaCountdown": "The <b>Noyau Zeta</b> on the opposing board is <b>yours</b>: it takes 300 ATK from enemy monsters. Its countdown drops at the start of your turns.",
       "zetaExplodes": "The countdown reached 0: the Zeta explodes, deals 500 damage to the host's monsters and <b>you take a Prime</b>.",
-      "implant": "Implant a new Zeta on the opponent: tap <b>Noyau Zeta</b>, then the cards to discard (<b>Sentinelle .cfg</b> and <b>Prêtre Fouille</b>), then a free zone <b>on the opposing board</b>.",
+      "implant": "Tap <b>Noyau Zeta</b>, then <b>Sentinelle .cfg</b> and <b>Prêtre Fouille</b> (to discard), then a free zone <b>on the opposing board</b>.",
       "implantInfo": "Your Zeta weakens the opponent's monsters. But the host can attack it to get rid of it. End your turn to see.",
       "opponentToBattle": "The opponent moves to their battle phase.",
       "disinfect": "The host attacks its own Zeta: that is <b>disinfection</b>. No riposte.",
@@ -1968,14 +2075,14 @@
       "freeze": "The opponent plays a <b>Freeze</b> on your Chevalier: it cannot attack for 3 of your turns.",
       "lock": "Then a <b>Verrou de Position</b> on your Guardian: it is stuck in Guard.",
       "forced": "Finally a <b>Rootkit</b> on your Chevalier: forced attack, it can no longer go into Guard.",
-      "restraints": "Here are your restraints: <b>Freeze</b> (no attack), <b>Guard lock</b> (stuck in Guard until attacked) and <b>Forced attack</b>. Let's try them.",
+      "restraints": "Your restraints: <b>Freeze</b> (no attack), <b>Guard lock</b> (in Guard until attacked) and <b>Forced attack</b>.",
       "lockedMode": "<b>Guard lock</b>: Gardien Ratouile cannot go back to Attack mode until it is attacked. The game stops you.",
       "forcedMode": "<b>Forced attack</b>: Chevalier Touille cannot go into Guard mode. The game stops you too.",
-      "summonTurn": "Some cards have their own limits. Summon <b>Commandant Quenouille</b>: tap it, then <b>Prêtre Fouille</b> and <b>Archer Crapouille</b> (to discard as payment), then the free zone.",
-      "combatStatuses": "Combat statuses: <b>Taunt</b>, <b>Bypass</b> (ignores Taunt), <b>Piercing</b>, <b>Damage reduction</b>, <b>Reflect</b>, <b>Double attack</b>, <b>Temporary ATK</b>. Now immunities.",
-      "immune": "You hold a <b>Protocole de Gel</b>, but <b>Adulte Teros</b> is protected by <b>Anti-Support</b>: freeze, lock and stat drops from a Support have no effect on it, the game does not let you target it.",
-      "notImmune": "Now play your Protocole de Gel on the <b>Archer</b>, which has no immunity: tap the Protocole, press <b>Play</b>, pick the Archer and confirm with <b>Target</b>.",
-      "immunities": "Immunities: <b>Combat immunity</b> (no combat damage), <b>Anti-Support</b> and <b>Anti-monster</b> (penalties from enemy Supports or monsters have no effect), <b>Plating</b> (a Support cannot destroy it), <b>Unfazed</b> (ignores Taunt, Reflect and the Zeta virus), <b>Unkillable</b> (stays at 1 HP in combat). <b>Immune to enemy effects</b> combines Plating, Anti-Support, Anti-monster and Unfazed.",
+      "summonTurn": "Tap <b>Commandant Quenouille</b>, then <b>Prêtre Fouille</b> and <b>Archer Crapouille</b> (to discard), then the free zone.",
+      "combatStatuses": "Combat statuses: <b>Taunt</b>, <b>Bypass</b> (ignores it), <b>Piercing</b>, <b>Damage reduction</b>, <b>Reflect</b>, <b>Double attack</b>, <b>Temporary ATK</b>.",
+      "immune": "<b>Adulte Teros</b> has <b>Anti-Support</b>: your <b>Protocole de Gel</b> has no effect on it, you cannot even target it.",
+      "notImmune": "The <b>Archer</b> has no immunity. Tap Protocole de Gel, then <b>Play</b>, pick the Archer and confirm with <b>Target</b>.",
+      "immunities": "<b>Combat immunity</b>: no combat damage<br/><b>Unkillable</b>: stays at 1 HP in combat<br/><b>Anti-Support</b>, <b>Anti-monster</b>: no penalties<br/><b>Plating</b>: a Support cannot destroy it<br/><b>Unfazed</b>: ignores Taunt, Reflect, Zeta<br/><b>Immune to enemy effects</b>: those last 4 together",
       "frozenAttack": "In the battle phase, the frozen <b>Chevalier Touille</b> cannot attack: the game refuses the attack.",
       "summonedAttack": "<b>Commandant Quenouille</b> was just summoned: it cannot attack the turn it is summoned.",
       "done": "Restraints, statuses, immunities: you can read a board. Every monster has its effect sheet during a game."

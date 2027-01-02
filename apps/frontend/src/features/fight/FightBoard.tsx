@@ -956,6 +956,9 @@ export default function FightBoard({
       <SelectionHint text={hintText} resetKey={selectedCard} />
 
       <div className="fb-side-row fb-side-row--opp">
+        <span className="fb-side-tag" aria-hidden>
+          {t("fight.zone.oppSide")}
+        </span>
         <TerrainBackground
           terrain={oppTerrain}
           side="opponent"
@@ -1015,7 +1018,10 @@ export default function FightBoard({
         </div>
       )}
 
-      <div className="fb-side-row">
+      <div className="fb-side-row fb-side-row--me">
+        <span className="fb-side-tag" aria-hidden>
+          {t("fight.zone.mySide")}
+        </span>
         <TerrainBackground
           terrain={myTerrain}
           side="me"
@@ -1108,6 +1114,9 @@ export default function FightBoard({
         attackerSelected={attackerSelected}
         transformUsed={gs.me.transformUsedThisTurn}
         playBlockedReason={playBlockedReason}
+        hint={hintText}
+        choicePending={choicePending}
+        handEmpty={mappedHand.length === 0}
         onRecycle={handleBarRecycle}
         onMain={handleBarMain}
         coach={coach}

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import "./FightActionBar.css";
 import type { Phase } from "./fight.types";
 import type { HandCard } from "./handCard";
-import { mainSlot } from "./mainSlot";
+import { barReasonKey, mainSlot } from "./mainSlot";
 
 interface Props {
   phase: Phase | undefined;
@@ -14,6 +14,11 @@ interface Props {
   transformUsed: boolean;
   /** Raison pour laquelle l'Éphémère sélectionné ne peut pas être joué. */
   playBlockedReason?: string;
+  /** Indication propre à la carte sélectionnée ; prioritaire sur la raison générale. */
+  hint?: string;
+  /** Un choix de carte attend ma réponse : les boutons sont suspendus. */
+  choicePending?: boolean;
+  handEmpty?: boolean;
   onRecycle: () => void;
   onMain: () => void;
   /** Tutoriel : bouton à mettre en avant. */
@@ -28,6 +33,9 @@ export default function FightActionBar({
   attackerSelected,
   transformUsed,
   playBlockedReason,
+  hint,
+  choicePending = false,
+  handEmpty = false,
   onRecycle,
   onMain,
   coach,
@@ -38,17 +46,25 @@ export default function FightActionBar({
   const discarding = phase === "end";
   const canRecycle =
     isMyTurn && selectedCard !== null && (phase === "main" || discarding);
-  const slot = mainSlot({
+  const slotInput = {
     phase,
     isMyTurn,
     card: selectedCard,
     attackerSelected,
     transformUsed,
     playBlockedReason,
-  });
+  };
+  const slot = mainSlot(slotInput);
+  const reasonKey = barReasonKey({ ...slotInput, choicePending, handEmpty });
+  // Tutoriel : la bulle dit déjà quoi faire, une autre consigne la contredirait
+  const reason = hint || (reasonKey && !coach ? t(reasonKey) : "");
 
   return (
     <div className="fab-bar">
+      {/* Hauteur réservée même vide : le plateau ne bouge pas */}
+      <p className="fab-reason" role="status">
+        {reason}
+      </p>
       <div className="fab-btns">
         <button
           type="button"

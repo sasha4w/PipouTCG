@@ -5,11 +5,11 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { NotificationType } from '@pipou/shared';
+import type { EventEmitter2 } from '@nestjs/event-emitter';
 import * as bcrypt from 'bcrypt';
 import type { DataSource } from 'typeorm';
 import type { MailService } from '../auth/mail.service';
 import type { FightsService } from '../fights/fights.service';
-import type { DeletedUsersCache } from '../users/deleted-users.cache';
 import type { UserSockets } from '../users/user-sockets';
 import { User } from '../users/user.entity';
 import { AccountDeletionService } from './account-deletion.service';
@@ -23,23 +23,27 @@ describe('AccountDeletionService', () => {
     andWhere: jest.fn().mockReturnThis(),
     getOne: jest.fn(() => Promise.resolve(found)),
   };
-  const manager = { query: jest.fn(), update: jest.fn() };
+  const manager = {
+    find: jest.fn(),
+    query: jest.fn(),
+    update: jest.fn(),
+  };
   const dataSource = {
     getRepository: jest.fn(() => ({ createQueryBuilder: () => qb })),
-    transaction: jest.fn((cb: (m: typeof manager) => Promise<void>) =>
+    transaction: jest.fn((cb: (m: typeof manager) => Promise<unknown>) =>
       cb(manager),
     ),
   };
   const fights = { isInGame: jest.fn(() => false), leaveQueue: jest.fn() };
-  const cache = { markDeleted: jest.fn() };
+  const events = { emit: jest.fn() };
   const mail = { sendAccountDeleted: jest.fn(() => Promise.resolve()) };
   const userSockets = { disconnectUser: jest.fn() };
   const service = new AccountDeletionService(
     dataSource as unknown as DataSource,
     fights as unknown as FightsService,
-    cache as unknown as DeletedUsersCache,
     mail as unknown as MailService,
     userSockets as unknown as UserSockets,
+    events as unknown as EventEmitter2,
   );
 
   beforeAll(async () => {
@@ -55,6 +59,7 @@ describe('AccountDeletionService', () => {
       password: storedHash,
     };
     fights.isInGame.mockReturnValue(false);
+    manager.find.mockResolvedValue([]);
   });
 
   it('charge mot de passe et email explicitement (colonnes select: false)', async () => {
@@ -76,7 +81,6 @@ describe('AccountDeletionService', () => {
       ForbiddenException,
     );
     expect(dataSource.transaction).not.toHaveBeenCalled();
-    expect(cache.markDeleted).not.toHaveBeenCalled();
   });
 
   it('partie en cours : 409, rien n’est touché', async () => {
@@ -118,9 +122,8 @@ describe('AccountDeletionService', () => {
     );
   });
 
-  it('après la transaction : cache, file d’attente, email à l’ancienne adresse', async () => {
+  it('après la transaction : file d’attente, email à l’ancienne adresse', async () => {
     await service.deleteAccount(7, 'bon-mot-de-passe');
-    expect(cache.markDeleted).toHaveBeenCalledWith(7);
     expect(fights.leaveQueue).toHaveBeenCalledWith(7);
     expect(mail.sendAccountDeleted).toHaveBeenCalledWith('zoe@test.com');
   });
@@ -131,9 +134,15 @@ describe('AccountDeletionService', () => {
     expect(
       userSockets.disconnectUser.mock.invocationCallOrder[0],
     ).toBeGreaterThan(manager.update.mock.invocationCallOrder[0]);
-    expect(
-      userSockets.disconnectUser.mock.invocationCallOrder[0],
-    ).toBeGreaterThan(cache.markDeleted.mock.invocationCallOrder[0]);
+  });
+
+  it('retire ses annonces des pages Marché ouvertes', async () => {
+    manager.find.mockResolvedValue([{ id: 3 }, { id: 4 }]);
+    await service.deleteAccount(7, 'bon-mot-de-passe');
+    expect(events.emit.mock.calls).toEqual([
+      ['listing.cancelled', { transactionId: 3 }],
+      ['listing.cancelled', { transactionId: 4 }],
+    ]);
   });
 
   it('renomme l’acheteur dans les notifications de vente des autres joueurs', async () => {
@@ -158,12 +167,12 @@ describe('AccountDeletionService', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('une erreur SQL fait échouer sans marquer le compte supprimé', async () => {
+  it('une erreur SQL fait échouer sans rien annoncer', async () => {
     manager.query.mockRejectedValueOnce(new Error('FK'));
     await expect(service.deleteAccount(7, 'bon-mot-de-passe')).rejects.toThrow(
       'FK',
     );
-    expect(cache.markDeleted).not.toHaveBeenCalled();
+    expect(events.emit).not.toHaveBeenCalled();
     expect(userSockets.disconnectUser).not.toHaveBeenCalled();
     expect(mail.sendAccountDeleted).not.toHaveBeenCalled();
   });

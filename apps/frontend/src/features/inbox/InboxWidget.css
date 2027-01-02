@@ -1,5 +1,7 @@
+/* Le panneau s'ancre sur .cc-header : il occupe la largeur de l'app et n'est
+   jamais coupé par son cadre, où que soit le bouton */
 .inbox {
-  position: relative;
+  position: static;
 }
 
 .inbox__badge {
@@ -8,7 +10,7 @@
   right: -4px;
   background: #e03060;
   color: #fff;
-  font-size: 10px;
+  font-size: 0.68rem;
   font-weight: 700;
   min-width: 17px;
   height: 17px;
@@ -22,9 +24,9 @@
 
 .inbox__dropdown {
   position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: min(340px, calc(100vw - 24px));
+  top: calc(100% + 4px);
+  left: 12px;
+  right: 12px;
   background: #3d1020;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -60,7 +62,7 @@
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.75);
   font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
@@ -74,7 +76,7 @@
 .inbox__tab-count {
   background: #e03060;
   color: #fff;
-  font-size: 9px;
+  font-size: 0.68rem;
   border-radius: 8px;
   padding: 0 5px;
   min-width: 14px;
@@ -110,7 +112,7 @@
 }
 .inbox__state {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.75);
   text-align: center;
   padding: 20px 0;
   font-weight: 600;
@@ -155,7 +157,7 @@
   line-height: 1.3;
 }
 .inbox__chip {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   background: rgba(238, 188, 119, 0.15);
   color: #eebc77;
@@ -179,9 +181,9 @@
   gap: 8px;
 }
 .inbox__meta {
-  font-size: 0.63rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.75);
   letter-spacing: 0.3px;
 }
 .inbox__cards {
@@ -207,7 +209,7 @@
 }
 .inbox__new {
   margin-left: 6px;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
   color: #3d1020;
@@ -221,15 +223,4 @@
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.8);
   white-space: pre-wrap;
-}
-
-/* Mobile : le bouton n'est plus au bord droit, le panneau s'ancre à l'écran. */
-@media (max-width: 480px) {
-  .inbox__dropdown {
-    position: fixed;
-    top: 74px;
-    right: 12px;
-    left: 12px;
-    width: auto;
-  }
 }

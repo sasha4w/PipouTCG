@@ -122,7 +122,7 @@ describe("SalesHistory", () => {
     renderHistory();
     fireEvent.click(await screen.findByRole("button", { name: "Détails" }));
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Statistiques indisponibles");
+    expect(alert).toHaveTextContent("Les statistiques ne se sont pas chargées");
     expect(screen.queryByText("Rien")).not.toBeInTheDocument();
   });
 

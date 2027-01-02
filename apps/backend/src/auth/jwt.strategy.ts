@@ -3,9 +3,9 @@ import { PassportStrategy } from '@nestjs/passport';
 import { Strategy } from 'passport-jwt';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
-import type { AuthUser, JwtPayload } from './auth-user';
+import type { JwtPayload, SessionUser } from './auth-user';
+import { SessionService } from './session.service';
 import { sseTicketSecret } from './sse-ticket';
-import { DeletedUsersCache } from '../users/deleted-users.cache';
 
 interface ExtractedToken {
   token: string | null;
@@ -33,8 +33,8 @@ function extractToken(req: Request): ExtractedToken {
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
-    private readonly configService: ConfigService,
-    private readonly deletedUsers: DeletedUsersCache,
+    configService: ConfigService,
+    private readonly sessions: SessionService,
   ) {
     const secret = configService.getOrThrow<string>('JWT_SECRET');
     const ticketSecret = sseTicketSecret(secret);
@@ -46,13 +46,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
-  async validate(payload: JwtPayload): Promise<AuthUser> {
-    if (await this.deletedUsers.isDeleted(payload.sub)) {
-      throw new UnauthorizedException('Compte supprimé');
-    }
+  /** Droit admin lu en base : un jeton ancien ne garde pas un droit retiré. */
+  async validate(payload: JwtPayload & { exp: number }): Promise<SessionUser> {
+    const user = await this.sessions.findUser(payload);
+    if (!user) throw new UnauthorizedException();
     return {
-      userId: payload.sub,
-      isAdmin: payload.is_admin,
+      userId: user.id,
+      isAdmin: user.is_admin,
+      pwd: payload.pwd,
+      exp: payload.exp,
     };
   }
 }

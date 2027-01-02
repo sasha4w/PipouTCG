@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { MatchEndReason, type RankedResultPayload } from "@pipou/shared";
+import {
+  MatchEndReason,
+  STARTING_PRIMES,
+  type RankedResultPayload,
+} from "@pipou/shared";
 import { Trans, useTranslation } from "react-i18next";
 import Button from "../../components/Button";
 import {
@@ -55,6 +59,14 @@ function QueueWait({ onPlayAi }: { onPlayAi: () => void }) {
   );
 }
 
+/** Bilan affiché en fin de partie. */
+export interface FightSummary {
+  /** Primes prises par chacun. */
+  myPrimes: number;
+  opponentPrimes: number;
+  turns: number;
+}
+
 interface Props {
   status: LobbyStatus;
   selectedDeck: number | null;
@@ -66,10 +78,18 @@ interface Props {
   endReason?: string;
   /** Classement après la partie ; absent si le serveur ne l'a pas envoyé. */
   ranked?: RankedResultPayload | null;
+  /** Absent si la partie s'est finie sans qu'un état ait été reçu. */
+  summary?: FightSummary;
+  /** Deck envoyé au serveur : on attend celui de l'adversaire. */
+  deckSent?: boolean;
+  /** Raison du refus du deck envoyé automatiquement. */
+  deckError?: string | null;
   onJoinQueue: () => void;
   onLeaveQueue: () => void;
   onSubmitDeck: () => void;
   onReplay: () => void;
+  onHistory: () => void;
+  onArena: () => void;
   /** Quitte la file pour un combat contre l'IA. */
   onPlayAi: () => void;
 }
@@ -83,10 +103,15 @@ export default function FightLobby({
   winner,
   endReason,
   ranked,
+  summary,
+  deckSent = false,
+  deckError,
   onJoinQueue,
   onLeaveQueue,
   onSubmitDeck,
   onReplay,
+  onHistory,
+  onArena,
   onPlayAi,
 }: Props) {
   const { t } = useTranslation();
@@ -98,11 +123,11 @@ export default function FightLobby({
       <div className="lobby-center">
         <div className="lobby-result-icon">
           {draw ? (
-            <IconHand size={72} />
+            <IconHand size={48} />
           ) : won ? (
-            <IconTrophy size={72} />
+            <IconTrophy size={48} />
           ) : (
-            <IconSkull size={72} />
+            <IconSkull size={48} />
           )}
         </div>
         <h2
@@ -141,9 +166,37 @@ export default function FightLobby({
             </span>
           </p>
         )}
-        <Button size="lg" onClick={onReplay}>
-          {t("fight.lobby.replay")}
-        </Button>
+        {summary && (
+          <dl className="lobby-summary">
+            <div>
+              <dt>{t("fight.lobby.myPrimes")}</dt>
+              <dd>
+                {summary.myPrimes}/{STARTING_PRIMES}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("fight.lobby.oppPrimes", { name: opponentName })}</dt>
+              <dd>
+                {summary.opponentPrimes}/{STARTING_PRIMES}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("fight.lobby.turns")}</dt>
+              <dd>{summary.turns}</dd>
+            </div>
+          </dl>
+        )}
+        <div className="lobby-end-actions">
+          <Button size="lg" onClick={onReplay}>
+            {t("fight.lobby.replay")}
+          </Button>
+          <Button variant="ghost-bordeaux" onClick={onHistory}>
+            {t("fight.lobby.history")}
+          </Button>
+          <Button variant="ghost-bordeaux" onClick={onArena}>
+            {t("fight.lobby.backToArena")}
+          </Button>
+        </div>
       </div>
     );
   }
@@ -161,18 +214,38 @@ export default function FightLobby({
             components={{ b: <strong /> }}
           />
         </p>
-        <p className="lobby-muted">{t("fight.lobby.confirmDeck")}</p>
-        {selectedDeck ? (
-          <div className="lobby-deck-chosen">
-            {t("fight.lobby.deckReady", { name: deckLabel })}
-          </div>
+        {deckSent ? (
+          <>
+            <div className="lobby-queue-anim" aria-hidden>
+              <span className="lobby-dot" />
+              <span className="lobby-dot" />
+              <span className="lobby-dot" />
+            </div>
+            <p className="lobby-muted" role="status">
+              {t("fight.lobby.deckSent", { name: opponentName })}
+            </p>
+          </>
         ) : (
-          <p className="lobby-deck-warning">{t("fight.lobby.pickDeck")}</p>
+          <>
+            {deckError && (
+              <p className="lobby-deck-warning" role="alert">
+                {t("fight.lobby.deckRefused", { reason: deckError })}
+              </p>
+            )}
+            <p className="lobby-muted">{t("fight.lobby.confirmDeck")}</p>
+            {selectedDeck ? (
+              <div className="lobby-deck-chosen">
+                {t("fight.lobby.deckReady", { name: deckLabel })}
+              </div>
+            ) : (
+              <p className="lobby-deck-warning">{t("fight.lobby.pickDeck")}</p>
+            )}
+            <Button size="lg" onClick={onSubmitDeck} disabled={!selectedDeck}>
+              {t("fight.lobby.start")}
+              <IconArrowRight size={16} />
+            </Button>
+          </>
         )}
-        <Button size="lg" onClick={onSubmitDeck} disabled={!selectedDeck}>
-          {t("fight.lobby.start")}
-          <IconArrowRight size={16} />
-        </Button>
       </div>
     );
   }

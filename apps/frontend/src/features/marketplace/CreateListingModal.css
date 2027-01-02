@@ -55,14 +55,14 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(245, 230, 208, 0.55);
+  color: rgba(245, 230, 208, 0.75);
   font-family: "Comfortaa", system-ui, sans-serif;
 }
 
 .marketplace-form-hint {
   margin: 0;
   font-size: 0.78rem;
-  color: rgba(245, 230, 208, 0.45);
+  color: rgba(245, 230, 208, 0.75);
   font-family: "Comfortaa", system-ui, sans-serif;
 }
 
@@ -108,7 +108,7 @@
 
 .marketplace-picker-count {
   font-size: 0.78rem;
-  color: rgba(245, 230, 208, 0.45);
+  color: rgba(245, 230, 208, 0.75);
   font-family: "Comfortaa", system-ui, sans-serif;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .marketplace-picker-search::placeholder {
-  color: rgba(245, 230, 208, 0.3);
+  color: rgba(245, 230, 208, 0.6);
 }
 
 /* ══════════════════════════════════════════════
@@ -191,7 +191,7 @@
 .marketplace-card-pick__stock {
   font-size: 0.72rem;
   font-weight: 600;
-  color: rgba(245, 230, 208, 0.55);
+  color: rgba(245, 230, 208, 0.75);
   font-family: "JetBrains Mono", monospace;
   letter-spacing: 0.03em;
 }
@@ -280,7 +280,7 @@
 
 .marketplace-item-pick__stock {
   font-size: 0.72rem;
-  color: rgba(245, 230, 208, 0.45);
+  color: rgba(245, 230, 208, 0.75);
   font-family: "JetBrains Mono", monospace;
 }
 
@@ -392,7 +392,7 @@
 }
 
 .marketplace-price-input::placeholder {
-  color: rgba(245, 230, 208, 0.25);
+  color: rgba(245, 230, 208, 0.6);
 }
 
 /* ══════════════════════════════════════════════

@@ -3,14 +3,19 @@ import { useTranslation } from "react-i18next";
 import { GUARD_MAX_TURNS } from "@pipou/shared";
 import {
   IconArmor,
+  IconBubble,
   IconEgg,
   IconEvolve,
+  IconForward,
   IconGuard,
   IconHeart,
   IconHourglass,
   IconImmunity,
+  IconLock,
   IconPierce,
   IconReflect,
+  IconSleep,
+  IconSnowflake,
   IconSwords,
   IconTarget,
 } from "../../../components/Icons";
@@ -22,10 +27,20 @@ import {
   type StatusBadge,
 } from "../statusBadges";
 
-const ICON_SIZE = 11;
+const ICON_SIZE = 13;
 
 function badgeIcon(badge: StatusBadge): ReactNode {
   switch (badge.id) {
+    case "freeze":
+      return <IconSnowflake size={ICON_SIZE} />;
+    case "stun":
+      return <IconSleep size={ICON_SIZE} />;
+    case "guardLock":
+      return <IconLock size={ICON_SIZE} />;
+    case "forcedAttack":
+      return <IconForward size={ICON_SIZE} />;
+    case "combatShield":
+      return <IconBubble size={ICON_SIZE} />;
     case "guard":
       return <IconGuard size={ICON_SIZE} />;
     case "endure":
@@ -59,6 +74,16 @@ export default function StatusBadges({ monster }: { monster: MonsterOnBoard }) {
 
   const title = (badge: StatusBadge): string => {
     switch (badge.id) {
+      case "freeze":
+        return t("effects.status.freeze", { count: badge.count });
+      case "stun":
+        return t("fight.badge.sleep");
+      case "guardLock":
+        return t("keywords.guardLock.name");
+      case "forcedAttack":
+        return t("keywords.forcedAttack.name");
+      case "combatShield":
+        return t("keywords.combatImmunity.name");
       case "guard":
         return t("effects.status.guard", {
           turns: badge.count,

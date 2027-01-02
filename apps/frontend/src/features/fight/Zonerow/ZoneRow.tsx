@@ -99,9 +99,12 @@ export default function ZoneRow({
       ? zones.find((z) => z?.instanceId === inspectId)
       : undefined;
 
+  // Rangée de supports vide : réduite, les monstres prennent sa place
+  const bare = isSupport && zones.every((z) => !z) && dyingZones.size === 0;
+
   return (
     <div
-      className={`zr-wrap${isOpponent ? " zr-wrap--opponent" : ""}${isSupport ? " zr-wrap--support" : ""}`}
+      className={`zr-wrap${isOpponent ? " zr-wrap--opponent" : ""}${isSupport ? " zr-wrap--support" : ""}${bare ? " zr-wrap--bare" : ""}`}
     >
       <div className="zr-label">
         {label}{" "}
@@ -283,10 +286,12 @@ export default function ZoneRow({
                 </div>
               ) : isZetaTarget ? (
                 <span className="zr-zeta-hint">
-                  <IconVirus size={12} /> Poser Zeta
+                  <IconVirus size={12} /> {t("fight.zone.placeZeta")}
                 </span>
               ) : (
-                <span className="zr-empty-plus">+</span>
+                <span className="zr-empty-name">
+                  {t(isSupport ? "fight.zone.support" : "fight.zone.monster")}
+                </span>
               )}
             </div>
           );

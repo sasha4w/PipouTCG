@@ -29,7 +29,7 @@
   cursor: pointer;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #a08070;
+  color: #75645c;
   user-select: none;
 }
 .sound-mute-check input[type="checkbox"] {
@@ -85,7 +85,7 @@
 .sound-row__value {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   min-width: 36px;
   text-align: right;
 }
@@ -129,5 +129,5 @@
 .sound-mute-check__text {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #a08070;
+  color: #75645c;
 }

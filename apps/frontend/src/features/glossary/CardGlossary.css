@@ -22,7 +22,7 @@
 .cg__count {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   white-space: nowrap;
 }
 
@@ -72,7 +72,7 @@
   border-radius: 999px;
   background: #7a1c3b;
   color: #fdf6f0;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 800;
   line-height: 18px;
 }
@@ -87,7 +87,7 @@
   gap: 8px;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
 }
 .cg__sort-label select {
   padding: 0.3rem 0.5rem;
@@ -121,11 +121,11 @@
   overflow: visible;
 }
 .cg__group-label {
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #a08070;
+  color: #75645c;
 }
 .cg__reset {
   align-self: flex-start;
@@ -151,7 +151,7 @@
   border-radius: 10px;
   border: 1.5px solid rgba(61, 16, 32, 0.15);
   background: #fdfbf6;
-  color: #a08070;
+  color: #75645c;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
@@ -254,9 +254,9 @@
 }
 .cg__meta {
   margin: 2px 0 5px;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: #a08070;
+  color: #75645c;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -276,7 +276,7 @@
 }
 .cg__effects--none {
   font-style: italic;
-  color: #b8a090;
+  color: #75645c;
 }
 .cg__trigger {
   font-weight: 800;
@@ -287,7 +287,7 @@
   padding: 2rem 1rem;
   text-align: center;
   font-size: 0.88rem;
-  color: #a08070;
+  color: #75645c;
 }
 .cg__state--error {
   color: #b03060;

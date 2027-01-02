@@ -15,7 +15,7 @@ import { Card } from '../cards/card.entity';
 import { CreateListingDto } from './dto/create-listing.dto';
 import { UpdateListingDto } from './dto/update-listing.dto';
 import { TransactionStatus, ProductType } from '@pipou/shared';
-import type { SaleSort, SalesFilter } from '@pipou/shared';
+import type { PublicPlayer, SaleSort, SalesFilter } from '@pipou/shared';
 import { salesFilterWhere } from './stats/sales-filter';
 import { PaginationDto } from '../common/dto/pagination.dto';
 
@@ -34,8 +34,10 @@ const saleOrder = (sort: SaleSort) =>
     : { updatedAt: 'DESC' as const };
 
 /** Verrou de collection : seules les UserCard en ont un (0 pour boosters et bundles). */
-const lockedOf = (item: { lockedQuantity?: number }): number =>
-  item.lockedQuantity ?? 0;
+const lockedOf = (item: {
+  quantity: number;
+  lockedQuantity?: number;
+}): number => item.lockedQuantity ?? 0;
 
 /** Ramène le verrou sous la quantité quand celle-ci vient de diminuer. */
 const clampLock = (item: { quantity: number; lockedQuantity?: number }) => {
@@ -45,7 +47,25 @@ const clampLock = (item: { quantity: number; lockedQuantity?: number }) => {
 };
 
 /** Annonce accompagnée de la carte vendue (null pour un booster / bundle). */
-export type ListingWithCard = Transaction & { card: Card | null };
+export type ListingWithCard = PublicTransaction & { card: Card | null };
+
+/** Transaction telle qu'envoyée aux joueurs : jamais le compte de l'autre. */
+export type PublicTransaction = Omit<Transaction, 'seller' | 'buyer'> & {
+  seller: PublicPlayer;
+  buyer?: PublicPlayer | null;
+};
+
+const toPublicPlayer = ({ id, username }: User): PublicPlayer => ({
+  id,
+  username,
+});
+
+const toPublicTransaction = (t: Transaction): PublicTransaction => ({
+  ...t,
+  seller: toPublicPlayer(t.seller),
+  // Absent quand la relation n'a pas été chargée
+  buyer: t.buyer && toPublicPlayer(t.buyer),
+});
 
 @Injectable()
 export class TransactionService {
@@ -68,7 +88,7 @@ export class TransactionService {
       },
     );
     return {
-      data: transactions,
+      data: transactions.map(toPublicTransaction),
       meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
@@ -127,7 +147,7 @@ export class TransactionService {
     );
 
     return {
-      data: transactions,
+      data: transactions.map(toPublicTransaction),
       meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
@@ -145,7 +165,7 @@ export class TransactionService {
       take: limit,
     });
     return {
-      data,
+      data: data.map(toPublicTransaction),
       meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
@@ -165,7 +185,7 @@ export class TransactionService {
       },
     );
     return {
-      data: transactions,
+      data: transactions.map(toPublicTransaction),
       meta: { total, page, limit, totalPages: Math.ceil(total / limit) },
     };
   }
@@ -180,7 +200,7 @@ export class TransactionService {
         `Transaction #${transactionId} introuvable ou non complétée.`,
       );
     }
-    return transaction;
+    return toPublicTransaction(transaction);
   }
 
   // ============================================================
@@ -339,7 +359,7 @@ export class TransactionService {
       newTotalPrice: saved.totalPrice,
     });
 
-    return saved;
+    return toPublicTransaction(saved);
   }
 
   async cancelListing(transactionId: number, sellerId: number) {
@@ -365,7 +385,7 @@ export class TransactionService {
       transactionId: saved.id,
     });
 
-    return saved;
+    return toPublicTransaction(saved);
   }
 
   // ============================================================
@@ -553,7 +573,7 @@ export class TransactionService {
     }
 
     return {
-      ...result.listing,
+      ...toPublicTransaction(result.listing),
       purchasedQty: qty,
       totalPrice: result.totalPrice,
     };
@@ -580,14 +600,13 @@ export class TransactionService {
       : [];
     const byId = new Map(cards.map((c) => [c.id, c]));
 
-    return listings.map((listing) =>
-      Object.assign(listing, {
-        card:
-          listing.productType === ProductType.CARD
-            ? (byId.get(listing.productId) ?? null)
-            : null,
-      }),
-    );
+    return listings.map((listing) => ({
+      ...toPublicTransaction(listing),
+      card:
+        listing.productType === ProductType.CARD
+          ? (byId.get(listing.productId) ?? null)
+          : null,
+    }));
   }
 
   private async giveItemToBuyer(

@@ -8,7 +8,7 @@ Feature: Flux complet d'un joueur
     When j'envoie une requête POST sur "/auth/register" avec le body:
       """
       {
-        "username": "fullflow_{runId}",
+        "username": "flow_{runId}",
         "email": "fullflow_{runId}@example.com",
         "password": "Password123!"
       }

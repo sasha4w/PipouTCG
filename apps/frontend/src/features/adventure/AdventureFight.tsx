@@ -10,12 +10,15 @@ import { userService } from "../../services/user.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import FightArena from "../fight/FightArena";
 import ConfirmActionSheet from "../fight/ConfirmActionSheet";
+import FightToast from "../fight/FightToast";
+import { RESUME_REDIRECT } from "../fight/resumeRedirect";
 import { useBoardControls } from "../fight/useBoardControls";
 import { useFightConnection } from "../fight/useFightConnection";
 import AdventureResult from "./AdventureResult";
 import { findOpponent, resumeTarget } from "./adventureView";
 import { useAdventureOverview } from "./useAdventureOverview";
 import "../fight/FightPage.css";
+import { translateServerText } from "../../utils/playerError";
 import "./Adventure.css";
 
 /** Données que la fin d'un combat d'aventure peut changer. */
@@ -91,7 +94,7 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
           resumedDuringStartRef.current = true;
         }
         const target = resumeTarget(payload, opponentId);
-        if (target) navigate(target, { replace: true });
+        if (target) navigate(target, RESUME_REDIRECT);
       },
       onError: (message) => {
         const expectedRefusal =
@@ -154,7 +157,8 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
   const renderWaiting = () => {
     const message =
       startError !== null
-        ? t("adventure.fight.failed", { message: startError })
+        ? (translateServerText(startError, t) ??
+          t("adventure.fight.failed"))
         : deckId === null
           ? t("adventure.fight.no_deck")
           : found
@@ -175,7 +179,7 @@ function AdventureFight({ userId, opponentId, deckId: deckFromUrl }: Props) {
 
   return (
     <div className="fp-root adv-fight">
-      {toast && <div className={`fp-toast fp-toast--${toast.type}`}>{toast.msg}</div>}
+      <FightToast toast={toast} />
 
       {gameOver ? (
         <AdventureResult

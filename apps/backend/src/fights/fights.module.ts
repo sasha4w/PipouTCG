@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { JwtModule } from '@nestjs/jwt';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { SessionModule } from '../auth/session.module';
 
 import { Match } from './entities/match.entity';
 import { PlayerStats } from './entities/player-stats.entity';
@@ -47,14 +46,8 @@ import { BuffsCalculatorService } from './buffs-calculator.service';
     TutorialModule,
     AiReviewModule,
     GameRecordsModule,
+    SessionModule,
     UsersModule,
-    JwtModule.registerAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>('JWT_SECRET'),
-      }),
-    }),
   ],
   controllers: [FightsController],
   providers: [

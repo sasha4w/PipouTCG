@@ -16,7 +16,7 @@ describe("AchievementsTab", () => {
 
   it("affiche une erreur quand le chargement échoue", () => {
     render(<AchievementsTab />);
-    expect(screen.getByText("Impossible de charger les succès.")).toBeInTheDocument();
+    expect(screen.getByText("Tes succès ne se sont pas chargés. Recharge la page.")).toBeInTheDocument();
     expect(screen.queryByText("Chargement des succès…")).not.toBeInTheDocument();
   });
 });

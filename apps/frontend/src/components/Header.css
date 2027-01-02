@@ -1,4 +1,6 @@
 .cc-header {
+  position: relative;
+  z-index: 200;
   background: #f5efe0;
   padding: 16px 24px 14px;
   display: flex;
@@ -38,6 +40,10 @@
   margin: 0;
 }
 
+.cc-header__stars {
+  display: inline-flex;
+}
+
 /* ── Actions (admin + son) ── */
 .cc-header__actions {
   display: flex;
@@ -52,5 +58,15 @@
   }
   50% {
     transform: translateY(-4px) rotate(10deg);
+  }
+}
+
+/* Petit écran : l'étoile décorative laisse la place aux boutons */
+@media (max-width: 400px) {
+  .cc-header {
+    padding-inline: 16px;
+  }
+  .cc-header__stars {
+    display: none;
   }
 }

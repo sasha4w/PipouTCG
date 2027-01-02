@@ -7,12 +7,14 @@ import { HAND_LIMIT, STARTING_PRIMES } from "@pipou/shared";
 import {
   IconCards,
   IconChest,
+  IconChevronDown,
   IconFlag,
   IconHand,
   IconHourglass,
   IconScroll,
   IconSkull,
 } from "../../components/Icons";
+import BottomSheet from "../../components/BottomSheet";
 import PhaseMenu from "./PhaseMenu";
 import { phaseOptions, type PhaseOption } from "./phaseOptions";
 
@@ -35,28 +37,51 @@ interface Props {
   coach?: TutorialHint;
 }
 
-/** `primes` = primes restantes à récupérer ; les coffres se colorent à mesure qu'elles sont prises. */
-function PrimesRow({ primes }: { primes: number }) {
+/**
+ * `primes` = primes restantes à récupérer ; les coffres se colorent à mesure
+ * qu'elles sont prises. Un appui explique la règle.
+ */
+function PrimesRow({
+  primes,
+  username,
+  onExplain,
+}: {
+  primes: number;
+  username: string;
+  onExplain: () => void;
+}) {
   const { t } = useTranslation();
+  const count = STARTING_PRIMES - primes;
   return (
-    <span
+    <button
+      type="button"
       className="hud-primes"
-      title={t("fight.hud.primes", { count: primes })}
+      aria-haspopup="dialog"
+      aria-label={t("fight.hud.primesTaken", {
+        name: username,
+        taken: count,
+        total: STARTING_PRIMES,
+      })}
+      onClick={onExplain}
     >
       {Array.from({ length: STARTING_PRIMES }).map((_, i) => {
-        const taken = i < STARTING_PRIMES - primes;
+        const taken = i < count;
         return (
           <span
             key={i}
             className={`hud-prime${taken ? " hud-prime--earned" : ""}`}
           >
-            <IconChest size={13} color={taken ? "#7a1c3b" : "#ccc"} />
+            <IconChest size={17} color={taken ? "#7a1c3b" : "#8a8a8a"} />
           </span>
         );
       })}
-    </span>
+      <span className="hud-primes-count">
+        {count}/{STARTING_PRIMES}
+      </span>
+    </button>
   );
 }
+
 export default function FightHUD({
   me,
   opponent,
@@ -73,9 +98,18 @@ export default function FightHUD({
 }: Props) {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [primesHelpOpen, setPrimesHelpOpen] = useState(false);
   const options = phaseOptions(phase, handSize);
   const canPickPhase = isMyTurn && options.length > 0;
   const chipClass = `hud-phase-chip hud-phase-chip--${isMyTurn ? "mine" : "theirs"}${coach?.button === "end_phase" || coach?.button === "end_turn" ? " coach-hl" : ""}`;
+  const phaseLabel = (
+    <>
+      <span className="hud-phase-prefix">{t("fight.hud.phasePrefix")}</span>
+      <span>
+        {t(phase === "end" ? "fight.hud.phaseEnd" : `fight.phase.${phase}`)}
+      </span>
+    </>
+  );
   return (
     <div className="hud">
       {/* ── Ligne adversaire ── */}
@@ -86,7 +120,11 @@ export default function FightHUD({
             {t(`achievements.titles.${opponent.title}`)}
           </span>
         )}
-        <PrimesRow primes={opponent.primes} />
+        <PrimesRow
+          primes={opponent.primes}
+          username={opponent.username}
+          onExplain={() => setPrimesHelpOpen(true)}
+        />
         <span
           className="hud-stat"
           title={t("fight.hud.deck", { count: opponent.deckCount })}
@@ -109,16 +147,6 @@ export default function FightHUD({
           <span className="hud-turn-num">
             {t("fight.hud.turn", { count: turnNumber })}
           </span>
-          {isMyTurn && timeLeft !== null && (
-            <span
-              className={`hud-timer${timeLeft < 20 ? " hud-timer--urgent" : ""}`}
-            >
-              <span className="hud-timer-icon">
-                <IconHourglass size={12} />
-              </span>
-              {timeLeft}s
-            </span>
-          )}
         </span>
         <span className="hud-phase-wrap">
           {canPickPhase ? (
@@ -129,10 +157,11 @@ export default function FightHUD({
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((o) => !o)}
             >
-              {t(`fight.phase.${phase}`)}
+              {phaseLabel}
+              <IconChevronDown size={11} color="currentColor" />
             </button>
           ) : (
-            <span className={chipClass}>{t(`fight.phase.${phase}`)}</span>
+            <span className={chipClass}>{phaseLabel}</span>
           )}
           {menuOpen && canPickPhase && (
             <PhaseMenu
@@ -200,7 +229,11 @@ export default function FightHUD({
             {t(`achievements.titles.${me.title}`)}
           </span>
         )}
-        <PrimesRow primes={me.primes} />
+        <PrimesRow
+          primes={me.primes}
+          username={me.username}
+          onExplain={() => setPrimesHelpOpen(true)}
+        />
         <span
           className="hud-stat"
           title={t("fight.hud.deck", { count: me.deckCount })}
@@ -208,7 +241,31 @@ export default function FightHUD({
           <IconCards size={12} color="currentColor" />
           {me.deckCount}
         </span>
+        {isMyTurn && timeLeft !== null && (
+          <span
+            className={`hud-timer${timeLeft < 20 ? " hud-timer--urgent" : ""}`}
+          >
+            <span className="hud-timer-icon">
+              <IconHourglass size={12} />
+            </span>
+            {timeLeft}s
+          </span>
+        )}
       </div>
+
+      {primesHelpOpen && (
+        <BottomSheet
+          title={t("fight.hud.primesHelp.title")}
+          closeLabel={t("fight.confirm.close")}
+          onClose={() => setPrimesHelpOpen(false)}
+        >
+          <ul className="hud-primes-help">
+            <li>{t("fight.hud.primesHelp.goal", { count: STARTING_PRIMES })}</li>
+            <li>{t("fight.hud.primesHelp.win")}</li>
+            <li>{t("fight.hud.primesHelp.guard")}</li>
+          </ul>
+        </BottomSheet>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { APIRequestContext, request } from '@playwright/test';
 import { createConnection } from 'mysql2/promise';
+import { USERNAME_MAX_LENGTH } from '@pipou/shared';
 import { apiUrl, tokenFromLogin } from './world';
 
 /**
@@ -15,6 +16,14 @@ export const PLAYER_STARTING_GOLD = 500;
 export const UNAFFORDABLE_PRICE = 100_000;
 
 const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'secret'];
+
+/** Pseudo tiré de l'email, borné à la longueur admise à l'inscription. */
+export function usernameFromEmail(email: string): string {
+  return email
+    .split('@')[0]
+    .replace(/[^a-zA-Z0-9]/g, '_')
+    .slice(0, USERNAME_MAX_LENGTH);
+}
 
 function requireEnv(name: string): string {
   const value = process.env[name];
@@ -67,7 +76,7 @@ async function registerAccounts(
   for (const { email, password } of accounts) {
     const res = await ctx.post('/auth/register', {
       data: {
-        username: email.split('@')[0].replace(/\W/g, '_'),
+        username: usernameFromEmail(email),
         email,
         password,
       },

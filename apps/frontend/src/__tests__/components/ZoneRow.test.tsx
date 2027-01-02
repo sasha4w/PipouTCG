@@ -29,6 +29,15 @@ describe("ZoneRow inspection", () => {
   });
 });
 
+describe("ZoneRow zones vides", () => {
+  it("nomme ce qui se pose dans la zone", () => {
+    const { rerender } = render(<ZoneRow label="L" zones={[null, null]} />);
+    expect(screen.getAllByText("Monstre")).toHaveLength(2);
+    rerender(<ZoneRow label="L" zones={[null]} isSupport />);
+    expect(screen.getByText("Support")).toBeInTheDocument();
+  });
+});
+
 describe("ZoneRow animations", () => {
   afterEach(() => {
     vi.useRealTimers();

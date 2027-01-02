@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import type { Banner } from "../../services/banner.service";
 import { bannerService } from "../../services/banner.service";
 import Button from "../../components/Button";
+import { playerErrorMessage } from "../../utils/playerError";
 import { IconGold, IconMinus, IconPlus } from "../../components/Icons";
 import "./BannerCard.css";
 
@@ -36,6 +38,7 @@ interface BannerCardProps {
 }
 
 export default function BannerCard({ banner, onBought }: BannerCardProps) {
+  const { t } = useTranslation();
   const [buying, setBuying] = useState(false);
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
@@ -48,8 +51,8 @@ export default function BannerCard({ banner, onBought }: BannerCardProps) {
     try {
       const res = await bannerService.buy(banner.id, quantity);
       onBought?.(res.goldRemaining);
-    } catch {
-      setError("Solde insuffisant");
+    } catch (e) {
+      setError(playerErrorMessage(e, t, "shop.buy_error"));
     } finally {
       setBuying(false);
     }
@@ -125,7 +128,9 @@ export default function BannerCard({ banner, onBought }: BannerCardProps) {
           </Button>
         </div>
         {error && (
-          <span style={{ fontSize: "0.7rem", color: "#f27aaa" }}>{error}</span>
+          <span className="banner-card__error" role="alert">
+            {error}
+          </span>
         )}
         <Button
           variant="primary-inverse"
@@ -135,7 +140,7 @@ export default function BannerCard({ banner, onBought }: BannerCardProps) {
         >
           {buying ? "..." : `Acheter ×${quantity} — ${banner.itemName}`}
         </Button>
-        {timer && <span className="banner-card__timer">⏱ {timer}</span>}
+        {timer && <span className="banner-card__timer">{timer}</span>}
       </div>
     </div>
   );

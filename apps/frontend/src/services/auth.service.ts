@@ -1,6 +1,10 @@
-import type { DeleteAccountRequest } from "@pipou/shared";
 import { api } from "../api/api";
-import { clearAuthToken, setAuthToken } from "../api/authToken";
+import type {
+  ChangePasswordRequest,
+  ChangePasswordResponse,
+  DeleteAccountRequest,
+} from "@pipou/shared";
+import { clearAuthToken, replaceAuthToken, setAuthToken } from "../api/authToken";
 
 export const authService = {
   async login(email: string, password: string, rememberMe = false) {
@@ -24,6 +28,16 @@ export const authService = {
     } finally {
       clearAuthToken();
     }
+  },
+
+  async changePassword(currentPassword: string, newPassword: string) {
+    const body: ChangePasswordRequest = { currentPassword, newPassword };
+    const res = await api.patch<ChangePasswordResponse>(
+      "/account/password",
+      body,
+    );
+    // L'ancien jeton ne vaut plus rien : sans ça, cet appareil serait déconnecté.
+    replaceAuthToken(res.data.access_token);
   },
 
   /** Le jeton local n'est effacé qu'après une suppression réussie. */

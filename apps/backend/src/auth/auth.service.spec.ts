@@ -2,7 +2,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AuthService } from './auth.service';
 import { UsersService } from '../users/users.service';
 import { QuestService } from '../quests/quests.service';
-import { JwtService } from '@nestjs/jwt';
 import { MailService } from './mail.service';
 import {
   UnauthorizedException,
@@ -11,7 +10,7 @@ import {
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { sseTicketSecret } from './sse-ticket';
+import { SessionService } from './session.service';
 
 jest.mock('bcrypt', () => ({
   hash: jest.fn().mockResolvedValue('hashed_password'),
@@ -22,13 +21,14 @@ jest.mock('uuid', () => ({ v4: jest.fn().mockReturnValue('mock-uuid-token') }));
 
 const mockUsersService = {
   findByEmail: jest.fn(),
+  findByUsername: jest.fn().mockResolvedValue(null),
   findByResetToken: jest.fn(),
   create: jest.fn(),
   saveResetToken: jest.fn(),
   updatePassword: jest.fn(),
 };
 
-const mockJwtService = {
+const mockSessions = {
   sign: jest.fn().mockReturnValue('jwt_token'),
 };
 
@@ -50,7 +50,7 @@ describe('AuthService', () => {
       providers: [
         AuthService,
         { provide: UsersService, useValue: mockUsersService },
-        { provide: JwtService, useValue: mockJwtService },
+        { provide: SessionService, useValue: mockSessions },
         { provide: QuestService, useValue: mockQuestService },
         { provide: MailService, useValue: mockMailService },
         { provide: EventEmitter2, useValue: mockEventEmitter },
@@ -61,25 +61,6 @@ describe('AuthService', () => {
   });
 
   afterEach(() => jest.clearAllMocks());
-
-  describe('createSseTicket', () => {
-    const original = process.env.JWT_SECRET;
-    afterEach(() => (process.env.JWT_SECRET = original));
-
-    it('signe un ticket de 2 min avec un secret distinct de la session', () => {
-      process.env.JWT_SECRET = 'secret-de-test-assez-long-pour-hs256';
-      expect(service.createSseTicket({ userId: 3, isAdmin: true })).toEqual({
-        ticket: 'jwt_token',
-      });
-      expect(mockJwtService.sign).toHaveBeenCalledWith(
-        { sub: 3, is_admin: true },
-        {
-          secret: sseTicketSecret('secret-de-test-assez-long-pour-hs256'),
-          expiresIn: '2m',
-        },
-      );
-    });
-  });
 
   // ======= LOGIN =======
   describe('login', () => {
@@ -100,10 +81,7 @@ describe('AuthService', () => {
         access_token: 'jwt_token',
         autoClaimedRewards: [],
       });
-      expect(mockJwtService.sign).toHaveBeenCalledWith(
-        { sub: 1, username: 'john', is_admin: false },
-        { expiresIn: '1d' },
-      );
+      expect(mockSessions.sign).toHaveBeenCalledWith(fakeUser, '1d');
     });
 
     it('should issue a 30 day token when rememberMe is true', async () => {
@@ -117,9 +95,7 @@ describe('AuthService', () => {
 
       await service.login('john@test.com', '123456', true);
 
-      expect(mockJwtService.sign).toHaveBeenCalledWith(expect.any(Object), {
-        expiresIn: '30d',
-      });
+      expect(mockSessions.sign).toHaveBeenCalledWith(expect.any(Object), '30d');
     });
 
     it('should call syncUserQuests fire and forget (not awaited)', async () => {
@@ -209,6 +185,45 @@ describe('AuthService', () => {
           password: '123456',
         }),
       ).rejects.toThrow(ConflictException);
+    });
+
+    const dto = {
+      username: 'john',
+      email: 'john@test.com',
+      password: '123456',
+    };
+
+    it('indique le champ déjà pris dans la réponse 409', async () => {
+      mockUsersService.findByEmail.mockResolvedValue({ id: 1 });
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'email' },
+      });
+
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.findByUsername.mockResolvedValueOnce({ id: 2 });
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'username' },
+      });
+      expect(mockUsersService.create).not.toHaveBeenCalled();
+    });
+
+    it('répond 409 si le pseudo est pris pendant l’inscription', async () => {
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.findByUsername
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ id: 2 });
+      mockUsersService.create.mockRejectedValueOnce(
+        Object.assign(new Error('dup'), { code: 'ER_DUP_ENTRY' }),
+      );
+      await expect(service.register(dto)).rejects.toMatchObject({
+        response: { statusCode: 409, field: 'username' },
+      });
+    });
+
+    it('laisse passer les autres erreurs SQL', async () => {
+      mockUsersService.findByEmail.mockResolvedValue(null);
+      mockUsersService.create.mockRejectedValueOnce(new Error('boom'));
+      await expect(service.register(dto)).rejects.toThrow('boom');
     });
   });
 

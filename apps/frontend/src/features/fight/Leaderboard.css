@@ -15,7 +15,7 @@
 }
 
 .muted {
-  color: #a8a1a1;
+  color: #75645c;
   font-size: 0.9rem;
 }
 
@@ -132,7 +132,7 @@
   color: white;
   border-radius: 999px;
   padding: 2px 8px;
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
@@ -197,7 +197,7 @@
 .winrateNum {
   position: relative;
   z-index: 2;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #7a1c3b;
 }
@@ -220,7 +220,7 @@
 
   .tierChip {
     padding: 3px 8px;
-    font-size: 0.66rem;
+    font-size: 0.72rem;
   }
 }
 .leaderboardCardCell {

@@ -1296,6 +1296,15 @@ export function IconSnowflake(props: IconProps) {
   );
 }
 
+/** Ne peut pas encore attaquer : deux « z ». */
+export function IconSleep(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M3 9h9l-9 11h9M14 4h7l-7 8h7" />
+    </StrokeIcon>
+  );
+}
+
 /** Compte à rebours : un sablier. */
 export function IconHourglass(props: IconProps) {
   return (
@@ -1306,6 +1315,33 @@ export function IconHourglass(props: IconProps) {
 }
 
 /** Équipement : une clé plate. */
+export function IconSave({
+  size = 16,
+  color = "currentColor",
+  className,
+  style,
+}: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      style={style}
+      aria-hidden="true"
+    >
+      <path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+      <path d="M7 3v5h8V3M7 21v-7h10v7" />
+    </svg>
+  );
+}
+
 export function IconWrench(props: IconProps) {
   return (
     <StrokeIcon {...props}>

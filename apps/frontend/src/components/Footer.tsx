@@ -1,6 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { soundService } from "../services/sound.service";
+import { useHasClaimable } from "../features/quests/useHasClaimable";
 import { IconUser } from "./Icons";
 import "./Footer.css";
 
@@ -126,12 +127,13 @@ const NAV_ITEMS = [
 ];
 
 /** Écrans atteints depuis l'Arène : ils gardent son onglet allumé. */
-const ARENA_PATHS = ["/arena", "/fight", "/decks", "/adventure", "/tutorial"];
+const ARENA_PATHS = ["/arena", "/fight", "/decks", "/adventure", "/tutorial", "/puzzle"];
 
 export default function Footer() {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
+  const hasClaimable = useHasClaimable();
 
   const { pathname } = location;
   const activeId = ARENA_PATHS.some((p) => pathname.startsWith(p))
@@ -144,6 +146,7 @@ export default function Footer() {
     <footer className="cc-footer">
       {NAV_ITEMS.map((item) => {
         const isActive = activeId === item.id;
+        const showDot = item.id === "profile" && hasClaimable;
         return (
           <button
             key={item.id}
@@ -152,10 +155,15 @@ export default function Footer() {
               soundService.play("select");
               navigate(item.path);
             }}
-            aria-label={t(item.labelKey)}
+            aria-label={
+              showDot ? t("nav.profileClaimable") : t(item.labelKey)
+            }
             aria-current={isActive ? "page" : undefined}
           >
-            <span className="cc-footer__icon">{item.icon(isActive)}</span>
+            <span className="cc-footer__icon">
+              {item.icon(isActive)}
+              {showDot && <span className="cc-footer__dot" />}
+            </span>
             <span className="cc-footer__label">{t(item.labelKey)}</span>
           </button>
         );

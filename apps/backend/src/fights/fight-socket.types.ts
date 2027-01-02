@@ -1,7 +1,7 @@
 import type { DefaultEventsMap, Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@pipou/shared';
 
-/** Renseigné par le middleware d'authentification (socket-auth) à partir du JWT. */
+/** Renseigné par SessionService.authenticateSockets, avant la connexion. */
 export interface FightSocketData {
   userId: number;
   username: string;

@@ -156,6 +156,15 @@ export class FightsService {
     return result;
   }
 
+  /** En partie, en lancement de combat ou en file d'attente. */
+  private isBusy(userId: number): boolean {
+    return (
+      this.userToMatch.has(userId) ||
+      this.startingAdventure.has(userId) ||
+      this.matchmaking.isQueued(userId)
+    );
+  }
+
   leaveQueue(userId: number): void {
     this.matchmaking.leaveQueue(userId);
   }
@@ -195,12 +204,7 @@ export class FightsService {
     >;
     if (!isPositiveInt(opponentId) || !isPositiveInt(deckId))
       return { error: 'Demande de combat invalide' };
-    if (
-      this.userToMatch.has(userId) ||
-      this.startingAdventure.has(userId) ||
-      this.matchmaking.isQueued(userId)
-    )
-      return { error: 'Tu as déjà une partie en cours' };
+    if (this.isBusy(userId)) return { error: 'Tu as déjà une partie en cours' };
 
     this.startingAdventure.add(userId);
     try {
@@ -302,12 +306,7 @@ export class FightsService {
     const lessonId = (payload as Partial<TutorialStartPayload> | undefined)
       ?.lessonId;
     if (!isTutorialLessonId(lessonId)) return { error: 'Leçon introuvable' };
-    if (
-      this.userToMatch.has(userId) ||
-      this.startingAdventure.has(userId) ||
-      this.matchmaking.isQueued(userId)
-    )
-      return { error: 'Tu as déjà une partie en cours' };
+    if (this.isBusy(userId)) return { error: 'Tu as déjà une partie en cours' };
 
     this.startingAdventure.add(userId);
     try {

@@ -52,5 +52,8 @@ describe("useNotificationEvents", () => {
     const invalidate = await setup();
     FakeEventSource.last.fire("quests.updated");
     expect(invalidate).toHaveBeenCalledWith({ queryKey: QUERY_KEYS.quests });
+    expect(invalidate).toHaveBeenCalledWith({
+      queryKey: QUERY_KEYS.achievements,
+    });
   });
 });

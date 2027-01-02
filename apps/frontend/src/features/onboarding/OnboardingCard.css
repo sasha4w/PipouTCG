@@ -1,0 +1,109 @@
+/* ── Carte « Premiers pas » de l'accueil ── */
+.onb {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 1rem;
+  border: 1.5px solid #eebc77;
+  border-radius: 16px;
+  background: #fffaf4;
+  color: #491021;
+  font-family: "Comfortaa", system-ui, sans-serif;
+}
+/* Même encombrement que la carte, le temps de savoir si elle s'affiche. */
+.onb--loading {
+  min-height: 72px;
+  border-color: rgba(61, 16, 32, 0.08);
+}
+.onb__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.onb__title {
+  margin: 0;
+  font-family: "Lilita One", cursive;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: #7a1c3b;
+}
+.onb__skip {
+  min-height: 44px;
+  margin: -10px -8px -10px 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: #7a1c3b;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.onb__skip:focus-visible {
+  outline: 3px solid #eebc77;
+  outline-offset: -4px;
+}
+.onb__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onb__step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: #6a4a30;
+}
+.onb__step--current {
+  color: #491021;
+}
+.onb__num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(238, 188, 119, 0.35);
+  color: #7a1c3b;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.onb__step--current .onb__num {
+  background: #7a1c3b;
+  color: #fff;
+}
+.onb__step--done .onb__num {
+  background: #3f8f3a;
+  color: #fff;
+}
+.onb__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding-top: 4px;
+}
+.onb__name {
+  font-size: 0.95rem;
+}
+.onb__step--current .onb__name {
+  font-weight: 700;
+}
+.onb__desc {
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.onb__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

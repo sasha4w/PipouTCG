@@ -123,7 +123,7 @@ describe("AdventureFight", () => {
   it("affiche un refus de lancement sans partie reprise", () => {
     renderFight();
     serverSends("fight:error", { message: "Deck invalide" });
-    expect(screen.getByText("Le combat n'a pas pu démarrer : Deck invalide")).toBeInTheDocument();
+    expect(screen.getByText(/Le combat n'a pas pu démarrer\. Retourne à l'aventure/)).toBeInTheDocument();
   });
 
   it("renvoie vers le duel JcJ si la partie reprise n'est pas contre une IA", () => {
@@ -138,6 +138,14 @@ describe("AdventureFight", () => {
     expect(fake.emit).not.toHaveBeenCalledWith("adventure:start", expect.objectContaining({ opponentId: 9 }));
     // nouvelle IA, sans deck : la partie reprise arrive par sa propre connexion
     expect(screen.getByText("Choisis d'abord un deck sur la fiche de l'IA.")).toBeInTheDocument();
+    // et l'écran dit pourquoi il s'est ouvert à la place de l'autre
+    expect(screen.getByText(/Tu avais déjà une partie en cours/)).toBeInTheDocument();
+  });
+
+  it("aucune explication de reprise quand on arrive directement", () => {
+    renderFight();
+    serverSends("fight:resumed", { matchId: 3, opponentName: "Capitaine Griffe", adventureOpponentId: 4 });
+    expect(screen.queryByText(/Tu avais déjà une partie en cours/)).not.toBeInTheDocument();
   });
 
   it("affiche le butin en fin de partie et rafraîchit les données", () => {
@@ -201,7 +209,7 @@ describe("AdventureFight", () => {
     renderFight();
     serverSends("fight:game_over", { winner: 1, endReason: "primes_depleted" });
     expect(screen.getByText("VICTOIRE !")).toBeInTheDocument();
-    expect(screen.getByText("Récompenses indisponibles")).toBeInTheDocument();
+    expect(screen.getByText(/Ta victoire est bien enregistrée/)).toBeInTheDocument();
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
   });
 

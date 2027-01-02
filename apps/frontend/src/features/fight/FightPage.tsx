@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import type { RankedResultPayload } from "@pipou/shared";
+import { STARTING_PRIMES, type RankedResultPayload } from "@pipou/shared";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import {
   fightService,
@@ -18,6 +18,8 @@ import MatchHistory from "./MatchHistory";
 import FightRules from "./FightRules";
 import FightArena from "./FightArena";
 import ConfirmActionSheet from "./ConfirmActionSheet";
+import FightToast from "./FightToast";
+import { RESUME_REDIRECT } from "./resumeRedirect";
 import { useBoardControls } from "./useBoardControls";
 import { useFightConnection } from "./useFightConnection";
 import { pvpResumeTarget } from "../adventure/adventureView";
@@ -31,6 +33,7 @@ export default function FightPage({
   username: string;
 }) {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   // `?tab=rules` : retour d'une leçon du tutoriel vers l'onglet Règles
   const [searchParams] = useSearchParams();
   const [tab, setTab] = useState<Tab>(
@@ -39,6 +42,9 @@ export default function FightPage({
   const [selectedDeck, setSelectedDeck] = useState<number | null>(null);
   const [confirmingSurrender, setConfirmingSurrender] = useState(false);
   const [ranked, setRanked] = useState<RankedResultPayload | null>(null);
+  // Deck parti tout seul à la mise en relation ; repasse à false s'il est refusé.
+  const [deckSent, setDeckSent] = useState(false);
+  const [deckError, setDeckError] = useState<string | null>(null);
   // Le plateau a besoin de `send` (connexion) et la connexion de `clearSelection`
   // (plateau) : on relie les deux par une ref.
   const clearSelectionRef = useRef<() => void>(() => {});
@@ -46,7 +52,7 @@ export default function FightPage({
 
   // ── Queries ───────────────────────────────────────────────────────────────
 
-  const { data: history, refetch: refetchHistory } = useQuery<PaginatedMatches>(
+  const { data: history } = useQuery<PaginatedMatches>(
     {
       queryKey: QUERY_KEYS.fightHistory,
       queryFn: () => fightService.getMyHistory(),
@@ -82,14 +88,29 @@ export default function FightPage({
   } = useFightConnection({
     userId,
     onState,
+    onMatched: (payload) => {
+      setRanked(null);
+      sendDeck(payload.matchId);
+    },
+    onError: (message) => {
+      if (!deckSent || status !== "selecting") return false;
+      setDeckSent(false);
+      setDeckError(message);
+      return true;
+    },
     // Partie contre une IA retrouvée : elle se joue sur l'écran d'aventure.
     onResumed: (payload) => {
       const target = pvpResumeTarget(payload);
-      if (target) navigate(target, { replace: true });
+      if (target) navigate(target, RESUME_REDIRECT);
     },
     onGameOver: (payload) => {
       setRanked(payload.ranked ?? null);
-      setTimeout(() => refetchHistory(), 2000);
+      // Laisse au serveur le temps d'enregistrer la partie
+      setTimeout(() => {
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.fightHistory });
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.fightStats });
+        queryClient.invalidateQueries({ queryKey: QUERY_KEYS.leaderboard });
+      }, 2000);
     },
   });
   const controls = useBoardControls(gameState, send);
@@ -106,9 +127,18 @@ export default function FightPage({
     reset();
   };
 
+  function sendDeck(targetMatchId: number) {
+    setDeckError(null);
+    setDeckSent(selectedDeck !== null);
+    if (selectedDeck !== null)
+      emit("fight:submit_deck", {
+        matchId: targetMatchId,
+        deckId: selectedDeck,
+      });
+  }
+
   const submitDeck = () => {
-    if (!selectedDeck || !matchId) return;
-    emit("fight:submit_deck", { matchId, deckId: selectedDeck });
+    if (matchId) sendDeck(matchId);
   };
 
   const surrender = () => {
@@ -120,9 +150,7 @@ export default function FightPage({
 
   return (
     <div className="fp-root">
-      {toast && (
-        <div className={`fp-toast fp-toast--${toast.type}`}>{toast.msg}</div>
-      )}
+      <FightToast toast={toast} />
 
       {/* Pas d'onglets pendant un combat : l'écran est réservé au plateau */}
       {status !== "playing" && (
@@ -167,7 +195,21 @@ export default function FightPage({
               onJoinQueue={joinQueue}
               onLeaveQueue={leaveQueue}
               onSubmitDeck={submitDeck}
+              deckSent={deckSent}
+              deckError={deckError}
               ranked={ranked}
+              summary={
+                gameState
+                  ? {
+                      myPrimes: STARTING_PRIMES - gameState.me.primes,
+                      opponentPrimes:
+                        STARTING_PRIMES - gameState.opponent.primes,
+                      turns: gameState.turnNumber,
+                    }
+                  : undefined
+              }
+              onHistory={() => setTab("history")}
+              onArena={() => navigate("/arena")}
               onReplay={() => {
                 setRanked(null);
                 reset();

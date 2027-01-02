@@ -1,7 +1,7 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect, request } from '@playwright/test';
 import { ApiWorld, HttpMethod, tokenFromLogin } from '../support/world';
-import { setGold } from '../support/fixtures';
+import { setGold, usernameFromEmail } from '../support/fixtures';
 
 // Comptes créés par le BeforeAll (hooks.ts) : ne pas les ré-inscrire
 const EXISTING_ACCOUNTS = [
@@ -40,7 +40,7 @@ Given(
     if (!EXISTING_ACCOUNTS.includes(email)) {
       await this.apiContext.post('/auth/register', {
         data: {
-          username: email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '_'),
+          username: usernameFromEmail(email),
           email,
           password,
         },
@@ -62,7 +62,7 @@ Given(
     // 409 acceptable (déjà créé)
     await this.apiContext.post('/auth/register', {
       data: {
-        username: email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '_'),
+        username: usernameFromEmail(email),
         email,
         password,
       },

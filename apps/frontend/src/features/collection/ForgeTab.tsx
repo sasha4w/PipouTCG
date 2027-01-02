@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import { IconForge, IconLock } from "../../components/Icons";
 import Loading from "../../components/Loading";
 import { forgeService } from "../../services/forge.service";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import {
   canSubmitForge,
@@ -316,7 +316,11 @@ export default function ForgeTab({ onInspect }: Props) {
           )}
           {mutation.isError && (
             <p className="forge-tab__error" role="alert">
-              {apiErrorMessage(mutation.error) ?? t("collection.forge_error")}
+              {playerErrorMessage(
+                mutation.error,
+                t,
+                "collection.forge_error",
+              )}
             </p>
           )}
 

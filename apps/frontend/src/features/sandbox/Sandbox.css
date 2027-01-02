@@ -428,3 +428,23 @@
   flex-direction: column;
   gap: 0.75rem;
 }
+
+/* Téléphone : les neuf boutons tiennent sur une ligne */
+@media (max-width: 480px) {
+  .sb-toolbar {
+    padding-inline: 0.4rem;
+    gap: 0.2rem;
+  }
+  .sb-toolbar__label {
+    display: none;
+  }
+  .sb-toolbar__group {
+    gap: 0.15rem;
+  }
+  .sb-toolbar .btn--sm {
+    padding-inline: 6px;
+  }
+  .sb-toolbar .btn--icon {
+    width: 32px;
+  }
+}

@@ -1,7 +1,12 @@
 import { useTranslation } from "react-i18next";
 import type { TutorialResultPayload } from "@pipou/shared";
 import Button from "../../components/Button";
-import { IconGold, IconStar, IconTrophy } from "../../components/Icons";
+import {
+  IconGold,
+  IconStar,
+  IconSwords,
+  IconTrophy,
+} from "../../components/Icons";
 
 interface Props {
   /** null : le serveur n'a pas pu enregistrer le résultat. */
@@ -9,6 +14,8 @@ interface Props {
   /** Leçon suivante, ou null après la dernière. */
   hasNext: boolean;
   onNext: () => void;
+  /** Parcours « Premiers pas » : le premier combat devient l'action principale. */
+  onFirstFight?: () => void;
   onReplay: () => void;
   onBack: () => void;
 }
@@ -18,6 +25,7 @@ export default function TutorialResult({
   result,
   hasNext,
   onNext,
+  onFirstFight,
   onReplay,
   onBack,
 }: Props) {
@@ -47,8 +55,18 @@ export default function TutorialResult({
         </p>
       )}
       <div className="tut-result__actions">
-        {completed && hasNext && (
+        {completed && onFirstFight && (
+          <Button onClick={onFirstFight}>
+            <IconSwords size={18} /> {t("onboarding.first_fight")}
+          </Button>
+        )}
+        {completed && hasNext && !onFirstFight && (
           <Button onClick={onNext}>{t("tutorial.ui.nextLesson")}</Button>
+        )}
+        {completed && hasNext && onFirstFight && (
+          <Button variant="ghost-bordeaux" onClick={onNext}>
+            {t("tutorial.ui.nextLesson")}
+          </Button>
         )}
         <Button variant="ghost-bordeaux" onClick={onReplay}>
           {t("tutorial.ui.replayLesson")}

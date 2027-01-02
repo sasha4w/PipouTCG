@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
   Outlet,
+  useNavigate,
 } from "react-router-dom";
 import { lazy, Suspense, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -45,12 +46,17 @@ import { userService } from "./services/user.service";
 import { useStarterDeckModal } from "./hooks/useStarterDeckModal";
 import StarterDeckModal from "./features/starter/StarterDeckModal";
 import { StarterDeckContext } from "./contexts/StarterDeckContext";
+import { OnboardingContext } from "./contexts/OnboardingContext";
+import { useOnboarding } from "./features/onboarding/useOnboarding";
+import { FIRST_LESSON, isStepPending } from "./features/onboarding/onboardingPath";
+import { lessonPath } from "./features/tutorial/tutorialView";
 // Écrans d'administration : hors du lot chargé par tous les joueurs.
 const Admin = lazy(() => import("./pages/Admin"));
 const AdminSandbox = lazy(() => import("./pages/AdminSandbox"));
 
 function AppLayout() {
   const mainRef = useRef<HTMLElement>(null);
+  const navigate = useNavigate();
   useScrollRestoration(mainRef);
   const { data: me } = useQuery({
     queryKey: QUERY_KEYS.profile,
@@ -58,7 +64,11 @@ function AppLayout() {
     staleTime: 10 * 60 * 1000,
   });
   const starter = useStarterDeckModal(me?.id);
-  const { isOpen, open, close } = useDailyRewardModal(true, starter.isBlocking);
+  const onboarding = useOnboarding(me?.id);
+  const { isOpen, open, close } = useDailyRewardModal(
+    true,
+    starter.isBlocking || onboarding.holdsDailyReward,
+  );
   const { toasts, addToast, removeToast } = useToast();
   const queryClient = useQueryClient();
 
@@ -73,6 +83,11 @@ function AppLayout() {
   });
   useNotificationEvents();
 
+  const startFirstLesson = () => {
+    starter.close();
+    navigate(lessonPath(FIRST_LESSON));
+  };
+
   return (
     <DailyRewardContext.Provider value={{ openModal: open }}>
       <StarterDeckContext.Provider
@@ -81,26 +96,39 @@ function AppLayout() {
           openModal: starter.open,
         }}
       >
-        <div className="app-layout">
-          <Header />
-          <main className="app-main" ref={mainRef}>
-            <Outlet />
-          </main>
-          <Footer />
-          <ToastContainer toasts={toasts} onRemove={removeToast} />
-          <AnimatePresence>
-            {starter.isOpen && starter.status && (
-              <StarterDeckModal
-                status={starter.status}
-                onClose={starter.close}
-                addToast={addToast}
-              />
-            )}
-          </AnimatePresence>
-          <AnimatePresence>
-            {isOpen && <DailyRewardModal onClose={close} addToast={addToast} />}
-          </AnimatePresence>
-        </div>
+        <OnboardingContext.Provider
+          value={{
+            path: onboarding.path,
+            isPending: onboarding.isPending,
+            skip: onboarding.skip,
+          }}
+        >
+          <div className="app-layout">
+            <Header />
+            <main className="app-main" ref={mainRef}>
+              <Outlet />
+            </main>
+            <Footer />
+            <ToastContainer toasts={toasts} onRemove={removeToast} />
+            <AnimatePresence>
+              {starter.isOpen && starter.status && (
+                <StarterDeckModal
+                  status={starter.status}
+                  onClose={starter.close}
+                  onStartLesson={
+                    isStepPending(onboarding.path, "lesson")
+                      ? startFirstLesson
+                      : undefined
+                  }
+                  addToast={addToast}
+                />
+              )}
+            </AnimatePresence>
+            <AnimatePresence>
+              {isOpen && <DailyRewardModal onClose={close} addToast={addToast} />}
+            </AnimatePresence>
+          </div>
+        </OnboardingContext.Provider>
       </StarterDeckContext.Provider>
     </DailyRewardContext.Provider>
   );

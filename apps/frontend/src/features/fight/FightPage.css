@@ -27,6 +27,15 @@
 .fp-toast--err {
   background: #e74c3c;
 }
+/* Message de deux phrases : il passe à la ligne au lieu de déborder */
+.fp-toast--info {
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  border-radius: 16px;
+  background: var(--color-bordeaux);
+  text-align: center;
+  line-height: 1.4;
+}
 
 .fp-fight-area {
   flex: 1;

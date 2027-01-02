@@ -25,6 +25,17 @@ export function setAuthToken(token: string, persistent: boolean): void {
   }
 }
 
+/** Remplace le jeton sans changer sa durée de vie (« se souvenir de moi »). */
+export function replaceAuthToken(token: string): void {
+  let persistent = false;
+  try {
+    persistent = localStorage.getItem(KEY) !== null;
+  } catch {
+    // Pas de stockage : setAuthToken n'écrira rien non plus.
+  }
+  setAuthToken(token, persistent);
+}
+
 export function clearAuthToken(): void {
   try {
     sessionStorage.removeItem(KEY);

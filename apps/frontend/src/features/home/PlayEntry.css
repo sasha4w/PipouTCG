@@ -1,0 +1,74 @@
+.play-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.play-entry__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: 16px;
+  background: #7a1c3b;
+  color: #fffaf4;
+  font-family: "Comfortaa", system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #4f1027;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.play-entry__main:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #4f1027;
+}
+.play-entry__main:focus-visible,
+.play-entry__all:focus-visible {
+  outline: 3px solid #eebc77;
+  outline-offset: 2px;
+}
+.play-entry__main > svg {
+  flex: none;
+}
+.play-entry__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 250, 244, 0.16);
+}
+.play-entry__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.play-entry__title {
+  font-family: "Lilita One", cursive;
+  font-size: 1.35rem;
+  letter-spacing: 0.4px;
+}
+.play-entry__subtitle {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  overflow-wrap: anywhere;
+}
+.play-entry__all {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: #7a1c3b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}

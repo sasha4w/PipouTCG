@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { userService } from "../services/user.service";
@@ -49,6 +49,18 @@ export default function Profile() {
   });
 
   const loading = l1 || l2 || l3;
+
+  // `?tab=` vient d'un lien vers les missions ou les succès, sous le reste du
+  // profil. L'image suivante passe après la restauration du défilement.
+  const missionsRef = useRef<HTMLDivElement>(null);
+  const showMissions = searchParams.has("tab") && !loading;
+  useEffect(() => {
+    if (!showMissions) return;
+    const frame = requestAnimationFrame(() =>
+      missionsRef.current?.scrollIntoView({ block: "start" }),
+    );
+    return () => cancelAnimationFrame(frame);
+  }, [showMissions]);
 
   const isPrivate = profile?.isPrivate ?? false;
 
@@ -114,13 +126,15 @@ export default function Profile() {
 
       {tab === "stats" && <StatsPanel stats={profile.stats} />}
 
-      <QuestsPanel
-        initialTab={
-          searchParams.get("tab") === "achievements"
-            ? "ACHIEVEMENTS"
-            : undefined
-        }
-      />
+      <div ref={missionsRef}>
+        <QuestsPanel
+          initialTab={
+            searchParams.get("tab") === "achievements"
+              ? "ACHIEVEMENTS"
+              : undefined
+          }
+        />
+      </div>
 
       {openingTarget && (
         <OpeningModal

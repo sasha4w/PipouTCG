@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import { IconDust, IconTrash } from "../../components/Icons";
 import Loading from "../../components/Loading";
 import { forgeService } from "../../services/forge.service";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import { useInvalidateAfterForge } from "../forge/useForge";
 import CardFilterBar from "../glossary/CardFilterBar";
@@ -356,8 +356,11 @@ export default function DestroyTab({ onInspect }: Props) {
           pending={mutation.isPending}
           error={
             mutation.isError
-              ? (apiErrorMessage(mutation.error) ??
-                t("collection.destroy_error"))
+              ? playerErrorMessage(
+                  mutation.error,
+                  t,
+                  "collection.destroy_error",
+                )
               : null
           }
           onConfirm={() =>

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import "../../i18n";
 import ListingPreview from "../../features/marketplace/ListingPreview";
 import {
   ProductType,
@@ -39,12 +40,20 @@ describe("ListingPreview", () => {
       <ListingPreview listing={listing({ card })} name={card.name} />,
     );
 
-    expect(container.querySelector(".pipou-card")).toBeInTheDocument();
-    expect(container.querySelector("svg[aria-hidden]")).toBeNull();
+    expect(container.querySelector(".marketplace-listing__card")).toBeInTheDocument();
+    expect(container.querySelector(".marketplace-listing__icon")).toBeNull();
     expect(screen.getByText("×2")).toBeInTheDocument();
   });
 
-  it("garde l'icône et le nom pour un booster", () => {
+  it("ouvre la carte en grand quand on la touche", () => {
+    render(<ListingPreview listing={listing({ card })} name={card.name} />);
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Capitaine Gribouille/ }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("garde l'icône pour un booster", () => {
     const { container } = render(
       <ListingPreview
         listing={listing({ productType: ProductType.BOOSTER, card: null })}
@@ -52,7 +61,7 @@ describe("ListingPreview", () => {
       />,
     );
 
-    expect(container.querySelector(".pipou-card")).toBeNull();
-    expect(screen.getByText("Booster Base")).toBeInTheDocument();
+    expect(container.querySelector(".marketplace-listing__card")).toBeNull();
+    expect(container.querySelector(".marketplace-listing__icon svg")).toBeInTheDocument();
   });
 });

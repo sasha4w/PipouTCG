@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 import { OPEN_BOOSTER_QUANTITIES, type OpenBoosterQuantity } from "@pipou/shared";
 import { QUERY_KEYS } from "../../utils/querykeys";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import {
   openingService,
   type OpeningResult,
@@ -89,7 +89,7 @@ export default function OpeningModal({
     } catch (err) {
       // Timeout/réseau : le serveur a pu committer, on évite un stock périmé au retry
       refreshServerState();
-      setError(apiErrorMessage(err) ?? t("opening.error"));
+      setError(playerErrorMessage(err, t, "opening.error"));
       startedRef.current = false;
       setAttempt((a) => a + 1);
       setPhase("tear");

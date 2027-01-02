@@ -2,6 +2,7 @@ import { api } from "../api/api";
 import type {
   BuyRequest,
   CreateListingRequest,
+  PublicPlayer,
   RecentSalesQuery,
   SaleSort,
   SalesFilter,
@@ -24,8 +25,8 @@ export interface Transaction {
   status: TransactionStatus;
   createdAt: string;
   updatedAt?: string; // Ajout recommandé basé sur le tri backend (updatedAt: 'DESC')
-  seller: { id: number; username: string };
-  buyer?: { id: number; username: string } | null;
+  seller: PublicPlayer;
+  buyer?: PublicPlayer | null;
   itemName?: string;
   /** Carte vendue, jointe par le serveur aux annonces actives (null hors cartes). */
   card?: Card | null;

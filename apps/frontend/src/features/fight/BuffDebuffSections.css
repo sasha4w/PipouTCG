@@ -55,7 +55,7 @@
 
 .bdl-empty {
   font-size: 11px;
-  color: #bbb;
+  color: #75645c;
   text-align: center;
   padding: 4px 0;
   font-style: italic;
@@ -85,11 +85,11 @@
 }
 
 .bdl-separator-label {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #aaa;
+  color: #75645c;
 }
 
 /* ── Accordion sections ───────────────────────────────────────────────────── */
@@ -136,7 +136,7 @@
 }
 
 .bdl-section-title {
-  font-size: 10px;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -144,7 +144,7 @@
 }
 
 .bdl-section-chevron {
-  font-size: 8px;
+  font-size: 0.68rem;
   color: #7a1c3b;
   opacity: 0.7;
   flex-shrink: 0;

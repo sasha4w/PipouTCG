@@ -25,11 +25,8 @@ import type {
   SummonPayload,
   TutorialStartPayload,
 } from '@pipou/shared';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { FightsService } from './fights.service';
-import { socketAuthMiddleware } from './socket-auth';
-import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { SessionService } from '../auth/session.service';
 import { UserSockets, userRoom } from '../users/user-sockets';
 import type { FightServer, FightSocket } from './fight-socket.types';
 
@@ -47,23 +44,16 @@ export class FightsGateway
 
   constructor(
     private readonly fightsService: FightsService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
-    private readonly deletedUsers: DeletedUsersCache,
+    private readonly sessionAuth: SessionService,
     private readonly userSockets: UserSockets,
   ) {}
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
   afterInit(server: FightServer): void {
-    server.use(
-      socketAuthMiddleware(
-        this.jwtService,
-        this.configService,
-        this.deletedUsers,
-        { rejectMessage: 'Authentification invalide' },
-      ),
-    );
+    this.sessionAuth.authenticateSockets(server, {
+      rejectMessage: 'Authentification invalide',
+    });
     this.userSockets.register(server);
   }
 

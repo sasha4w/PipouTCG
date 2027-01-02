@@ -135,9 +135,6 @@ export function useFightConnection({
         showToast(i18n.t("fight.toast.resumed"), "ok");
       callbacksRef.current.onResumed?.(payload);
     });
-    socket.on("fight:deck_accepted", () =>
-      showToast(i18n.t("fight.toast.deckAccepted")),
-    );
     socket.on("fight:state", (state: GameState) => {
       setGameState(state);
       setStatus("playing");

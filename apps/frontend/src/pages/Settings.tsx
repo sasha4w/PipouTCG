@@ -5,6 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import SoundSettings from "../components/SoundSettings";
 import AnimationSettings from "../components/AnimationSettings";
 import Button from "../components/Button";
+import ChangePasswordForm from "../features/account/ChangePasswordForm";
 import DeleteAccountDialog from "../features/account/DeleteAccountDialog";
 import { clearApiCache } from "../features/account/clearApiCache";
 import { IconTrash } from "../components/Icons";
@@ -105,6 +106,10 @@ const Settings = () => {
           </select>
         </div>
       </div>
+
+      <Section label={t("settings.account.title")}>
+        <ChangePasswordForm />
+      </Section>
 
       <Button
         variant="danger"

@@ -7,10 +7,12 @@ import {
 } from '@nestjs/common';
 import * as bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { DataSource } from 'typeorm';
+import { TransactionStatus } from '@pipou/shared';
 import { MailService } from '../auth/mail.service';
 import { FightsService } from '../fights/fights.service';
-import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { Transaction } from '../transactions/transaction.entity';
 import { UserSockets } from '../users/user-sockets';
 import { User } from '../users/user.entity';
 import { anonymizedUser, anonymizedUsername } from './anonymize';
@@ -28,9 +30,9 @@ export class AccountDeletionService {
   constructor(
     private readonly dataSource: DataSource,
     private readonly fights: FightsService,
-    private readonly deletedUsers: DeletedUsersCache,
     private readonly mail: MailService,
     private readonly userSockets: UserSockets,
+    private readonly events: EventEmitter2,
   ) {}
 
   /**
@@ -56,12 +58,19 @@ export class AccountDeletionService {
       );
     }
 
-    // Personne ne connaît ce mot de passe : plus aucune connexion possible.
+    // Personne ne connaît ce mot de passe : plus aucune connexion possible, et
+    // les jetons déjà émis ne valent plus rien (empreinte de SessionService).
     const unusableHash = await bcrypt.hash(
       randomBytes(32).toString('hex'),
       BCRYPT_ROUNDS,
     );
-    await this.dataSource.transaction(async (manager) => {
+    const listings = await this.dataSource.transaction(async (manager) => {
+      // Verrouillées avant le joueur, dans le même ordre qu'un achat.
+      const pending = await manager.find(Transaction, {
+        select: { id: true },
+        where: { seller: { id: userId }, status: TransactionStatus.PENDING },
+        lock: { mode: 'pessimistic_write' },
+      });
       for (const [sql, params] of [
         ...personalDataDeletes(userId),
         soldNotificationsBuyerRename(user.username, anonymizedUsername(userId)),
@@ -69,9 +78,12 @@ export class AccountDeletionService {
         await manager.query(sql, params);
       }
       await manager.update(User, userId, anonymizedUser(userId, unusableHash));
+      return pending;
     });
 
-    this.deletedUsers.markDeleted(userId);
+    // Les pages Marché ouvertes retirent ses annonces.
+    for (const { id } of listings)
+      this.events.emit('listing.cancelled', { transactionId: id });
     // Autres onglets ou appareils : leurs sockets gardent l'identité lue au
     // handshake et pourraient relancer une partie sur le compte anonymisé.
     this.userSockets.disconnectUser(userId);

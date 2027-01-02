@@ -8,8 +8,12 @@ import Loading from "../../components/Loading";
 import { IconArrowLeft, IconScroll } from "../../components/Icons";
 import { userService } from "../../services/user.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
+import { useOnboardingContext } from "../../contexts/OnboardingContext";
+import { isStepPending } from "../onboarding/onboardingPath";
 import FightArena from "../fight/FightArena";
 import ConfirmActionSheet from "../fight/ConfirmActionSheet";
+import FightToast from "../fight/FightToast";
+import { RESUME_REDIRECT } from "../fight/resumeRedirect";
 import { useBoardControls } from "../fight/useBoardControls";
 import { useFightConnection } from "../fight/useFightConnection";
 import TutorialCoach from "./TutorialCoach";
@@ -21,12 +25,14 @@ import {
   parseLessonId,
 } from "./tutorialView";
 import "../fight/FightPage.css";
+import { translateServerText } from "../../utils/playerError";
 import "./Tutorial.css";
 
 /** Données que la fin d'une leçon peut changer. */
 const AFTER_LESSON_KEYS = [
   QUERY_KEYS.tutorial,
   QUERY_KEYS.profile,
+  QUERY_KEYS.myStats,
   QUERY_KEYS.achievements,
 ];
 
@@ -67,7 +73,7 @@ function TutorialFight({ userId, lessonId }: Props) {
         if (resumedDuringStartRef.current) clearStart();
         else if (startPendingRef.current) resumedDuringStartRef.current = true;
         const target = lessonResumeTarget(payload, lessonId);
-        if (target) navigate(target, { replace: true });
+        if (target) navigate(target, RESUME_REDIRECT);
       },
       onError: (message) => {
         const expectedRefusal =
@@ -116,19 +122,25 @@ function TutorialFight({ userId, lessonId }: Props) {
   const askQuit = () => setConfirmingQuit(true);
 
   const next = nextLesson(lessonId);
+  // Sans starter, le joueur n'a pas de deck : pas encore de premier combat.
+  const { path } = useOnboardingContext();
+  const firstFightUrl = isStepPending(path, "starter")
+    ? null
+    : (path?.firstFightUrl ?? null);
   const step = gameState?.tutorial;
 
   return (
     <div className="fp-root tut-fight">
-      {toast && (
-        <div className={`fp-toast fp-toast--${toast.type}`}>{toast.msg}</div>
-      )}
+      <FightToast toast={toast} />
 
       {gameOver ? (
         <TutorialResult
           result={gameOver.tutorial ?? null}
           hasNext={next !== null}
           onNext={() => next && navigate(lessonPath(next), { replace: true })}
+          onFirstFight={
+            firstFightUrl ? () => navigate(firstFightUrl) : undefined
+          }
           onReplay={replay}
           onBack={backToLessons}
         />
@@ -148,7 +160,7 @@ function TutorialFight({ userId, lessonId }: Props) {
             timeLeft={null}
             controls={controls}
             onSurrender={askQuit}
-            coach={step?.hint}
+            coach={step && (step.hint ?? {})}
             adaptiveMusic={false}
           />
         </div>
@@ -156,7 +168,10 @@ function TutorialFight({ userId, lessonId }: Props) {
         <div className="tut-wait">
           <IconScroll size={48} />
           <p className={startError !== null ? "tut-error" : undefined}>
-            {startError ?? t("tutorial.ui.starting")}
+            {startError === null
+              ? t("tutorial.ui.starting")
+              : (translateServerText(startError, t) ??
+                t("tutorial.ui.startError"))}
           </p>
           <Button variant="ghost-bordeaux" onClick={backToLessons}>
             <IconArrowLeft size={16} />

@@ -11,7 +11,7 @@ import {
 } from "../../hooks/useNotifications";
 import { questService } from "../../services/quest.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import Button from "../../components/Button";
 import { IconMail } from "../../components/Icons";
 import InboxItem from "./InboxItem";
@@ -62,6 +62,7 @@ export default function InboxWidget() {
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.notifications.all });
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.quests });
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.profile });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats });
   };
 
   const handleClaim = (userQuestId: number) => {
@@ -69,7 +70,7 @@ export default function InboxWidget() {
     claim.mutate(userQuestId, {
       onSettled: refresh,
       onError: (e) =>
-        setClaimError(apiErrorMessage(e) ?? t("inbox.claim_error")),
+        setClaimError(playerErrorMessage(e, t, "inbox.claim_error")),
     });
   };
 
@@ -79,7 +80,7 @@ export default function InboxWidget() {
     try {
       await questService.claimAllRewards();
     } catch (e) {
-      setClaimError(apiErrorMessage(e) ?? t("inbox.claim_error"));
+      setClaimError(playerErrorMessage(e, t, "inbox.claim_error"));
     } finally {
       refresh();
       setClaimingAll(false);

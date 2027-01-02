@@ -25,6 +25,7 @@ const RESULT_DELAY_MS = 900;
 const AFTER_SOLVE_KEYS = [
   QUERY_KEYS.puzzleToday,
   QUERY_KEYS.profile,
+  QUERY_KEYS.myStats,
   QUERY_KEYS.inventory,
   QUERY_KEYS.quests,
   QUERY_KEYS.achievements,

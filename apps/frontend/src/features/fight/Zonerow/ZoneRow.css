@@ -5,7 +5,7 @@
 
 .zr-label {
   font-size: 11px;
-  color: #bbb;
+  color: #75645c;
   margin-bottom: 4px;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -63,8 +63,8 @@
 }
 
 .zr-zone--dim {
-  opacity: 0.45;
-  filter: grayscale(0.8);
+  opacity: 0.8;
+  filter: grayscale(0.35);
 }
 
 .zr-zone--clickable {
@@ -76,9 +76,12 @@
   background: #f8edf2;
 }
 
-.zr-empty-plus {
-  font-size: 22px;
-  opacity: 0.2;
+.zr-empty-name {
+  color: #75645c;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
 }
 
 /* ── Summon ──────────────────────────────────────────────────────────────── */
@@ -730,7 +733,7 @@
   justify-content: center;
   gap: 3px;
   padding: 1px 3px;
-  font-size: 9px;
+  font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -759,11 +762,12 @@
 }
 
 /* ── Statuts persistants + burst ──────────────────────────────────────────── */
+/* Derrière la carte : le nom, les badges et les stats restent lisibles. Seuls
+   les anneaux et le reflet du Bouclier passent devant (z-index 5). */
 .zr-status-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 5;
   overflow: hidden;
   border-radius: inherit;
 }
@@ -778,34 +782,11 @@
 .zr-status-fx--freeze {
   background: linear-gradient(
     180deg,
-    rgba(180, 230, 255, 0.35),
-    rgba(80, 170, 220, 0.2)
+    rgba(180, 230, 255, 0.75),
+    rgba(80, 170, 220, 0.55)
   );
-  box-shadow:
-    inset 0 0 0 3px rgba(150, 225, 255, 0.95),
-    inset 0 0 22px rgba(160, 225, 255, 0.85);
+  box-shadow: inset 0 0 0 3px rgba(120, 210, 255, 0.95);
   animation: zr-status-shimmer 2.4s ease-in-out infinite;
-}
-.zr-status-fx--freeze::before,
-.zr-status-fx--freeze::after {
-  content: "";
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: rgba(220, 245, 255, 0.9);
-  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
-  box-shadow:
-    18px 22px 0 1px rgba(200, 240, 255, 0.7),
-    40px 8px 0 0 rgba(180, 230, 255, 0.6),
-    8px 40px 0 0 rgba(210, 245, 255, 0.8);
-}
-.zr-status-fx--freeze::before {
-  top: 8px;
-  left: 10px;
-}
-.zr-status-fx--freeze::after {
-  bottom: 14px;
-  right: 12px;
 }
 
 .zr-status-fx--guardLock {
@@ -820,42 +801,59 @@
 }
 .zr-status-fx--stun {
   background: rgba(20, 16, 40, 0.28);
-  animation: zr-status-drowse 1.8s ease-in-out infinite;
 }
-.zr-status-fx--stun::after {
-  content: "zzz";
+
+/* Teinte de l'état bloquant sur l'illustration, sous les badges et les stats */
+.zr-zone--status-guardLock .card-face__image-wrap::before,
+.zr-zone--status-stun .card-face__image-wrap::before,
+.zr-zone--status-freeze .card-face__image-wrap::before {
+  content: "";
   position: absolute;
-  top: 4px;
-  right: 6px;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: rgba(230, 230, 255, 0.85);
-  animation: zr-status-float 1.6s ease-in-out infinite;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
 }
-/* Provocation : double anneau épais, distinct du contour de rareté */
+.zr-zone--status-guardLock .card-face__image-wrap::before {
+  background: repeating-linear-gradient(
+    -35deg,
+    transparent,
+    transparent 8px,
+    rgba(40, 40, 50, 0.3) 8px,
+    rgba(40, 40, 50, 0.3) 11px
+  );
+}
+.zr-zone--status-stun .card-face__image-wrap::before {
+  background: rgba(20, 16, 40, 0.5);
+}
+.zr-zone--status-freeze .card-face__image-wrap::before {
+  background: linear-gradient(
+    160deg,
+    rgba(225, 246, 255, 0.85),
+    rgba(120, 200, 240, 0.5) 45%,
+    rgba(200, 238, 255, 0.75)
+  );
+}
+
+/* Provocation : double anneau, distinct du contour de rareté */
 .zr-status-fx--taunt {
+  z-index: 5;
   box-shadow:
     inset 0 0 0 3px rgba(150, 30, 70, 0.95),
-    inset 0 0 0 5px rgba(255, 255, 255, 0.85),
-    inset 0 0 0 8px rgba(150, 30, 70, 0.9),
-    inset 0 0 22px rgba(150, 30, 70, 0.55);
+    inset 0 0 0 5px rgba(255, 255, 255, 0.85);
   animation: zr-status-pulse 1.8s ease-in-out infinite;
 }
-/* Bouclier de combat : reflet cyan qui balaie toute la carte */
+/* Bouclier de combat : reflet cyan qui balaie la carte, sans teinte fixe (la
+   teinte bleue est celle du gel) */
 .zr-status-fx--combatShield {
-  box-shadow: inset 0 0 26px rgba(40, 215, 255, 0.55);
-  background:
-    linear-gradient(
-      115deg,
-      transparent 35%,
-      rgba(255, 255, 255, 0.8) 47%,
-      rgba(120, 230, 255, 0.65) 50%,
-      transparent 65%
-    ),
-    linear-gradient(rgba(60, 210, 255, 0.16), rgba(60, 210, 255, 0.16));
-  background-size:
-    250% 100%,
-    auto;
+  z-index: 5;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.5) 47%,
+    rgba(120, 230, 255, 0.45) 51%,
+    transparent 62%
+  );
+  background-size: 250% 100%;
   animation: zr-shield-sweep 2.2s ease-in-out infinite;
 }
 @keyframes zr-shield-sweep {
@@ -948,24 +946,6 @@
     opacity: 1;
   }
 }
-@keyframes zr-status-drowse {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-@keyframes zr-status-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
 @keyframes zr-status-pulse {
   0%,
   100% {
@@ -1011,9 +991,6 @@
 }
 .fb--reduced-motion .zr-status-burst {
   display: none;
-}
-.fb--reduced-motion .zr-status-fx--stun::after {
-  animation: none;
 }
 @keyframes zr-reduced-in {
   0% {

@@ -61,7 +61,7 @@
 .opening-selector__featured-qty {
   font-family: "Comfortaa", sans-serif;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.75);
   position: relative;
   z-index: 1;
 }
@@ -136,7 +136,7 @@
 }
 
 .opening-selector__thumb-name {
-  font-size: 0.65rem;
+  font-size: 0.72rem;
   color: #7a1c3b;
   text-align: center;
   font-weight: 700;
@@ -152,10 +152,10 @@
 }
 
 .opening-selector__thumb-qty {
-  font-size: 0.68rem;
-  color: #a08070;
+  font-size: 0.72rem;
+  color: #75645c;
 }
 
 .opening-selector__thumb--active .opening-selector__thumb-qty {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.75);
 }

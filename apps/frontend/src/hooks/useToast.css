@@ -86,6 +86,10 @@
   background: #7a1c3b;
   color: white;
 }
+.toast--error::after,
+.toast--warning::after {
+  animation-duration: 6s;
+}
 .toast--error::after {
   background: #7a1c3b;
 }

@@ -11,7 +11,7 @@ import {
 import type { Card } from "../../services/card.service";
 import { starterDeckService } from "../../services/starterDeck.service";
 import { QUERY_KEYS } from "../../utils/querykeys";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import type { ToastType } from "../../hooks/useToast";
 import Button from "../../components/Button";
 import {
@@ -36,6 +36,8 @@ type Phase = "browse" | "list" | "confirm" | "done";
 interface Props {
   status: StarterStatus;
   onClose: () => void;
+  /** Parcours « Premiers pas » : enchaîne sur la leçon 1 après le choix. */
+  onStartLesson?: () => void;
   addToast: (message: string, type?: ToastType) => void;
 }
 
@@ -55,7 +57,12 @@ const REFRESHED_KEYS = [
   QUERY_KEYS.decks,
 ];
 
-export default function StarterDeckModal({ status, onClose, addToast }: Props) {
+export default function StarterDeckModal({
+  status,
+  onClose,
+  onStartLesson,
+  addToast,
+}: Props) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
   const [archetype, setArchetype] = useState<Archetype>(STARTER_ORDER[0]);
@@ -93,7 +100,7 @@ export default function StarterDeckModal({ status, onClose, addToast }: Props) {
       setPhase("done");
     },
     onError: (e) => {
-      setError(apiErrorMessage(e) ?? t("starter.error"));
+      setError(playerErrorMessage(e, t, "starter.error"));
       setPhase("browse");
     },
     onSettled: () => {
@@ -301,9 +308,11 @@ export default function StarterDeckModal({ status, onClose, addToast }: Props) {
                 variant="primary-inverse"
                 size="lg"
                 fullWidth
-                onClick={handleClose}
+                onClick={onStartLesson ?? handleClose}
               >
-                {t("starter.done_button")}
+                {onStartLesson
+                  ? t("onboarding.start_lesson")
+                  : t("starter.done_button")}
               </Button>
             </motion.div>
           )}

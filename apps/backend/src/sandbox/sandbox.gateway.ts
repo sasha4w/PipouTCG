@@ -8,8 +8,6 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { HttpException } from '@nestjs/common';
 import type {
   PuzzleSaveBody,
@@ -19,8 +17,7 @@ import type {
   SandboxSavePayload,
   SandboxSetupCommand,
 } from '@pipou/shared';
-import { socketAuthMiddleware } from '../fights/socket-auth';
-import { DeletedUsersCache } from '../users/deleted-users.cache';
+import { SessionService } from '../auth/session.service';
 import { UserSockets, userRoom } from '../users/user-sockets';
 import { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import { SandboxService, type SandboxAdmin } from './sandbox.service';
@@ -40,23 +37,17 @@ export class SandboxGateway
 
   constructor(
     private readonly sandbox: SandboxService,
-    private readonly jwtService: JwtService,
-    private readonly configService: ConfigService,
+    private readonly sessionAuth: SessionService,
     private readonly puzzlesAdmin: PuzzlesAdminService,
-    private readonly deletedUsers: DeletedUsersCache,
     private readonly userSockets: UserSockets,
   ) {}
 
   afterInit(server: SandboxServer): void {
     // Réservé aux admins dès le handshake : aucun handler ne revérifie.
-    server.use(
-      socketAuthMiddleware(
-        this.jwtService,
-        this.configService,
-        this.deletedUsers,
-        { rejectMessage: 'Sandbox réservé aux admins', adminOnly: true },
-      ),
-    );
+    this.sessionAuth.authenticateSockets(server, {
+      rejectMessage: 'Sandbox réservé aux admins',
+      adminOnly: true,
+    });
     this.userSockets.register(server);
   }
 

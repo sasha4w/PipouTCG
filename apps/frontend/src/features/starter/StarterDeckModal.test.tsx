@@ -49,7 +49,7 @@ const status: StarterStatus = {
 const t = (key: string, opts?: Record<string, unknown>) =>
   i18n.t(key, opts) as string;
 
-function setup() {
+function setup(onStartLesson?: () => void) {
   vi.mocked(cardService.findAll).mockResolvedValue({
     data: cards,
     meta: { total: 15, page: 1, limit: 500, totalPages: 1 },
@@ -62,7 +62,12 @@ function setup() {
   const invalidate = vi.spyOn(client, "invalidateQueries");
   render(
     <QueryClientProvider client={client}>
-      <StarterDeckModal status={status} onClose={onClose} addToast={addToast} />
+      <StarterDeckModal
+        status={status}
+        onClose={onClose}
+        onStartLesson={onStartLesson}
+        addToast={addToast}
+      />
     </QueryClientProvider>,
   );
   return { onClose, addToast, invalidate };
@@ -125,16 +130,37 @@ describe("StarterDeckModal", () => {
     expect(invalidate).toHaveBeenCalled();
   });
 
+  it("enchaîne sur la leçon 1 pendant le parcours", async () => {
+    vi.mocked(starterDeckService.claim).mockResolvedValue({
+      archetype: Archetype.PIPOU,
+      deckId: 1,
+      gold: 5000,
+    });
+    const onStartLesson = vi.fn();
+    setup(onStartLesson);
+    await userEvent.click(chooseName("Pipou"));
+    await userEvent.click(
+      await screen.findByRole("button", { name: t("starter.confirm") }),
+    );
+    await userEvent.click(
+      await screen.findByRole("button", { name: t("onboarding.start_lesson") }),
+    );
+    expect(onStartLesson).toHaveBeenCalled();
+  });
+
   it("affiche l'erreur du serveur et revient à la sélection", async () => {
     vi.mocked(starterDeckService.claim).mockRejectedValue(
-      new AppError("Starter indisponible", { category: "API" }),
+      new AppError("Starter Deck déjà réclamé", {
+        category: "API",
+        statusCode: 400,
+      }),
     );
     setup();
     await userEvent.click(chooseName("Pipou"));
     await userEvent.click(
       await screen.findByRole("button", { name: t("starter.confirm") }),
     );
-    expect(await screen.findByText("Starter indisponible")).toBeInTheDocument();
+    expect(await screen.findByText(t("errors.starter_claimed"))).toBeInTheDocument();
     await waitFor(() => expect(chooseName("Pipou")).toBeInTheDocument());
   });
 });

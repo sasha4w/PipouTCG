@@ -15,8 +15,8 @@
 
 /* ── Carte : largeur fixe = HAND_CARD_WIDTH ───────────────────────────────── */
 .fhand-card {
-  flex: 0 0 64px;
-  width: 64px;
+  flex: 0 0 72px;
+  width: 72px;
   transform-origin: bottom center;
   transform: translateY(var(--fan-y, 0px)) rotate(var(--fan-rotate, 0deg));
   transition:
@@ -26,6 +26,28 @@
 
 .fhand-card .card-face {
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Le coût passe sur l'illustration, à gauche (le côté visible d'une carte
+   recouverte) : le nom garde toute la largeur et n'est plus coupé */
+.fhand-card .card-face__header {
+  padding: 4px 2px 3px;
+}
+.fhand-card .card-face__name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 9px;
+  letter-spacing: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.fhand-card .card-face__cost {
+  top: calc(100% + 5px);
+  right: auto;
+  left: 5px;
+  z-index: 2;
+  width: 17px;
+  font-size: 11px;
 }
 
 /* Redressée et au premier plan */
@@ -75,6 +97,12 @@
     0 6px 12px rgba(0, 0, 0, 0.25);
 }
 
+/* Bouton « i » au-dessus de la carte : dans le coin, il couvrait le nom */
+.fhand-card .icard-info {
+  top: -20px;
+  right: -8px;
+}
+
 /* ── Pastilles ────────────────────────────────────────────────────────────── */
 .fhand-pay-badge,
 .fhand-selected-badge {
@@ -98,9 +126,11 @@
 }
 
 .fhand-selected-badge {
+  right: auto;
+  left: -6px;
   background: #7a1c3b;
   color: #fff;
-  font-size: 9px;
+  font-size: 0.68rem;
 }
 
 .fhand-free-label {
@@ -110,7 +140,7 @@
   transform: translateX(-50%);
   background: #27ae60;
   color: #fff;
-  font-size: 8px;
+  font-size: 0.68rem;
   font-weight: 700;
   border-radius: 99px;
   padding: 1px 5px;

@@ -17,16 +17,12 @@ import {
   type ClaimAchievementResponse,
   type ClaimAllAchievementsResponse,
 } from '@pipou/shared';
+import { isDuplicateEntry } from '../common/duplicate-entry';
 import { User } from '../users/user.entity';
 import { UsersService } from '../users/users.service';
 import { UserAchievement } from './user-achievement.entity';
 import { AchievementStatsService } from './achievement-stats.service';
 import { buildAchievementsResponse } from './achievement-progress';
-
-function isDuplicateEntry(err: unknown): boolean {
-  const e = err as { code?: string; driverError?: { code?: string } };
-  return e?.code === 'ER_DUP_ENTRY' || e?.driverError?.code === 'ER_DUP_ENTRY';
-}
 
 @Injectable()
 export class AchievementsService {

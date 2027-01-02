@@ -1,25 +1,48 @@
 import { plainToInstance } from 'class-transformer';
-import { validate } from 'class-validator';
+import { validateSync } from 'class-validator';
 import { RegisterDto } from './registerdto';
 
-describe('RegisterDto', () => {
-  const errorsFor = (username: string) =>
-    validate(
-      plainToInstance(RegisterDto, {
-        username,
-        email: 'zoe@test.com',
-        password: 'password123',
-      }),
-    );
+const invalidFields = (body: object) =>
+  validateSync(plainToInstance(RegisterDto, body)).map((e) => e.property);
 
-  it('accepte un pseudo ordinaire', async () => {
-    expect(await errorsFor('zoe')).toHaveLength(0);
+const valid = {
+  username: 'john',
+  email: 'john@test.com',
+  password: '123456',
+};
+
+describe('RegisterDto', () => {
+  it('retire les espaces autour du pseudo et de l’email', () => {
+    const dto = plainToInstance(RegisterDto, {
+      ...valid,
+      username: '  john ',
+      email: ' john@test.com ',
+    });
+    expect(validateSync(dto)).toHaveLength(0);
+    expect(dto).toMatchObject({ username: 'john', email: 'john@test.com' });
   });
 
-  it('refuse le pseudo réservé aux comptes supprimés, avec un message clair', async () => {
-    const errors = await errorsFor('joueur supprime #5');
+  it.each(['', '  a  ', 'ab', 'x'.repeat(21), undefined, 12])(
+    'refuse le pseudo %p',
+    (username) => {
+      expect(invalidFields({ ...valid, username })).toEqual(['username']);
+    },
+  );
+
+  it('refuse un email mal formé et un mot de passe trop court', () => {
+    expect(
+      invalidFields({ ...valid, email: 'pasunemail', password: '12345' }),
+    ).toEqual(['email', 'password']);
+  });
+
+  it('refuse le pseudo réservé aux comptes supprimés, avec un message clair', () => {
+    const errors = validateSync(
+      plainToInstance(RegisterDto, {
+        ...valid,
+        username: 'joueur supprime #5',
+      }),
+    );
     expect(errors).toHaveLength(1);
-    expect(errors[0].property).toBe('username');
     expect(Object.values(errors[0].constraints ?? {})).toEqual([
       'Ce pseudo est réservé',
     ]);

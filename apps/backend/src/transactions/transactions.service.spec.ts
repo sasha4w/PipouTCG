@@ -131,6 +131,59 @@ describe('TransactionService', () => {
   });
 
   // ============================================================
+  // COMPTES DES AUTRES JOUEURS
+  // ============================================================
+  describe('ce que la réponse dit du vendeur et de l’acheteur', () => {
+    const publicSeller = { id: 1, username: 'seller' };
+    const publicBuyer = { id: 2, username: 'buyer' };
+    const full = () =>
+      listing({
+        seller: { ...seller(), email: 's@test.com' },
+        buyer: { ...buyer(), email: 'b@test.com' },
+      });
+
+    it.each([
+      ['findAll', () => service.findAll()],
+      ['findOtherListings', () => service.findOtherListings({}, 2)],
+      ['findUserListings', () => service.findUserListings({}, 1)],
+      ['getUserHistory', () => service.getUserHistory(1)],
+      ['getRecentSales', () => service.getRecentSales({})],
+      ['findCompleted', () => service.findCompleted()],
+    ])('%s : id et pseudo seulement', async (_name, run) => {
+      mockTransactionRepo.findAndCount.mockResolvedValue([[full()], 1]);
+      const { data } = await run();
+      expect(data[0].seller).toEqual(publicSeller);
+      expect(data[0].buyer).toEqual(publicBuyer);
+    });
+
+    it('findCompletedById : id et pseudo seulement', async () => {
+      mockTransactionRepo.findOne.mockResolvedValue(full());
+      const sale = await service.findCompletedById(1);
+      expect(sale.seller).toEqual(publicSeller);
+      expect(sale.buyer).toEqual(publicBuyer);
+    });
+
+    it('cancelListing : id et pseudo seulement', async () => {
+      stubFindOne({
+        listing: listing({ seller: seller() }),
+        inventory: { quantity: 1 },
+      });
+      const cancelled = await service.cancelListing(1, 1);
+      expect(cancelled.seller).toEqual(publicSeller);
+    });
+
+    it('buyListing : id et pseudo seulement', async () => {
+      stubFindOne({
+        listing: listing({ seller: seller() }),
+        users: { 1: seller(), 2: buyer() },
+      });
+      const bought = await service.buyListing(1, 2);
+      expect(bought.seller).toEqual(publicSeller);
+      expect(bought.buyer).toEqual(publicBuyer);
+    });
+  });
+
+  // ============================================================
   // CREATE LISTING
   // ============================================================
   describe('createListing', () => {
@@ -164,7 +217,7 @@ describe('TransactionService', () => {
             status: TransactionStatus.PENDING,
           }),
         );
-        expect(result).toEqual(created);
+        expect(result).toEqual({ ...created, card: null });
         expect(mockEventEmitter.emit).toHaveBeenCalledWith(
           'listing.created',
           expect.objectContaining({ id: 42, quantity: 2 }),

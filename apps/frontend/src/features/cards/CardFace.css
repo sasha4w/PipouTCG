@@ -42,7 +42,7 @@
   letter-spacing: 0.3px;
   line-height: 1.25;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .card-face__cost {

@@ -128,12 +128,12 @@
 }
 
 .sales-list__unit {
-  font-size: 0.64rem;
+  font-size: 0.72rem;
   opacity: 0.7;
 }
 
 .sales-list__date {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   min-width: 64px;
   text-align: right;
 }

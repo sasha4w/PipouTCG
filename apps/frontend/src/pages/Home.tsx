@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { userService } from "../services/user.service";
@@ -10,9 +10,13 @@ import OpeningModal, {
   type OpeningTarget,
 } from "../features/opening/OpeningModal";
 import OpeningQuickAccess from "../features/opening/OpeningQuickAccess";
-import { IconArrowRight, IconCards, IconSwords } from "../components/Icons";
+import { IconArrowRight, IconCards } from "../components/Icons";
+import HomeMissions from "../features/home/HomeMissions";
+import PlayEntry from "../features/home/PlayEntry";
 import StarterDeckButton from "../features/starter/StarterDeckButton";
 import TutorialEntry from "../features/tutorial/TutorialEntry";
+import OnboardingCard from "../features/onboarding/OnboardingCard";
+import { useOnboardingContext } from "../contexts/OnboardingContext";
 import { soundService } from "../services/sound.service";
 import { QUERY_KEYS } from "../utils/querykeys";
 import "./Home.css";
@@ -20,7 +24,6 @@ import "./Home.css";
 // ── Home ──────────────────────────────────────────────────────────────────────
 const Home = () => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   // Le glossaire vit dans l'URL : le bouton retour du téléphone le referme.
   const [searchParams, setSearchParams] = useSearchParams();
   const glossaryOpen = searchParams.get("view") === "glossary";
@@ -28,6 +31,7 @@ const Home = () => {
     null,
   );
   const queryClient = useQueryClient();
+  const onboarding = useOnboardingContext();
 
   const { data: profile } = useQuery({
     queryKey: QUERY_KEYS.myStats,
@@ -52,26 +56,26 @@ const Home = () => {
 
   return (
     <div className="home-page">
-      <button
-        type="button"
-        className="home-play"
-        onClick={() => {
-          soundService.play("select");
-          navigate("/arena");
-        }}
-      >
-        <span className="home-play__icon">
-          <IconSwords size={24} />
-        </span>
-        <span className="home-glossary__text">
-          <span className="home-play__title">{t("nav.play")}</span>
-          <span className="home-play__subtitle">{t("nav.playSub")}</span>
-        </span>
-        <IconArrowRight size={18} />
-      </button>
-      <TutorialEntry />
-      <StarterDeckButton />
+      {onboarding.isPending ? (
+        <div className="onb onb--loading" aria-hidden="true" />
+      ) : onboarding.path ? (
+        <OnboardingCard path={onboarding.path} />
+      ) : (
+        <>
+          <PlayEntry />
+          <TutorialEntry />
+          <StarterDeckButton />
+        </>
+      )}
       <DailyStreakWidget />
+      {/* Pendant « Premiers pas », une seule chose à faire à la fois. */}
+      {!onboarding.isPending && !onboarding.path && <HomeMissions />}
+      <div className="home-divider" />
+
+      {/* ── Ouverture rapide ── */}
+      {inventory && (
+        <OpeningQuickAccess inventory={inventory} onOpen={setOpeningTarget} />
+      )}
       <div className="home-divider" />
 
       {/* ── Shop + Bannières ── */}
@@ -81,11 +85,6 @@ const Home = () => {
           queryClient.invalidateQueries({ queryKey: QUERY_KEYS.myStats })
         }
       />
-      <div className="home-divider" />
-      {/* ── Ouverture rapide ── */}
-      {inventory && (
-        <OpeningQuickAccess inventory={inventory} onOpen={setOpeningTarget} />
-      )}
       <div className="home-divider" />
 
       {/* ── Glossaire ── */}
@@ -101,9 +100,9 @@ const Home = () => {
           <IconCards size={22} />
         </span>
         <span className="home-glossary__text">
-          <span className="home-page__title">Glossaire</span>
+          <span className="home-page__title">{t("glossary.title")}</span>
           <span className="home-page__subtitle">
-            Toutes les cartes et leurs effets
+            {t("home.glossarySub")}
           </span>
         </span>
         <IconArrowRight size={16} />

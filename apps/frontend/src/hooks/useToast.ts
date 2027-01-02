@@ -7,6 +7,13 @@ export interface Toast {
   type: ToastType;
 }
 
+/** Une erreur dit quoi faire : elle reste plus longtemps qu'un « c'est fait ». */
+const DURATION_MS: Record<ToastType, number> = {
+  success: 3500,
+  warning: 6000,
+  error: 6000,
+};
+
 let toastCounter = 0;
 
 export const useToast = () => {
@@ -18,7 +25,7 @@ export const useToast = () => {
       setToasts((prev) => [...prev, { id, message, type }]);
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 3500);
+      }, DURATION_MS[type]);
     },
     [],
   );

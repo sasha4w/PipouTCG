@@ -1,22 +1,74 @@
 import { useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import {
+  PASSWORD_MIN_LENGTH,
+  USERNAME_MAX_LENGTH,
+  USERNAME_MIN_LENGTH,
+} from "@pipou/shared";
 import { authService } from "../services/auth.service";
 import SoundButton from "../components/SoundButton";
 import Button from "../components/Button";
-import { IconEye, IconEyeOff } from "../components/Icons";
+import {
+  IconAlert,
+  IconCheck,
+  IconEye,
+  IconEyeOff,
+} from "../components/Icons";
 import { api } from "../api/api";
 import i18n from "../i18n";
-import { apiErrorStatus } from "../utils/errors";
+import { apiErrorField, apiErrorStatus } from "../utils/errors";
 import "./Login.css";
 
 type Mode = "login" | "register" | "forgot";
+type Field = "username" | "email" | "password";
+type FieldErrors = Partial<Record<Field, string>>;
 
 const LANGS = [
   { code: "fr", flag: "FR" },
   { code: "en", flag: "EN" },
   { code: "ko", flag: "KO" },
 ];
+
+/** Contrôle de forme seulement : le serveur valide l'adresse pour de bon. */
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const USERNAME_LIMITS = { min: USERNAME_MIN_LENGTH, max: USERNAME_MAX_LENGTH };
+
+/** Attributs qui relient un champ à son message d'erreur. */
+const errorProps = (id: string, error?: string) => ({
+  "aria-invalid": error !== undefined,
+  "aria-describedby": error !== undefined ? `${id}-error` : undefined,
+});
+
+interface FormFieldProps {
+  id: string;
+  label: string;
+  error?: string;
+  /** Affiché à droite du libellé (ex. « Mot de passe oublié ? »). */
+  aside?: ReactNode;
+  children: ReactNode;
+}
+
+function FormField({ id, label, error, aside, children }: FormFieldProps) {
+  return (
+    <div className="login-field">
+      <div className="login-label-row">
+        <label className="login-label" htmlFor={id}>
+          {label}
+        </label>
+        {aside}
+      </div>
+      {children}
+      {error && (
+        <p className="login-field__error" id={`${id}-error`} role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 const Login = () => {
   const navigate = useNavigate();
@@ -29,42 +81,98 @@ const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [success, setSuccess] = useState(() =>
     searchParams.get("deleted") === "1" ? t("login.account_deleted") : "",
   );
+  const [submitting, setSubmitting] = useState(false);
 
-  const reset = (nextMode: Mode) => {
-    setMode(nextMode);
+  const clearMessages = () => {
     setError("");
+    setFieldErrors({});
     setSuccess("");
+  };
+
+  /** Change d'écran en gardant l'email déjà saisi. */
+  const switchMode = (nextMode: Mode) => {
+    setMode(nextMode);
+    clearMessages();
     setUsername("");
-    setEmail("");
     setPassword("");
     setShowPassword(false);
     setRememberMe(false);
   };
 
-  const handleSubmit = async () => {
-    setError("");
-    setSuccess("");
+  const validate = (cleanUsername: string, cleanEmail: string): FieldErrors => {
+    const errors: FieldErrors = {};
+    if (
+      mode === "register" &&
+      (cleanUsername.length < USERNAME_MIN_LENGTH ||
+        cleanUsername.length > USERNAME_MAX_LENGTH)
+    )
+      errors.username = t("login.err_username_length", USERNAME_LIMITS);
+    if (!EMAIL_SHAPE.test(cleanEmail))
+      errors.email = t("login.err_email_invalid");
+    if (mode === "register" && password.length < PASSWORD_MIN_LENGTH)
+      errors.password = t("login.err_too_short");
+    if (mode === "login" && !password)
+      errors.password = t("login.err_password_required");
+    return errors;
+  };
+
+  const showApiError = (e: unknown) => {
+    const status = apiErrorStatus(e);
+    if (status === 409) {
+      if (apiErrorField(e) === "username")
+        setFieldErrors({ username: t("login.err_username_used") });
+      else setFieldErrors({ email: t("login.err_used") });
+    } else if (status === 401) setError(t("login.err_credentials"));
+    else if (status === 400) setError(t("login.err_invalid"));
+    else if (status === 429) setError(t("login.err_rate_limit"));
+    else if (status === undefined) setError(t("login.err_network"));
+    else setError(t("login.err_generic"));
+  };
+
+  const register = async (cleanUsername: string, cleanEmail: string) => {
+    await authService.register(cleanUsername, cleanEmail, password);
+    try {
+      await authService.login(cleanEmail, password);
+    } catch {
+      // Le compte existe : il ne reste qu'à se connecter à la main
+      switchMode("login");
+      setSuccess(t("login.success_created"));
+      return;
+    }
+    navigate("/");
+  };
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (submitting) return;
+    clearMessages();
+    const cleanUsername = username.trim();
+    const cleanEmail = email.trim();
+    const errors = validate(cleanUsername, cleanEmail);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setSubmitting(true);
     try {
       if (mode === "register") {
-        await authService.register(username, email, password);
-        setSuccess(t("login.success_created"));
-        reset("login");
+        await register(cleanUsername, cleanEmail);
       } else if (mode === "login") {
-        await authService.login(email, password, rememberMe);
-
+        await authService.login(cleanEmail, password, rememberMe);
         navigate("/");
-      } else if (mode === "forgot") {
-        await api.post("/auth/forgot-password", { email });
+      } else {
+        await api.post("/auth/forgot-password", { email: cleanEmail });
         setSuccess(t("login.success_reset"));
       }
     } catch (e) {
-      const status = apiErrorStatus(e);
-      if (status === 409) setError(t("login.err_used"));
-      else if (status === 401) setError(t("login.err_credentials"));
-      else setError(t("login.err_generic"));
+      showApiError(e);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -80,14 +188,17 @@ const Login = () => {
     forgot: t("login.btn_forgot"),
   };
 
+  const loadingLabels: Record<Mode, string> = {
+    login: t("login.btn_login_loading"),
+    register: t("login.btn_register_loading"),
+    forgot: t("login.btn_forgot_loading"),
+  };
+
   return (
     <div className="login-page">
       <div className="login-bubble login-bubble--1" />
       <div className="login-bubble login-bubble--2" />
       <div className="login-bubble login-bubble--3" />
-      <div className="login-sound">
-        <SoundButton />
-      </div>
       <div className="login-card">
         {/* ── Sélecteur de langue ── */}
         <div className="login-lang-select">
@@ -102,6 +213,9 @@ const Login = () => {
               {lang.flag}
             </Button>
           ))}
+          <div className="login-sound">
+            <SoundButton />
+          </div>
         </div>
 
         <div className="login-header">
@@ -110,62 +224,93 @@ const Login = () => {
         </div>
 
         {error && (
-          <div className="login-message login-message--error">
-            <span>⚠</span> {error}
+          <div className="login-message login-message--error" role="alert">
+            <IconAlert size={18} /> {error}
           </div>
         )}
         {success && (
-          <div className="login-message login-message--success">
-            <span>✓</span> {success}
+          <div className="login-message login-message--success" role="status">
+            <IconCheck size={18} /> {success}
           </div>
         )}
 
-        <div className="login-form">
+        {/* noValidate : nos messages, dans la langue du jeu, pas ceux du navigateur */}
+        <form className="login-form" onSubmit={handleSubmit} noValidate>
           {mode === "register" && (
-            <div className="login-field">
-              <label className="login-label">{t("login.username")}</label>
+            <FormField
+              id="login-username"
+              label={t("login.username")}
+              error={fieldErrors.username}
+              aside={
+                <span className="login-hint">
+                  {t("login.username_hint", USERNAME_LIMITS)}
+                </span>
+              }
+            >
               <input
+                id="login-username"
                 className="login-input"
                 type="text"
+                autoComplete="username"
+                maxLength={USERNAME_MAX_LENGTH}
                 placeholder={t("login.username_placeholder")}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
+                {...errorProps("login-username", fieldErrors.username)}
               />
-            </div>
+            </FormField>
           )}
 
-          <div className="login-field">
-            <label className="login-label">{t("login.email")}</label>
+          <FormField
+            id="login-email"
+            label={t("login.email")}
+            error={fieldErrors.email}
+          >
             <input
+              id="login-email"
               className="login-input"
               type="email"
+              autoComplete="email"
               placeholder={t("login.email_placeholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              {...errorProps("login-email", fieldErrors.email)}
             />
-          </div>
+          </FormField>
 
           {mode !== "forgot" && (
-            <div className="login-field">
-              <div className="login-label-row">
-                <label className="login-label">{t("login.password")}</label>
-                {mode === "login" && (
-                  <span
-                    className="login-forgot-link"
-                    onClick={() => reset("forgot")}
+            <FormField
+              id="login-password"
+              label={t("login.password")}
+              error={fieldErrors.password}
+              aside={
+                mode === "login" && (
+                  <button
+                    type="button"
+                    className="login-link login-link--sm"
+                    onClick={() => switchMode("forgot")}
                   >
                     {t("login.forgot_link")}
-                  </span>
-                )}
-              </div>
+                  </button>
+                )
+              }
+            >
               <div className="login-password">
                 <input
+                  id="login-password"
                   className="login-input login-input--password"
                   type={showPassword ? "text" : "password"}
-                  placeholder={t("login.password_placeholder")}
+                  autoComplete={
+                    mode === "register" ? "new-password" : "current-password"
+                  }
+                  placeholder={t(
+                    mode === "register"
+                      ? "login.password_placeholder"
+                      : "login.login_password_placeholder",
+                  )}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
+                  {...errorProps("login-password", fieldErrors.password)}
                 />
                 <button
                   type="button"
@@ -185,7 +330,7 @@ const Login = () => {
                   )}
                 </button>
               </div>
-            </div>
+            </FormField>
           )}
 
           {mode === "login" && (
@@ -203,54 +348,42 @@ const Login = () => {
           )}
 
           <Button
+            type="submit"
             size="lg"
             fullWidth
             className="login-btn"
-            onClick={handleSubmit}
+            disabled={submitting}
           >
-            {btnLabels[mode]}
+            {(submitting ? loadingLabels : btnLabels)[mode]}
           </Button>
-        </div>
+        </form>
 
-        <div className="login-switch">
-          {mode === "forgot" ? (
-            <>
-              <span className="login-switch__text">
-                {t("login.remember_it")}
-              </span>
-              <span
-                className="login-switch__link"
-                onClick={() => reset("login")}
-              >
-                {t("login.sign_in")}
-              </span>
-            </>
-          ) : mode === "login" ? (
-            <>
-              <span className="login-switch__text">
-                {t("login.no_account")}
-              </span>
-              <span
-                className="login-switch__link"
-                onClick={() => reset("register")}
-              >
-                {t("login.sign_up")}
-              </span>
-            </>
-          ) : (
-            <>
-              <span className="login-switch__text">
-                {t("login.has_account")}
-              </span>
-              <span
-                className="login-switch__link"
-                onClick={() => reset("login")}
-              >
-                {t("login.sign_in")}
-              </span>
-            </>
-          )}
-        </div>
+        {mode === "login" ? (
+          <div className="login-signup">
+            <span className="login-switch__text">{t("login.no_account")}</span>
+            <Button
+              variant="ghost-bordeaux"
+              size="lg"
+              fullWidth
+              onClick={() => switchMode("register")}
+            >
+              {t("login.sign_up")}
+            </Button>
+          </div>
+        ) : (
+          <div className="login-switch">
+            <span className="login-switch__text">
+              {t(mode === "forgot" ? "login.remember_it" : "login.has_account")}
+            </span>
+            <button
+              type="button"
+              className="login-link"
+              onClick={() => switchMode("login")}
+            >
+              {t("login.sign_in")}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

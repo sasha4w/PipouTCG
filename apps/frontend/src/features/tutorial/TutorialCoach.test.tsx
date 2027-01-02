@@ -39,6 +39,40 @@ describe("TutorialCoach", () => {
     expect(screen.queryByRole("button", { name: /Suivant/ })).toBeNull();
   });
 
+  it("réduit la consigne en bandeau pour jouer, puis la rouvre", () => {
+    const props = { onNext: vi.fn(), onQuit: vi.fn() };
+    const play = step({
+      kind: "player",
+      textKey: "tutorial.first-turn.recycle",
+    });
+    const { rerender } = render(<TutorialCoach step={play} {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "À toi de jouer" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    fireEvent.click(screen.getByTitle("Revoir la consigne"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "À toi de jouer" }));
+    rerender(<TutorialCoach step={{ ...play, index: 1 }} {...props} />);
+    expect(
+      screen.getByRole("dialog", { name: "Étape 2 / 5" }),
+    ).toBeInTheDocument();
+  });
+
+  it("n'ouvre pas de fenêtre pendant un coup de l'adversaire", () => {
+    render(
+      <TutorialCoach
+        step={step({
+          kind: "opponent",
+          textKey: "tutorial.common.opponentMain",
+        })}
+        onNext={vi.fn()}
+        onQuit={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("dit que l'adversaire joue pendant ses coups scriptés", () => {
     render(
       <TutorialCoach

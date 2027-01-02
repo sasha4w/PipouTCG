@@ -10,7 +10,7 @@ import Button from "../../components/Button";
 import Loading from "../../components/Loading";
 import { soundService } from "../../services/sound.service";
 import { userService } from "../../services/user.service";
-import { apiErrorMessage } from "../../utils/errors";
+import { playerErrorMessage } from "../../utils/playerError";
 import { QUERY_KEYS } from "../../utils/querykeys";
 import CardFilterBar from "../glossary/CardFilterBar";
 import { matchesFilters, NO_FILTERS, sortCards } from "../glossary/cardCatalog";
@@ -208,7 +208,11 @@ export default function CollectionTab({ onInspect }: Props) {
 
       {lockMutation.isError && (
         <p className="collection-tab__empty" role="alert">
-          {apiErrorMessage(lockMutation.error) ?? t("collection.lock_error")}
+          {playerErrorMessage(
+            lockMutation.error,
+            t,
+            "collection.lock_error",
+          )}
         </p>
       )}
 

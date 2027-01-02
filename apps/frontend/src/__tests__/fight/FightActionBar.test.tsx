@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import FightActionBar from "../../features/fight/FightActionBar";
-import { mainSlot } from "../../features/fight/mainSlot";
+import { barReasonKey, mainSlot } from "../../features/fight/mainSlot";
 import type { HandCard } from "../../features/fight/handCard";
 import i18n from "../../i18n";
 
@@ -94,9 +94,29 @@ describe("FightActionBar", () => {
     expect(screen.getByRole("button", { name: "Action" })).toBeDisabled();
   });
 
-  it("la barre ne contient plus de ligne d'indication (elle est au centre de l'écran)", () => {
-    renderBar({ selectedCard: monster({ stage: "baby", lineage: null }) });
-    expect(screen.queryByText("Touche une zone pour invoquer")).toBeNull();
+  it("dit pourquoi les boutons sont grisés", () => {
+    renderBar({ isMyTurn: false });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Tour de l'adversaire",
+    );
+  });
+
+  it("l'indication propre à la carte passe avant la raison générale", () => {
+    renderBar({
+      selectedCard: monster({ stage: "baby", lineage: null }),
+      hint: "Aucune cible valide",
+    });
+    expect(screen.getByRole("status")).toHaveTextContent("Aucune cible valide");
+  });
+
+  it("tutoriel : la raison générale se tait, la bulle guide déjà", () => {
+    renderBar({ selectedCard: null, coach: {} });
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("garde une ligne vide quand l'action est possible : le plateau ne bouge pas", () => {
+    renderBar();
+    expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 
   it("Recycler actif avec une carte sélectionnée et appelle onRecycle", () => {
@@ -187,6 +207,58 @@ describe("FightActionBar", () => {
         );
       unmount();
     }
+  });
+});
+
+describe("barReasonKey", () => {
+  const base = {
+    phase: "main" as const,
+    isMyTurn: true,
+    card: null as HandCard | null,
+    attackerSelected: false,
+    transformUsed: false,
+  };
+  const baby = monster({ stage: "baby", lineage: null });
+
+  it.each([
+    ["tour adverse", { isMyTurn: false }, "fight.bar.reason.oppTurn"],
+    [
+      "choix en attente",
+      { isMyTurn: false, choicePending: true },
+      "fight.bar.reason.choicePending",
+    ],
+    ["aucune carte", {}, "fight.bar.reason.pickCard"],
+    ["main vide", { handEmpty: true }, "fight.bar.reason.handEmpty"],
+    [
+      "aucune carte en contrôle",
+      { phase: "end" as const },
+      "fight.bar.reason.pickCardEnd",
+    ],
+    [
+      "combat sans attaquant",
+      { phase: "battle" as const },
+      "fight.bar.reason.pickAttacker",
+    ],
+    [
+      "attaquant choisi",
+      { phase: "battle" as const, attackerSelected: true },
+      null,
+    ],
+    [
+      "transformation utilisée",
+      { card: monster(), transformUsed: true },
+      "fight.transformOncePerTurn",
+    ],
+    ["transformation possible", { card: monster() }, null],
+    ["monstre à invoquer", { card: baby }, "fight.bar.summonHint"],
+    [
+      "monstre en contrôle",
+      { card: baby, phase: "end" as const },
+      "fight.bar.reason.noSummon",
+    ],
+    ["mulligan", { phase: "mulligan" as const }, null],
+  ])("%s", (_name, over, expected) => {
+    expect(barReasonKey({ ...base, ...over })).toBe(expected);
   });
 });
 

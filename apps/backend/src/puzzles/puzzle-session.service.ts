@@ -10,7 +10,7 @@ import type {
 import { GameEngine } from '../fights/engine/game-engine';
 import { buildClientState } from '../fights/helpers/client-state.builder';
 import type { GameState } from '../fights/interfaces/game-state.interface';
-import type { SocketUser } from '../fights/socket-auth';
+import type { SocketUser } from '../auth/auth-user';
 import {
   puzzleOutcome,
   startTrack,

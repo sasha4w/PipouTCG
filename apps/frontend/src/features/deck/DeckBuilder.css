@@ -32,7 +32,7 @@
   padding: 0.9rem 0;
   text-align: center;
   font-size: 0.78rem;
-  color: #b8a090;
+  color: #75645c;
 }
 
 /* ─── Contenu scrollable ─────────────────── */
@@ -145,7 +145,7 @@
 .deck-empty-state {
   text-align: center;
   padding: 40px 20px;
-  color: #aaa;
+  color: #75645c;
 }
 
 .deck-empty-icon {

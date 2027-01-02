@@ -1,6 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { beforeAll, describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import CardFace, { type CardFaceCard } from "../../features/cards/CardFace";
+import i18n from "../../i18n";
+
+beforeAll(async () => {
+  await i18n.changeLanguage("fr");
+});
 
 const gobelin: CardFaceCard = {
   id: 7,

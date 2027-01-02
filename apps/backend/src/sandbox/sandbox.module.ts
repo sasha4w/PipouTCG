@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { JwtModule } from '@nestjs/jwt';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { SessionModule } from '../auth/session.module';
 import { Card } from '../cards/card.entity';
 import { FightsModule } from '../fights/fights.module';
 import { TurnTimeoutService } from '../fights/services/turn-timeout.service';
@@ -18,14 +17,8 @@ import { ScenariosController } from './scenarios.controller';
     TypeOrmModule.forFeature([Card, SandboxScenario]),
     FightsModule,
     PuzzlesModule,
+    SessionModule,
     UsersModule,
-    JwtModule.registerAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>('JWT_SECRET'),
-      }),
-    }),
   ],
   controllers: [ScenariosController],
   providers: [

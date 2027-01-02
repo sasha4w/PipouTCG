@@ -1,7 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { JwtModule } from '@nestjs/jwt';
-import { ConfigModule, ConfigService } from '@nestjs/config';
+import { SessionModule } from '../auth/session.module';
 import { Card } from '../cards/card.entity';
 import { FightsModule } from '../fights/fights.module';
 import { UsersModule } from '../users/users.module';
@@ -27,13 +26,7 @@ import { PuzzleGateway } from './puzzle.gateway';
     ]),
     FightsModule,
     UsersModule,
-    JwtModule.registerAsync({
-      imports: [ConfigModule],
-      inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        secret: config.getOrThrow<string>('JWT_SECRET'),
-      }),
-    }),
+    SessionModule,
   ],
   providers: [
     PuzzlesService,

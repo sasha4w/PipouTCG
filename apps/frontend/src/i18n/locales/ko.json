@@ -2,7 +2,7 @@
   "login": {
     "title": "PipouTCG",
     "account_deleted": "계정이 삭제되었습니다.",
-    "subtitle_login": "다시 오셨군요!",
+    "subtitle_login": "카드를 모으고, 덱을 만들고, 결투에 도전하세요.",
     "subtitle_register": "계정을 만들고 카드를 수집하세요!",
     "subtitle_forgot": "비밀번호 재설정",
     "email": "이메일",
@@ -21,13 +21,13 @@
     "no_account": "계정이 없으신가요?",
     "has_account": "이미 계정이 있으신가요?",
     "remember_it": "기억하셨나요?",
-    "sign_up": "회원가입",
+    "sign_up": "계정 만들기",
     "sign_in": "로그인",
-    "err_used": "이미 사용 중인 이메일",
+    "err_used": "이미 가입된 이메일입니다.",
     "err_credentials": "이메일 또는 비밀번호가 올바르지 않습니다",
-    "err_generic": "오류가 발생했습니다",
-    "success_created": "계정이 생성되었습니다! 로그인하세요 🎉",
-    "success_reset": "이메일이 존재하면 재설정 링크가 전송되었습니다 📬",
+    "err_generic": "서버에 문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+    "success_created": "계정이 생성되었습니다! 로그인하고 플레이하세요.",
+    "success_reset": "이메일이 존재하면 재설정 링크가 전송되었습니다.",
     "new_password": "새 비밀번호",
     "confirm_password": "확인",
     "confirm_placeholder": "비밀번호를 다시 입력하세요",
@@ -36,7 +36,53 @@
     "err_mismatch": "비밀번호가 일치하지 않습니다",
     "err_invalid_token": "링크가 유효하지 않거나 만료되었습니다.",
     "success_updated": "비밀번호가 업데이트되었습니다! 리디렉션 중...",
-    "subtitle_reset": "새 비밀번호를 선택하세요"
+    "subtitle_reset": "새 비밀번호를 선택하세요",
+    "err_username_used": "이미 사용 중인 닉네임입니다.",
+    "err_username_length": "닉네임은 {{min}}~{{max}}자여야 합니다.",
+    "err_email_invalid": "올바른 이메일 주소를 입력하세요.",
+    "err_password_required": "비밀번호를 입력하세요.",
+    "err_invalid": "입력한 정보를 확인하세요.",
+    "err_rate_limit": "시도 횟수가 너무 많습니다. 1분 후 다시 시도하세요.",
+    "err_network": "서버에 연결할 수 없습니다. 연결을 확인한 후 다시 시도하세요.",
+    "username_hint": "{{min}}~{{max}}자",
+    "login_password_placeholder": "비밀번호를 입력하세요",
+    "btn_login_loading": "로그인 중…",
+    "btn_register_loading": "계정 생성 중…",
+    "btn_forgot_loading": "전송 중…"
+  },
+  "errors": {
+    "network": "서버에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.",
+    "rate_limit": "요청이 너무 많습니다. 1분 뒤에 다시 시도해 주세요.",
+    "server": "서버에 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+    "no_gold": "골드가 부족합니다. 퀘스트를 완료하거나 마켓에서 카드를 팔아 골드를 모으세요.",
+    "listing_gone": "더 이상 구매할 수 없는 판매입니다. 다른 판매를 골라 주세요.",
+    "own_listing": "내가 등록한 판매입니다. 판매 탭에서 수정하거나 취소할 수 있습니다.",
+    "quantity": "선택한 수량은 더 이상 구매할 수 없습니다. 수량을 줄여 주세요.",
+    "not_owned": "사용할 수 있는 카드가 부족합니다. 수량을 줄이거나 컬렉션에서 잠금을 해제하세요.",
+    "already_claimed": "이미 받은 보상입니다.",
+    "not_ready": "아직 목표를 달성하지 못했습니다. 목표를 달성한 뒤 보상을 받으세요.",
+    "reroll_used": "오늘은 이미 퀘스트를 교체했습니다. 내일 다시 오세요.",
+    "no_other_quest": "지금은 교체할 다른 퀘스트가 없습니다. 내일 다시 시도해 주세요.",
+    "rescue_expired": "이 연속 기록은 더 이상 지킬 수 없습니다. 1일차부터 다시 시작하세요.",
+    "banner_gone": "종료된 배너입니다. 상점의 다른 상품을 확인해 보세요.",
+    "item_gone": "더 이상 보유하지 않은 아이템입니다. 페이지를 새로고침해 인벤토리를 확인하세요.",
+    "starter_claimed": "이미 스타터 덱을 받았습니다. 내 덱에서 확인하세요.",
+    "starter_unavailable": "지금은 스타터 덱을 받을 수 없습니다. 나중에 다시 시도해 주세요.",
+    "puzzle_expired": "오늘의 퍼즐이 바뀌었습니다. 페이지를 새로고침해 새 퍼즐을 플레이하세요.",
+    "match_running": "이미 진행 중인 게임이 있습니다. 먼저 그 게임을 끝내 주세요.",
+    "boundary_title": "문제가 발생했습니다",
+    "boundary_text": "다시 시도해 주세요. 오류가 계속되면 페이지를 새로고침하거나 홈으로 돌아가세요.",
+    "boundary_retry": "다시 시도",
+    "boundary_home": "홈"
+  },
+  "daily": {
+    "claim_error": "보상을 받지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "rescue_error": "연속 기록을 지키지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "restart_error": "연속 기록을 다시 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "rescued": "연속 기록을 지켰습니다! {{gold}} 골드를 사용했습니다."
+  },
+  "shop": {
+    "buy_error": "구매하지 못했으며 골드는 사용되지 않았습니다. 잠시 후 다시 시도해 주세요."
   },
   "nav": {
     "home": "홈",
@@ -46,7 +92,19 @@
     "settings": "설정",
     "collection": "컬렉션",
     "play": "플레이",
-    "playSub": "아레나, 모험, 덱"
+    "playSub": "아레나, 모험, 덱",
+    "profileClaimable": "프로필, 받을 보상 있음"
+  },
+  "home": {
+    "adventure": "모험 계속하기",
+    "adventureSub": "다음 상대: {{opponent}} ({{world}})",
+    "pvpSub": "다른 플레이어와 대결하세요",
+    "allModes": "모든 모드",
+    "missions": "일일 퀘스트",
+    "seeAll": "모두 보기",
+    "missionsDone": "오늘의 퀘스트를 모두 완료했습니다.",
+    "claimError": "보상을 받지 못했습니다. 다시 시도하세요.",
+    "glossarySub": "모든 카드와 효과"
   },
   "header": {
     "admin": "관리자"
@@ -77,7 +135,16 @@
     "animations_label": "대결 애니메이션",
     "animations_auto": "자동 (시스템)",
     "animations_full": "전체",
-    "animations_reduced": "줄이기"
+    "animations_reduced": "줄이기",
+    "account": {
+      "title": "계정",
+      "password_title": "비밀번호 변경",
+      "current_password": "현재 비밀번호",
+      "password_submit": "저장",
+      "password_done": "비밀번호가 변경되었습니다.",
+      "password_error": "비밀번호를 변경하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      "err_wrong_password": "현재 비밀번호가 아닙니다. 확인한 뒤 다시 시도해 주세요."
+    }
   },
   "privacy": {
     "private": "비공개 프로필",
@@ -135,7 +202,7 @@
     "destroy_submit": "파괴",
     "destroy_cancel": "취소",
     "destroy_pending": "파괴 중...",
-    "destroy_error": "파괴할 수 없습니다.",
+    "destroy_error": "카드를 파괴하지 못했으며 카드는 그대로 있습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
     "destroy_success_other": "{{count}}장 파괴: 가루 +{{dust}}.",
     "destroy_manual_title": "카드별",
     "destroy_card": "{{name}} 파괴",
@@ -156,7 +223,7 @@
     "forge_forging": "제작 중...",
     "forge_reforge": "다시 제작",
     "forge_success": "제작 성공: {{name}} 획득.",
-    "forge_error": "제작할 수 없습니다.",
+    "forge_error": "제작하지 못했으며 카드는 그대로 있습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
     "forge_no_inputs": "제작 가능한 카드가 없습니다.",
     "forge_pick_target": "{{name}} 선택",
     "forge_not_owned": "미보유",
@@ -167,8 +234,8 @@
     "view": "{{name}} 보기",
     "lock_label": "{{name}} 카드 잠금",
     "locked_count_other": "{{count}}장 잠김",
-    "lock_error": "잠글 수 없습니다.",
-    "error": "컬렉션을 불러올 수 없습니다."
+    "lock_error": "잠금이 저장되지 않았습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
+    "error": "컬렉션을 불러오지 못했습니다. 페이지를 새로고침해 주세요."
   },
   "quests": {
     "title": "퀘스트",
@@ -235,10 +302,10 @@
       "information": "정보",
       "reward": "보상"
     },
-    "empty": "새로운 소식이 없어요 🎉",
-    "error": "받은 편지함을 불러올 수 없어요",
+    "empty": "새로운 소식이 없어요",
+    "error": "받은 편지함을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
     "retry": "다시 시도",
-    "claim_error": "보상을 받을 수 없어요",
+    "claim_error": "보상을 받지 못했습니다. 잠시 후 다시 시도해 주세요.",
     "quest_completed": "퀘스트 완료",
     "drop_title": "부스터 개봉: {{booster}}",
     "drop_new": "신규",
@@ -262,7 +329,7 @@
     "xp": "경험치",
     "level": "레벨",
     "loading": "프로필 로딩 중...",
-    "error": "프로필을 불러올 수 없습니다",
+    "error": "프로필을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
     "collection_tab": "컬렉션",
     "stats_tab": "통계"
   },
@@ -308,13 +375,13 @@
       "buy": "구매",
       "sell": "판매"
     },
+    "inspect": "{{name}} 크게 보기",
     "buy": {
       "title": "마켓",
       "empty": "검색 결과에 맞는 판매가 없습니다.",
       "search_placeholder": "아이템 또는 판매자 검색...",
       "seller": "판매자:",
       "unit_price": "{{price}} G / 개",
-      "total_price": "합계: {{total}} G",
       "btn_buy": "구매 ({{total}} G)",
       "loading": "...",
       "history_title": "최근 거래 내역",
@@ -345,7 +412,7 @@
       "type_bundles": "번들",
       "stock_count": "재고 {{type}} {{count}}개",
       "stock_empty": "{{type}} 재고 없음",
-      "inventory_empty": "이 유형의 아이템이 인벤토리에 없습니다.",
+      "inventory_empty": "판매할 수 있는 이 유형의 아이템이 없습니다.",
       "no_filter_results": "필터에 맞는 카드가 없습니다.",
       "no_results": "\"{{search}}\" 검색 결과 없음.",
       "search_placeholder": "검색...",
@@ -357,9 +424,9 @@
       "btn_sell": "판매 ×{{qty}} — {{total}} G",
       "btn_sell_default": "판매",
       "btn_selling": "등록 중...",
-      "warn_no_item": "아이템을 선택해주세요.",
+      "warn_no_item": "먼저 판매할 아이템을 골라 주세요.",
       "warn_qty": "수량은 최소 1개 이상이어야 합니다.",
-      "warn_stock": "재고 부족. 보유 수량: {{count}}개.",
+      "warn_stock": "보유 수량은 {{count}}개입니다. 수량을 줄여 주세요.",
       "warn_price": "가격은 최소 1골드 이상이어야 합니다."
     },
     "filter": {
@@ -405,29 +472,23 @@
       "units_suffix": "{{count}}개",
       "per_unit": "{{price}} G/개",
       "show_player": "{{name}}의 판매 보기",
-      "error": "통계를 불러올 수 없습니다: {{message}}",
-      "error_default": "통계를 불러올 수 없습니다.",
+      "error": "통계를 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
       "unknown_item": "아이템 #{{id}}"
     },
     "toast": {
-      "buy_success": "🎉 구매 성공! 아이템이 인벤토리에 추가되었습니다.",
-      "buy_no_gold": "구매 실패: 골드가 부족합니다. 💰",
-      "buy_own": "구매 실패: 본인 판매 목록은 구매할 수 없습니다.",
-      "buy_unavailable": "구매 실패: 해당 판매 목록이 더 이상 존재하지 않습니다.",
-      "buy_error": "구매 실패: {{message}}",
-      "buy_error_default": "구매 실패.",
-      "sell_success": "✨ 판매 등록 완료!",
-      "sell_error": "판매 등록 실패: {{message}}",
+      "buy_success": "구매 완료! 아이템이 인벤토리에 추가되었습니다.",
+      "buy_error": "구매하지 못했으며 골드는 사용되지 않았습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.",
+      "sell_success": "판매가 등록되었습니다!",
+      "sell_error": "판매를 등록하지 못했습니다. 수량과 가격을 확인한 뒤 다시 시도해 주세요.",
       "cancel_success": "판매 취소 완료. 아이템이 인벤토리로 반환되었습니다.",
-      "cancel_error": "판매 취소 불가.",
+      "cancel_error": "판매를 취소하지 못했습니다. 이미 팔렸을 수 있으니 페이지를 새로고침해 주세요.",
       "update_success": "판매 목록이 업데이트되었습니다.",
-      "update_error": "판매 목록 수정 불가.",
-      "update_error_detail": "판매 목록 수정 불가: {{message}}",
+      "update_error": "판매를 수정하지 못했습니다. 수량과 가격을 확인한 뒤 다시 시도해 주세요.",
       "update_warn": "수량과 가격은 0보다 커야 합니다.",
-      "warn_no_item": "판매할 아이템을 선택해주세요.",
+      "warn_no_item": "먼저 판매할 아이템을 골라 주세요.",
       "warn_qty": "수량은 0보다 커야 합니다.",
       "warn_price": "가격은 0보다 커야 합니다.",
-      "warn_stock": "재고 부족. 보유 수량: {{count}}개."
+      "warn_stock": "보유 수량은 {{count}}개입니다. 수량을 줄여 주세요."
     },
     "qty": {
       "reduce": "수량 감소",
@@ -909,6 +970,15 @@
       "discard_other": "카드 {{count}}장 버리기"
     },
     "bar": {
+      "reason": {
+        "oppTurn": "상대 턴",
+        "choicePending": "먼저 선택을 완료하세요",
+        "pickCard": "손패에서 카드를 선택하세요",
+        "handEmpty": "손패가 비었습니다: 페이즈를 변경하세요",
+        "pickCardEnd": "사용하거나 버릴 카드를 선택하세요",
+        "pickAttacker": "공격할 내 몬스터를 터치하세요",
+        "noSummon": "컨트롤 페이즈에는 소환할 수 없습니다"
+      },
       "play": "사용",
       "terrainHint": "빈 서포트 구역을 터치하세요",
       "equipHint": "장착할 아군 몬스터를 터치하세요",
@@ -927,6 +997,11 @@
     "target": "지정",
     "opponentChoosing": "{{name}}님이 선택 중…",
     "zone": {
+      "monster": "몬스터",
+      "support": "서포트",
+      "oppSide": "상대",
+      "mySide": "나",
+      "placeZeta": "제타 배치",
       "oppSupports": "상대 — 서포트",
       "oppMonsters": "상대 — 몬스터",
       "myMonsters": "내 몬스터",
@@ -934,6 +1009,15 @@
       "me": "나"
     },
     "hud": {
+      "phasePrefix": "페이즈:",
+      "phaseEnd": "컨트롤",
+      "primesTaken": "{{name}}의 프라임: {{total}}개 중 {{taken}}개. 규칙 보기",
+      "primesHelp": {
+        "title": "프라임",
+        "goal": "프라임 {{count}}개를 먼저 가져간 플레이어가 승리합니다.",
+        "win": "공격 상태의 상대 몬스터를 파괴하거나, 상대에게 몬스터가 없을 때 직접 공격하면 1개를 가져갑니다.",
+        "guard": "가드 상태에서 파괴된 몬스터는 프라임을 주지 않습니다. 단, 관통 공격자는 예외입니다."
+      },
       "log": "기록",
       "myGraveyard": "내 묘지 ({{count}})",
       "oppGraveyard": "상대 묘지 ({{count}})",
@@ -941,8 +1025,7 @@
       "energy": "에너지: {{count}}",
       "turn": "{{count}}턴",
       "deck": "덱에 카드 {{count}}장",
-      "hand": "손패 {{count}}장",
-      "primes": "프라임 {{count}}개"
+      "hand": "손패 {{count}}장"
     },
     "graveyard": {
       "title": "묘지 ({{count}})",
@@ -1007,6 +1090,7 @@
       "confirmEvolve": "재활용 후 진화"
     },
     "badge": {
+      "spent": "공격함",
       "sleep": "이번 턴 공격 불가",
       "attacksLeft": "이번 턴 남은 공격 {{count}}회",
       "more": "외 {{count}}개 효과 (카드 확인)"
@@ -1024,6 +1108,13 @@
     },
     "effectsSection": "효과",
     "lobby": {
+      "myPrimes": "내 프라임",
+      "oppPrimes": "{{name}}의 프라임",
+      "turns": "턴 수",
+      "history": "기록",
+      "backToArena": "아레나로 돌아가기",
+      "deckSent": "덱을 보냈습니다. {{name}} 님이 준비되면 게임이 시작됩니다.",
+      "deckRefused": "덱이 거부되었습니다: {{reason}}",
       "draw": "무승부",
       "win": "승리!",
       "loss": "패배",
@@ -1056,7 +1147,7 @@
     "toast": {
       "matched": "상대를 찾았습니다: {{name}}!",
       "resumed": "진행 중인 게임을 불러왔습니다",
-      "deckAccepted": "덱 확인 완료 — 상대를 기다리는 중…",
+      "resumedElsewhere": "이미 진행 중인 게임이 있습니다. 새 게임을 시작하려면 끝내거나 항복하세요.",
       "draw": "무승부 ({{reason}})",
       "win": "승리! ({{reason}})",
       "loss": "패배… ({{reason}})"
@@ -1187,7 +1278,7 @@
   },
   "achievements": {
     "tab": "업적",
-    "error": "업적을 불러올 수 없습니다.",
+    "error": "업적을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
     "loading": "업적 불러오는 중…",
     "unlocked": "{{count}} / {{total}} 단계",
     "title_label": "칭호",
@@ -1276,7 +1367,7 @@
     "back_arena": "모드",
     "back_worlds": "월드",
     "loading": "모험 불러오는 중…",
-    "error": "모험을 불러올 수 없습니다.",
+    "error": "모험을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
     "empty": "아직 이용 가능한 월드가 없습니다.",
     "rewards_today": "오늘의 파밍 보상",
     "world_label": "월드 {{order}} · {{name}}",
@@ -1319,7 +1410,7 @@
       "preparing": "{{name}}와의 전투 준비 중…",
       "preparing_generic": "전투 준비 중…",
       "no_deck": "먼저 AI 정보에서 덱을 선택하세요.",
-      "failed": "전투를 시작할 수 없습니다: {{message}}",
+      "failed": "전투를 시작하지 못했습니다. 모험으로 돌아간 뒤 다시 시도해 주세요.",
       "back": "월드로 돌아가기",
       "surrender_confirm": "전투를 포기할까요?"
     },
@@ -1339,15 +1430,12 @@
       "unlocked": "{{name}} 잠금 해제!",
       "replay": "다시 하기",
       "back": "월드로 돌아가기",
-      "unavailable": "보상 정보를 불러올 수 없습니다",
+      "unavailable": "보상을 표시할 수 없습니다. 승리는 저장되었습니다.",
       "worlds": "월드 변경"
     },
     "hub": {
       "title": "모험",
-      "desc": "월드마다 AI와 대결하고 보스를 쓰러뜨려 부스터와 전설 카드를 획득하세요.",
-      "f1": "월드당 AI 5명, 보스 포함",
-      "f2": "첫 승리마다 부스터 1개",
-      "f3": "매일 파밍 보상",
+      "desc": "월드마다 AI를 이기고 부스터를 획득하세요.",
       "cta": "모험 떠나기"
     },
     "back_arena_label": "모드 변경",
@@ -1416,6 +1504,30 @@
       "no_cards": "이 세트에 카드가 없습니다."
     }
   },
+  "onboarding": {
+    "title": "첫걸음",
+    "skip": "건너뛰기",
+    "done": "(완료)",
+    "start_lesson": "레슨 1 시작",
+    "first_fight": "첫 전투",
+    "step": {
+      "starter": {
+        "title": "덱 선택하기",
+        "desc": "바로 플레이할 수 있는 덱 세 개 중 하나를 골드와 함께 받습니다.",
+        "action": "스타터 덱 받기"
+      },
+      "lesson": {
+        "title": "레슨 1 완료하기",
+        "desc": "턴의 기본을 단계별로 안내합니다.",
+        "action": "레슨 1 시작"
+      },
+      "fight": {
+        "title": "모험 전투에서 승리하기",
+        "desc": "컴퓨터가 조종하는 첫 상대입니다. 보상도 있습니다.",
+        "action": "첫 전투"
+      }
+    }
+  },
   "starter": {
     "title": "스타터 덱을 고르세요",
     "close": "닫기",
@@ -1429,7 +1541,7 @@
     "confirm_title": "선택 확인",
     "confirm_text": "{{name}} 덱과 {{gold}} 골드를 받게 됩니다. 이 선택은 되돌릴 수 없으며 스타터 덱은 한 번만 받을 수 있습니다.",
     "confirm": "확인",
-    "error": "선택을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    "error": "선택이 저장되지 않았습니다. 잠시 후 다시 시도해 주세요.",
     "done_title": "{{name}} 덱을 받았습니다!",
     "how_to_play": "플레이 방법",
     "done_button": "시작하기!",
@@ -1456,7 +1568,7 @@
     "count": "{{count}}장",
     "back": "뒤로",
     "loading": "카드를 불러오는 중...",
-    "error": "카드를 불러올 수 없습니다",
+    "error": "카드를 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
     "empty": "조건에 맞는 카드가 없습니다.",
     "view": "{{name}} 보기",
     "noEffect": "효과 없음",
@@ -1539,19 +1651,13 @@
   },
   "arena": {
     "title": "아레나",
-    "subtitle": "덱을 만들고, 상대와 대결하고, 랭킹을 올리세요.",
-    "decksTitle": "덱 빌더",
-    "decksDesc": "덱을 만들고 관리하세요. 카드를 고르고 전략을 다듬어 전투를 준비하세요.",
-    "decksF1": "덱당 최대 {{max}}장",
-    "decksF2": "카드당 최대 {{copies}}장",
-    "decksF3": "필터 가능한 전체 카드 목록",
+    "subtitle": "게임 모드를 선택하세요.",
+    "decksTitle": "내 덱",
+    "decksDesc": "덱을 만들고 편집하세요.",
     "decksCta": "내 덱 관리",
-    "fightTitle": "전투 (개발 중)",
-    "fightDesc": "실시간 1대1로 상대와 대결하세요. 프라임을 쓰고, 상대의 프라임을 빼앗아 승리하세요.",
-    "fightF1": "매치메이킹 아직 미작동",
-    "fightF2": "실시간 ELO 랭킹",
-    "fightF3": "매치 기록",
-    "fightCta": "아레나 입장"
+    "fightTitle": "전투",
+    "fightDesc": "다른 플레이어와 실시간으로 대결하세요.",
+    "fightCta": "상대 찾기"
   },
   "puzzle": {
     "admin": {
@@ -1609,7 +1715,7 @@
     },
     "hub": {
       "title": "오늘의 퍼즐",
-      "desc": "전투 퍼즐: 한 턴 안에 올바른 순서를 찾아보세요.",
+      "desc": "한 턴 안에 올바른 순서를 찾아보세요.",
       "cta": "도전하기",
       "streak_other": "연속: {{count}}일",
       "todo": "도전 가능",
@@ -1661,7 +1767,7 @@
     "unlimited": "횟수 제한 없음. 다음 퍼즐까지 {{time}}",
     "none_today": "오늘은 퍼즐이 없어요. 내일 다시 오세요!",
     "errors": {
-      "load": "오늘의 퍼즐을 불러올 수 없어요"
+      "load": "오늘의 퍼즐을 불러오지 못했습니다. 페이지를 새로고침해 주세요."
     }
   },
   "starter_admin": {
@@ -1690,7 +1796,7 @@
     "quantity": "개봉 수량",
     "seeResults": "결과 보기",
     "bundleContents": "번들 구성",
-    "error": "열기 중 오류가 발생했습니다.",
+    "error": "열지 못했습니다. 인벤토리를 확인한 뒤 다시 시도해 주세요.",
     "open": "열기",
     "title": "열기",
     "availableLabel_other": "보유",
@@ -1722,7 +1828,9 @@
       "quitConfirm": "레슨을 나갈까요? 끝까지 하지 않으면 보상이 없습니다.",
       "opponentPlaying": "상대가 플레이 중…",
       "yourMove": "당신의 차례",
-      "loadError": "레슨을 불러올 수 없습니다.",
+      "reopen": "안내 다시 보기",
+      "loadError": "레슨을 불러오지 못했습니다. 페이지를 새로고침해 주세요.",
+      "startError": "레슨을 시작하지 못했습니다. 목록으로 돌아간 뒤 다시 시도해 주세요.",
       "starting": "레슨 준비 중…",
       "resultTitleDone": "레슨 완료!",
       "resultTitleQuit": "레슨 중단",
@@ -1774,7 +1882,7 @@
     "common": {
       "toBattle": "메인 페이즈가 끝났습니다. 강조된 버튼으로 <b>전투 페이즈</b>로 넘어가세요.",
       "toControl": "전투가 끝났습니다. 페이즈 메뉴(초록색 칩)로 <b>컨트롤 페이즈</b>로 넘어가세요.",
-      "endTurn": "이번 턴에 할 일이 없습니다. 페이즈 메뉴(초록색 칩)를 열고 <b>턴 종료</b>를 고르세요. 페이즈를 하나씩 넘길 필요는 없습니다. 손패는 7장을 넘으면 안 됩니다.",
+      "endTurn": "이번 턴이 끝났나요? 페이즈 메뉴(초록색 칩)를 열고 <b>턴 종료</b>를 고르세요. 손패는 최대 7장입니다.",
       "opponentEnd": "상대가 턴을 마칩니다. 차례가 돌아옵니다."
     },
     "first-turn": {
@@ -1782,7 +1890,7 @@
       "hand": "이것이 당신의 손패입니다. 매 턴은 드로우로 시작합니다. 카드를 내려면 <b>에너지</b>가 필요하고, 손패의 카드를 재활용해 얻습니다.",
       "recycle": "강조된 카드를 재활용 버튼으로 <b>재활용</b>하세요. 카드 1장 = 에너지 1.",
       "summonEnergy": "<b>Lieutenant Bidouille</b>(비용 1)을 누르고 강조된 칸을 누르세요. 에너지가 비용을 지불합니다.",
-      "summonPay": "에너지가 없나요? 카드를 <b>버려서</b> 지불합니다. 먼저 <b>Guerrier Bafouille</b>(소환할 카드)를 누르고, <b>Caporal Gazouille</b>(버릴 카드, 비용을 지불)를 누른 뒤 강조된 칸을 누르세요. 규칙: 처음 누른 카드가 소환되고 이어서 누른 카드는 버려집니다.",
+      "summonPay": "에너지가 없으면 카드를 <b>버려서</b> 지불합니다. <b>Guerrier Bafouille</b>(소환), <b>Caporal Gazouille</b>(버림), 강조된 칸 순서로 누르세요.",
       "board": "몬스터 둘이 필드에 나왔습니다. 1턴에는 아무도 공격하지 않으니 턴을 끝내도 됩니다.",
       "opponentRecycle": "상대가 카드를 재활용해 에너지를 얻습니다.",
       "opponentSummon": "그리고 도발을 가진 몬스터를 소환합니다.",
@@ -1802,7 +1910,7 @@
       "direct": "<b>Chevalier Touille</b>로 직접 공격하세요. 프라임 1개를 얻고, 마지막이라 <b>승리</b>합니다!"
     },
     "guard": {
-      "intro": "<b>가드</b> 모드의 몬스터는 공격도 반격도 못 하지만 프라임을 지켜 줍니다. 가드 중 파괴되면 <b>프라임이 없습니다</b>. 몬스터 셋을 가드로 바꾸세요.",
+      "intro": "<b>가드</b> 중인 몬스터는 공격도 반격도 못 합니다. 대신 파괴되어도 <b>프라임을 주지 않습니다</b>. 몬스터 셋을 가드로 바꾸세요.",
       "guardBidouille": "<b>Lieutenant Bidouille</b>를 가드 모드로 바꾸세요.",
       "guardChevalier": "<b>Chevalier Touille</b>를 가드 모드로 바꾸세요.",
       "guardPretre": "<b>Prêtre Fouille</b>를 가드 모드로 바꾸세요.",
@@ -1812,27 +1920,27 @@
       "piercingInfo": "<b>관통</b> 공격자는 가드의 보호를 무시합니다. Chevalier가 파괴되고 상대가 프라임을 얻습니다.",
       "opponentToBattle": "상대가 전투 페이즈로 넘어갑니다.",
       "turnHeld": "Prêtre Fouille는 상대 턴 하나를 버텼습니다. 가드는 <b>상대 턴 기준 최대 2턴</b>까지 유지됩니다. 이번 턴은 넘깁시다.",
-      "counter": "2턴을 버텼습니다. Prêtre가 가드에서 나오며 이번 턴에 버틴 턴마다 +100 ATK의 <b>반격 돌입</b>을 얻습니다. 바로 다시 가드할 수는 없습니다.",
+      "counter": "Prêtre가 <b>반격 돌입</b>으로 가드에서 나옵니다. 이번 턴 동안 버틴 턴마다 ATK +100. 바로 다시 가드할 수는 없습니다.",
       "counterAttack": "전투로 넘어가 <b>Prêtre Fouille</b>로 Archer를 공격하세요.",
       "done": "가드를 익혔습니다. 프라임을 지켜 주지만 2턴까지이고, 관통에는 소용없습니다."
     },
     "supports": {
       "intro": "<b>서포트</b>는 에너지가 들지 않습니다. 네 종류: 일회성, 장비, 지속(지형), 충전.",
-      "ephemeral": "일회성 <b>Frappe Préventive</b>를 누르고 <b>사용</b>을 누른 뒤, 창에서 상대의 <b>Archer</b>를 고르고 <b>지정</b>으로 확인하세요. 일회성은 한 번 작동하고 묘지로 갑니다.",
+      "ephemeral": "<b>일회성</b>은 한 번만 작동합니다. <b>Frappe Préventive</b>, <b>사용</b>을 누르고 상대 <b>Archer</b>를 고른 뒤 <b>지정</b>으로 확인하세요.",
       "ephemeralDone": "Archer는 300 HP를 잃습니다(불의 Drakon이 있으면 600).",
       "equipment": "<b>장비</b>는 아군 몬스터에 붙입니다. <b>Noyau Beta</b>에 연산 프로세서를 장착하세요.",
       "slot": "몬스터마다 <b>슬롯</b>이 있습니다: 공격 1, 방어 1, 장신구 2. 캐논도 공격형이니 프로세서를 <b>교체</b>하세요.",
       "terrain": "<b>지속</b> 서포트는 필드에 남아 계속 작동합니다. 지형은 지속의 일종으로 한 번에 하나만 둘 수 있습니다. <b>Tactique Gang Gang</b>을 놓으세요.",
       "terrainDone": "전술이 있는 동안 Pipou 몬스터가 +300 ATK를 얻습니다.",
-      "charge": "<b>충전</b>은 내 턴이 시작될 때마다 카운터가 쌓이고 가득 차면 작동합니다. <b>Alerte générale</b>을 놓으세요. Général Chatouille가 필드에 있어야 합니다.",
+      "charge": "<b>충전</b>은 내 턴마다 카운터가 쌓이고 가득 차면 작동합니다. <b>Alerte générale</b>을 놓으세요(Général Chatouille 필요).",
       "chargeDone": "3턴 뒤 몬스터들이 한 번 더 공격합니다. 장군이 필드를 떠나면 충전은 사라집니다."
     },
     "control": {
-      "intro": "전투 뒤에는 <b>컨트롤 페이즈</b>가 옵니다. 턴을 넘기기 전에 필드를 정리하는 마지막 기회입니다. 먼저 전투부터 합시다.",
+      "intro": "전투 뒤에는 필드를 정리하는 <b>컨트롤 페이즈</b>가 옵니다. 먼저 전투부터 합시다.",
       "battle": "<b>Chevalier Touille</b>로 파수병을 공격하세요.",
       "controlPhase": "컨트롤 페이즈입니다. 여기서도 <b>서포트</b>, <b>교대</b> 소환, Drakon 진화가 가능합니다.",
-      "support": "<b>Chevalier Touille</b>를 치료하세요. 서포트 <b>Soin d'urgence</b>를 누르고 <b>사용</b>을 누른 뒤, 창에서 Chevalier를 고르고 <b>지정</b>으로 확인하세요.",
-      "noSummon": "여기서 <b>할 수 없는 것</b>: <b>일반 소환</b>, 재활용, 변환, 모드 변경은 금지입니다(게임이 시도조차 못 하게 합니다). 서포트, 교대, 진화는 가능합니다.",
+      "support": "<b>Chevalier Touille</b>를 치료하세요. <b>Soin d'urgence</b>, <b>사용</b>을 누르고 Chevalier를 고른 뒤 <b>지정</b>으로 확인하세요.",
+      "noSummon": "여기서 <b>금지</b>: 일반 소환, 재활용, 변환, 모드 변경. <b>가능</b>: 서포트, 교대, 진화.",
       "handLimit": "손패가 <b>7장</b>을 넘어서 이대로 턴을 끝낼 수 없습니다. 초과분을 버려야 합니다.",
       "discard": "<b>Gardien Ratouile</b>를 눌러 선택하고, 아래의 <b>버리기</b> 버튼을 누르세요.",
       "done": "컨트롤 페이즈에서 할 수 있는 일과 손패가 7장으로 제한되는 이유를 이해했습니다."
@@ -1854,16 +1962,16 @@
       "done": "Pipou는 숫자와 시너지로 이깁니다. 다음 종족은 Drakon입니다."
     },
     "drakon": {
-      "intro": "<b>Drakon</b>은 성장합니다: 알, 새끼, 유체, 성체, 고대종. 알과 새끼만 직접 내고 나머지는 진화로 나옵니다.",
+      "intro": "<b>Drakon</b>은 성장합니다: 알, 새끼, 유체, 성체, 고대종. 직접 낼 수 있는 것은 알과 새끼뿐입니다.",
       "recycle": "강조된 카드를 재활용해 에너지 1을 얻으세요.",
       "egg": "<b>Œuf de la Genèse</b>를 누르고 강조된 칸을 누르세요(비용 1, 에너지로 지불).",
       "eggInfo": "알은 <b>2턴</b> 뒤 부화하며, 덱이나 묘지에서 새끼를 고릅니다. 하지만 서두를 수 있습니다.",
       "incubation": "<b>Incubation Rapide</b>를 누르고 <b>사용</b>을 누른 뒤, 알을 고르고 <b>지정</b>으로 확인하세요. 부화가 2턴 앞당겨집니다.",
       "hatch": "알이 부화합니다. 창에서 <b>Bébé Tempestu</b>를 고르세요.",
-      "stages": "유체나 성체는 <b>손패에서 직접 낼 수 없습니다</b>. 게임이 Adulte Feros의 직접 소환을 거부합니다. 단계별 <b>진화</b>로만 나옵니다.",
-      "evolve": "<b>Bébé Tempestu</b>를 진화시키세요. <b>Jeune Tempestu</b>를 누르고, <b>Archer Crapouille</b>(비용 차이를 지불하려고 버림)를 누른 뒤 필드의 <b>Bébé Tempestu</b>를 누르세요.",
+      "stages": "Adulte Feros 같은 유체나 성체는 <b>손패에서 직접 낼 수 없습니다</b>. 단계별 <b>진화</b>로만 나옵니다.",
+      "evolve": "<b>Jeune Tempestu</b>, <b>Archer Crapouille</b>(비용 차이를 지불하려고 버림), 필드의 <b>Bébé Tempestu</b> 순서로 누르세요.",
       "evolveDone": "Tempestu는 나오자마자 진화할 수 있지만, 다른 Drakon은 한 턴을 기다려야 합니다.",
-      "transform": "손패에 갇힌 유체나 성체도 괜찮습니다. <b>Adulte Feros</b>를 선택하고 <b>변환</b> 버튼을 누르세요. 버려지고 같은 계보의 새끼를 가져옵니다(턴당 한 번).",
+      "transform": "<b>Adulte Feros</b>를 선택하고 <b>변환</b>을 누르세요. 버려지고 같은 계보의 새끼를 가져옵니다(턴당 한 번).",
       "transformPick": "<b>Bébé Feros</b>를 고르세요.",
       "done": "알, 부화, 진화, 변환. Drakon의 순환을 익혔습니다."
     },
@@ -1872,9 +1980,9 @@
       "equipment": "<b>입자 캐논</b>을 누르고 <b>Noyau Delta</b>를 눌러 장착하세요.",
       "plasma": "<b>Force Plasma</b>는 필드에 코어가 있어야 합니다. 누르고 <b>사용</b>을 누른 뒤 상대의 <b>Archer</b>를 고르고 <b>지정</b>으로 확인하세요.",
       "noPrime": "Archer는 파괴됐지만 프라임은 움직이지 않습니다. <b>효과로 인한 파괴</b>는 프라임을 주지 않습니다.",
-      "zetaCountdown": "상대 필드의 <b>Noyau Zeta</b>를 보세요. 그것은 <b>당신의 것</b>입니다. 적에게 이식한 기생체로, 위협받는 쪽은 당신이 아니라 <b>상대</b>입니다(상대 몬스터 ATK −300). 카운트다운은 내 턴이 시작될 때마다 줄어듭니다.",
+      "zetaCountdown": "상대 필드의 <b>Noyau Zeta</b>는 <b>당신의 것</b>입니다. 적 몬스터의 ATK를 300 낮춥니다. 카운트다운은 내 턴 시작마다 줄어듭니다.",
       "zetaExplodes": "카운트다운이 0이 되어 제타가 폭발합니다. 숙주의 몬스터에 500 피해를 주고 <b>프라임 1개를 얻습니다</b>.",
-      "implant": "상대에게 새 제타를 이식하세요. <b>Noyau Zeta</b>를 누르고, 버릴 카드(<b>Sentinelle .cfg</b>와 <b>Prêtre Fouille</b>)를 누른 뒤 <b>상대 필드</b>의 빈 칸을 누르세요.",
+      "implant": "<b>Noyau Zeta</b>, 버릴 카드 <b>Sentinelle .cfg</b>와 <b>Prêtre Fouille</b>, <b>상대 필드</b>의 빈 칸 순서로 누르세요.",
       "implantInfo": "당신의 제타는 상대 몬스터를 약화시킵니다. 하지만 숙주가 공격해서 없앨 수 있습니다. 턴을 끝내 보세요.",
       "opponentToBattle": "상대가 전투 페이즈로 넘어갑니다.",
       "disinfect": "숙주가 자신의 제타를 공격합니다. 이것이 <b>소독</b>입니다. 반격은 없습니다.",
@@ -1885,14 +1993,14 @@
       "freeze": "상대가 Chevalier에게 <b>빙결</b>을 겁니다. 내 턴 3번 동안 공격할 수 없습니다.",
       "lock": "이어서 Gardien에게 <b>Verrou de Position</b>을 겁니다. 가드에 고정됩니다.",
       "forced": "마지막으로 Chevalier에게 <b>Rootkit</b>을 겁니다. 강제 공격으로 가드가 불가능합니다.",
-      "restraints": "속박은 <b>빙결</b>(공격 불가), <b>가드 고정</b>(공격받을 때까지 가드), <b>강제 공격</b>입니다. 직접 시도해 봅시다.",
+      "restraints": "속박: <b>빙결</b>(공격 불가), <b>가드 고정</b>(공격받을 때까지 가드), <b>강제 공격</b>.",
       "lockedMode": "<b>가드 고정</b>: Gardien Ratouile는 공격받기 전까지 공격 모드로 돌아갈 수 없습니다. 게임이 막아 줍니다.",
       "forcedMode": "<b>강제 공격</b>: Chevalier Touille는 가드 모드로 바꿀 수 없습니다. 이것도 게임이 막아 줍니다.",
-      "summonTurn": "카드마다 고유한 제한이 있습니다. <b>Commandant Quenouille</b>를 누르고, <b>Prêtre Fouille</b>와 <b>Archer Crapouille</b>(지불용으로 버림)를 누른 뒤 빈 칸을 누르세요.",
-      "combatStatuses": "전투 상태: <b>도발</b>, <b>우회</b>(도발 무시), <b>관통</b>, <b>피해 감소</b>, <b>반사</b>, <b>더블 어택</b>, <b>임시 ATK</b>. 이제 면역입니다.",
-      "immune": "<b>Protocole de Gel</b>이 있지만 <b>Adulte Teros</b>는 <b>서포트 방어</b>로 보호받습니다. 서포트의 빙결, 고정, 능력치 하락이 통하지 않아 게임이 대상 지정을 허용하지 않습니다.",
-      "notImmune": "이번에는 면역이 없는 <b>Archer</b>에게 Protocole de Gel을 쓰세요. Protocole를 누르고 <b>사용</b>을 누른 뒤 Archer를 고르고 <b>지정</b>으로 확인하세요.",
-      "immunities": "면역: <b>전투 면역</b>(전투 피해 없음), <b>서포트 방어</b>와 <b>몬스터 방어</b>(적 서포트·몬스터의 약화 무효), <b>방어막</b>(서포트로 파괴 불가), <b>흔들림 없음</b>(도발, 반사, 제타 바이러스 무시), <b>불사</b>(전투에서 HP 1 유지). <b>적 효과 면역</b>은 방어막, 서포트 방어, 몬스터 방어, 흔들림 없음을 합친 것입니다.",
+      "summonTurn": "<b>Commandant Quenouille</b>, 버릴 카드 <b>Prêtre Fouille</b>와 <b>Archer Crapouille</b>, 빈 칸 순서로 누르세요.",
+      "combatStatuses": "전투 상태: <b>도발</b>, <b>우회</b>(도발 무시), <b>관통</b>, <b>피해 감소</b>, <b>반사</b>, <b>더블 어택</b>, <b>임시 ATK</b>.",
+      "immune": "<b>Adulte Teros</b>는 <b>서포트 방어</b>가 있습니다. <b>Protocole de Gel</b>이 통하지 않아 대상으로 지정할 수도 없습니다.",
+      "notImmune": "<b>Archer</b>는 면역이 없습니다. Protocole de Gel, <b>사용</b>을 누르고 Archer를 고른 뒤 <b>지정</b>으로 확인하세요.",
+      "immunities": "<b>전투 면역</b>: 전투 피해 없음<br/><b>불사</b>: 전투에서 HP 1 유지<br/><b>서포트 방어</b>, <b>몬스터 방어</b>: 약화 무효<br/><b>방어막</b>: 서포트로 파괴 불가<br/><b>흔들림 없음</b>: 도발, 반사, 제타 무시<br/><b>적 효과 면역</b>: 바로 위 4가지 모두",
       "frozenAttack": "전투 페이즈에서 빙결된 <b>Chevalier Touille</b>는 공격할 수 없습니다. 게임이 공격을 거부합니다.",
       "summonedAttack": "<b>Commandant Quenouille</b>는 방금 소환되어 소환한 턴에는 공격할 수 없습니다.",
       "done": "속박, 상태, 면역. 이제 필드를 읽을 수 있습니다. 게임 중 모든 몬스터에는 효과 카드가 있습니다."
