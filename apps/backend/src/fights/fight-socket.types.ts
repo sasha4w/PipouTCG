@@ -1,11 +1,8 @@
 import type { DefaultEventsMap, Server, Socket } from 'socket.io';
 import type { ClientToServerEvents, ServerToClientEvents } from '@pipou/shared';
-import type { SocketUser } from '../auth/auth-user';
 
-/** Renseigné par FightsGateway.handleConnection à partir de `session`. */
+/** Renseigné par SessionService.authenticateSockets, avant la connexion. */
 export interface FightSocketData {
-  /** Posé par SessionService.authenticateSockets, avant la connexion. */
-  session?: SocketUser | null;
   userId: number;
   username: string;
   isAdmin?: boolean;

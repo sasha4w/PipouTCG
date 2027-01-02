@@ -8,6 +8,7 @@ import { authService } from "../../services/auth.service";
 import { apiErrorField } from "../../utils/errors";
 import { playerErrorMessage } from "../../utils/playerError";
 import PasswordField from "./PasswordField";
+import "./ChangePasswordForm.css";
 
 type Field = "current" | "next" | "confirm";
 

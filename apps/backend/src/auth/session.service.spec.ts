@@ -121,27 +121,50 @@ describe('SessionService', () => {
   });
 
   describe('authenticateSockets', () => {
-    const connect = async (token?: string) => {
+    const connect = async (token?: string, adminOnly?: boolean) => {
       let middleware!: Parameters<
         Parameters<SessionService['authenticateSockets']>[0]['use']
       >[0];
-      service.authenticateSockets({ use: (fn) => (middleware = fn) });
+      service.authenticateSockets(
+        { use: (fn) => (middleware = fn) },
+        { rejectMessage: 'refus', adminOnly },
+      );
       const socket = {
         handshake: { headers: {}, auth: { token } },
-        data: {} as { session?: SocketUser | null },
+        data: {} as Partial<SocketUser>,
       };
-      await new Promise<void>((resolve) => middleware(socket, resolve));
-      return socket.data.session;
+      const error = await new Promise<Error | undefined>((resolve) =>
+        middleware(socket, resolve),
+      );
+      return { error, data: socket.data };
     };
+    const refused = { error: new Error('refus'), data: {} };
 
     it('pose l’utilisateur avant de laisser passer', async () => {
-      await expect(connect(service.sign(bob, '1d'))).resolves.toMatchObject({
-        userId: 4,
+      await expect(connect(service.sign(bob, '1d'))).resolves.toEqual({
+        error: undefined,
+        data: { userId: 4, username: 'Bob', isAdmin: false },
       });
     });
 
-    it('laisse passer sans utilisateur quand la session est refusée', async () => {
-      await expect(connect()).resolves.toBeNull();
+    it('refuse sans jeton, avec le message du namespace', async () => {
+      await expect(connect()).resolves.toEqual(refused);
+    });
+
+    it('refuse un compte supprimé (mot de passe remplacé)', async () => {
+      const token = service.sign(bob, '30d');
+      stored = { ...bob, password: '$2b$hash-inutilisable' };
+      await expect(connect(token)).resolves.toEqual(refused);
+    });
+
+    it('adminOnly : refuse un joueur, accepte un admin', async () => {
+      const token = service.sign(bob, '1d');
+      await expect(connect(token, true)).resolves.toEqual(refused);
+      stored = { ...bob, is_admin: true };
+      await expect(connect(token, true)).resolves.toMatchObject({
+        error: undefined,
+        data: { userId: 4, isAdmin: true },
+      });
     });
 
     it('une base en panne vaut un refus, pas un plantage', async () => {
@@ -149,7 +172,7 @@ describe('SessionService', () => {
       const log = jest
         .spyOn(service['logger'], 'error')
         .mockImplementation(() => undefined);
-      await expect(connect(service.sign(bob, '1d'))).resolves.toBeNull();
+      await expect(connect(service.sign(bob, '1d'))).resolves.toEqual(refused);
       expect(log).toHaveBeenCalled();
     });
   });

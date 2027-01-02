@@ -1,6 +1,8 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Resend } from 'resend';
 
+// Les adresses ne sont jamais journalisées : un log survit à la suppression
+// du compte (RGPD) et circule plus largement que la base.
 @Injectable()
 export class MailService {
   private readonly logger = new Logger(MailService.name);
@@ -13,7 +15,7 @@ export class MailService {
   async sendResetPassword(email: string, token: string) {
     if (!this.resend) {
       this.logger.warn(
-        `RESEND_API_KEY absente : email de réinitialisation non envoyé à ${email}`,
+        'RESEND_API_KEY absente : email de réinitialisation non envoyé',
       );
       return;
     }
@@ -42,6 +44,33 @@ export class MailService {
     if (error) {
       this.logger.error(
         `Email de réinitialisation non envoyé (${error.name} ${error.statusCode ?? ''}): ${error.message}`,
+      );
+    }
+  }
+
+  /** Confirme une suppression de compte. Échec journalisé, jamais propagé. */
+  async sendAccountDeleted(email: string): Promise<void> {
+    if (!this.resend) {
+      this.logger.warn(
+        'RESEND_API_KEY absente : confirmation de suppression non envoyée',
+      );
+      return;
+    }
+
+    const { error } = await this.resend.emails.send({
+      from: process.env.MAIL_FROM ?? 'TCG App <onboarding@resend.dev>',
+      to: email,
+      subject: 'Ton compte PipouTCG a été supprimé',
+      html: `
+        <h2>Compte supprimé</h2>
+        <p>Ton compte PipouTCG a bien été supprimé, avec tes cartes, tes decks et ta progression.</p>
+        <p>Ton pseudo n'apparaît plus dans l'historique des matchs ni des ventes.</p>
+        <p>Si tu n'es pas à l'origine de cette suppression, réponds à cet email.</p>
+      `,
+    });
+    if (error) {
+      this.logger.error(
+        `Confirmation de suppression non envoyée (${error.name} ${error.statusCode ?? ''}): ${error.message}`,
       );
     }
   }

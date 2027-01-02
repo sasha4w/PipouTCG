@@ -2,7 +2,8 @@ import type { SocketUser } from '../auth/auth-user';
 import type { SessionService } from '../auth/session.service';
 import { PuzzleGateway } from './puzzle.gateway';
 import type { PuzzleSessionService } from './puzzle-session.service';
-import type { PuzzleSocket } from './puzzle-socket.types';
+import type { UserSockets } from '../users/user-sockets';
+import type { PuzzleServer, PuzzleSocket } from './puzzle-socket.types';
 
 function setup() {
   const sessions = {
@@ -14,50 +15,48 @@ function setup() {
     disconnect: jest.fn(),
   };
   const sessionAuth = { authenticateSockets: jest.fn() };
+  const userSockets = { register: jest.fn() };
   const gateway = new PuzzleGateway(
     sessions as unknown as PuzzleSessionService,
     sessionAuth as unknown as SessionService,
+    userSockets as unknown as UserSockets,
   );
-  const client = (session: SocketUser | null = null) => {
+  const client = (user: SocketUser) => {
     const emit = jest.fn();
-    const disconnect = jest.fn();
+    const join = jest.fn();
     const socket = {
       id: 'sock',
-      data: { session },
+      data: { ...user },
       emit,
-      disconnect,
+      join,
     } as unknown as PuzzleSocket;
-    return { socket, emit, disconnect };
+    return { socket, emit, join };
   };
-  return { gateway, sessions, sessionAuth, client };
+  return { gateway, sessions, sessionAuth, userSockets, client };
 }
 
+// Les refus de connexion sont testés dans session.service.spec.ts.
 describe('PuzzleGateway', () => {
-  it('connexion sans jeton : déconnecte', () => {
+  it('place un joueur non admin dans sa room', () => {
     const { gateway, client } = setup();
-    const { socket, disconnect } = client();
-    gateway.handleConnection(socket);
-    expect(disconnect).toHaveBeenCalled();
-  });
-
-  it('accepte un joueur non admin', () => {
-    const { gateway, client } = setup();
-    const { socket, disconnect } = client({
+    const { socket, join } = client({
       userId: 4,
       username: 'Bob',
       isAdmin: false,
     });
     gateway.handleConnection(socket);
-    expect(disconnect).not.toHaveBeenCalled();
-    expect(socket.data).toMatchObject({ userId: 4, isAdmin: false });
+    expect(join).toHaveBeenCalledWith('user:4');
   });
 
-  it('afterInit vérifie les sessions et lie le serveur', () => {
-    const { gateway, sessions, sessionAuth } = setup();
-    const server = {} as never;
+  it('afterInit vérifie les sessions, lie le serveur et inscrit le namespace', () => {
+    const { gateway, sessions, sessionAuth, userSockets } = setup();
+    const server = {} as PuzzleServer;
     gateway.afterInit(server);
-    expect(sessionAuth.authenticateSockets).toHaveBeenCalledWith(server);
+    expect(sessionAuth.authenticateSockets).toHaveBeenCalledWith(server, {
+      rejectMessage: 'Non authentifié.',
+    });
     expect(sessions.bind).toHaveBeenCalledWith(server);
+    expect(userSockets.register).toHaveBeenCalledWith(server);
   });
 
   it('start transmet utilisateur, socket et payload', async () => {

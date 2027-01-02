@@ -18,6 +18,7 @@ import type {
   SandboxSetupCommand,
 } from '@pipou/shared';
 import { SessionService } from '../auth/session.service';
+import { UserSockets, userRoom } from '../users/user-sockets';
 import { PuzzlesAdminService } from '../puzzles/puzzles-admin.service';
 import { SandboxService, type SandboxAdmin } from './sandbox.service';
 import type { SandboxServer, SandboxSocket } from './sandbox-socket.types';
@@ -38,23 +39,23 @@ export class SandboxGateway
     private readonly sandbox: SandboxService,
     private readonly sessionAuth: SessionService,
     private readonly puzzlesAdmin: PuzzlesAdminService,
+    private readonly userSockets: UserSockets,
   ) {}
 
   afterInit(server: SandboxServer): void {
-    this.sessionAuth.authenticateSockets(server);
+    // Réservé aux admins dès le handshake : aucun handler ne revérifie.
+    this.sessionAuth.authenticateSockets(server, {
+      rejectMessage: 'Sandbox réservé aux admins',
+      adminOnly: true,
+    });
+    this.userSockets.register(server);
   }
 
+  /** Identité (admin) déjà vérifiée par le middleware d'authentification. */
   handleConnection(client: SandboxSocket): void {
-    const user = client.data.session;
-    if (!user?.isAdmin) {
-      client.emit('sandbox:error', { message: 'Sandbox réservé aux admins' });
-      client.disconnect();
-      return;
-    }
-    client.data.userId = user.userId;
-    client.data.username = user.username;
-    client.data.isAdmin = true;
-    this.sandbox.resume(user.userId, client.id, this.server);
+    const { userId } = client.data;
+    void client.join(userRoom(userId));
+    this.sandbox.resume(userId, client.id, this.server);
   }
 
   handleDisconnect(client: SandboxSocket): void {

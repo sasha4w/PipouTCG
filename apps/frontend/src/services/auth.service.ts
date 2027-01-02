@@ -29,6 +29,7 @@ export const authService = {
       clearAuthToken();
     }
   },
+
   async changePassword(currentPassword: string, newPassword: string) {
     const body: ChangePasswordRequest = { currentPassword, newPassword };
     const res = await api.patch<ChangePasswordResponse>(
@@ -39,9 +40,10 @@ export const authService = {
     replaceAuthToken(res.data.access_token);
   },
 
+  /** Le jeton local n'est effacé qu'après une suppression réussie. */
   async deleteAccount(password: string) {
     const body: DeleteAccountRequest = { password };
-    await api.post("/account/delete", body);
+    await api.delete("/users/me", { data: body });
     clearAuthToken();
   },
 

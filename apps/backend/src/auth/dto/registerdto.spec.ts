@@ -34,4 +34,17 @@ describe('RegisterDto', () => {
       invalidFields({ ...valid, email: 'pasunemail', password: '12345' }),
     ).toEqual(['email', 'password']);
   });
+
+  it('refuse le pseudo réservé aux comptes supprimés, avec un message clair', () => {
+    const errors = validateSync(
+      plainToInstance(RegisterDto, {
+        ...valid,
+        username: 'joueur supprime #5',
+      }),
+    );
+    expect(errors).toHaveLength(1);
+    expect(Object.values(errors[0].constraints ?? {})).toEqual([
+      'Ce pseudo est réservé',
+    ]);
+  });
 });

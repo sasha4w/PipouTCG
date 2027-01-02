@@ -170,22 +170,24 @@ Textes lisibles, erreurs qui disent quoi faire, Marché plus dense, et gestion d
 | Messages d'erreur vite disparus, avec des emojis | 6 secondes à l'écran, icônes SVG |
 | Marché : une grande carte par annonce | Une ligne compacte par annonce ; toucher la carte l'ouvre en grand avec ses effets |
 | Mot de passe modifiable seulement par e-mail | Réglages, section « Compte » : changer son mot de passe |
-| Aucun moyen de supprimer son compte | Réglages, section « Compte » : suppression définitive, confirmée par le mot de passe |
+| Aucun moyen de supprimer son compte | Réglages, « Zone de danger » : suppression définitive, confirmée par le mot de passe |
 
 ### Règles
 
-- Changer le mot de passe et supprimer le compte demandent le mot de passe actuel, avec 5 essais par minute.
-- La suppression est refusée pendant une partie ou une recherche d'adversaire, et pour un compte administrateur.
+- Changer le mot de passe et supprimer le compte demandent le mot de passe actuel, avec 5 essais par minute pour le premier et 5 essais par quart d'heure pour la seconde.
+- La suppression est refusée pendant une partie. Une recherche d'adversaire en cours est annulée. Un e-mail confirme la suppression.
 - La suppression efface la collection, les decks, l'inventaire et la progression, et retire les annonces du Marché. Tout se fait en une transaction : en cas d'erreur, rien n'est supprimé.
-- Les parties et les ventes passées restent, pour l'historique des autres joueurs. La ligne du compte est gardée mais rendue anonyme (« Compte supprimé (n° …) »), sans pseudo ni e-mail.
+- Les parties et les ventes passées restent, pour l'historique des autres joueurs. La ligne du compte est gardée mais rendue anonyme (« Joueur supprimé #… »), sans son pseudo ni son e-mail ; ce pseudo est réservé à l'inscription.
 - Les éléments désactivés restent pâles exprès.
 - Changer ou réinitialiser le mot de passe déconnecte tous les autres appareils ; celui qui fait le changement dans les réglages reste connecté. Supprimer le compte les déconnecte tous. Le jeton de session porte une empreinte du mot de passe, comparée à la base à chaque requête et à chaque connexion au duel (`apps/backend/src/auth/session.service.ts`).
 - **Au déploiement, chaque joueur devra se reconnecter une fois** : les anciens jetons n'ont pas cette empreinte.
 - Les réponses du Marché ne donnent que l'identifiant et le pseudo du vendeur et de l'acheteur.
 
-Les messages d'erreur sont choisis dans `apps/frontend/src/utils/playerError.ts`. Le compte est géré dans `apps/backend/src/auth/account.service.ts` et `apps/frontend/src/features/account/`. Une nouvelle entité qui appartient à un joueur doit être ajoutée à `OWNED_ENTITIES` dans ce service, sinon la suppression d'un compte l'oublie ou échoue.
+Les messages d'erreur sont choisis dans `apps/frontend/src/utils/playerError.ts`. Le mot de passe est changé dans `apps/backend/src/auth/password.service.ts`, le compte supprimé dans `apps/backend/src/account/`, et les écrans sont dans `apps/frontend/src/features/account/`. Une nouvelle entité qui appartient à un joueur doit être ajoutée à `apps/backend/src/account/personal-data.ts`, sinon la suppression d'un compte l'oublie ou échoue.
 
 ### Vérifications
+
+Faites avant la fusion de `main`, avec une première version de la suppression de compte, remplacée depuis par celle de `main`.
 
 - Typecheck, lint et build : OK.
 - Tests : 2004 côté back, 941 côté front, tous verts.

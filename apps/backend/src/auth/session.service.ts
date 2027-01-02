@@ -14,11 +14,20 @@ interface AuthSocket {
     headers: { cookie?: string };
     auth?: Record<string, unknown>;
   };
-  data: { session?: SocketUser | null };
+  data: Partial<SocketUser>;
 }
 
 interface AuthServer {
-  use(middleware: (socket: AuthSocket, next: () => void) => void): unknown;
+  use(
+    middleware: (socket: AuthSocket, next: (err?: Error) => void) => void,
+  ): unknown;
+}
+
+export interface SocketAuthOptions {
+  /** Message reçu par le client dans `connect_error`. */
+  rejectMessage: string;
+  /** Namespace réservé aux admins (sandbox). */
+  adminOnly?: boolean;
 }
 
 /**
@@ -75,18 +84,22 @@ export class SessionService {
   }
 
   /**
-   * Vérifie la session avant la connexion au namespace et pose le résultat dans
-   * `socket.data.session`. Un middleware, et non `handleConnection` : Socket.io
-   * l'attend, donc aucun message n'arrive avant la fin de la vérification. Il
-   * laisse toujours passer, pour que le gateway envoie sa propre erreur.
+   * Vérifie la session avant la connexion au namespace et pose l'identité dans
+   * `socket.data`. Un middleware, et non `handleConnection` : Socket.io
+   * l'attend, donc aucun message n'arrive d'un socket sans identité. Un refus
+   * parvient au client en `connect_error`, sans reconnexion automatique.
    */
-  authenticateSockets(server: AuthServer): void {
+  authenticateSockets(server: AuthServer, options: SocketAuthOptions): void {
     server.use((socket, next) => {
       void this.readSocketUser(
         socket.handshake.headers.cookie,
         socket.handshake.auth?.token,
       ).then((user) => {
-        socket.data.session = user;
+        if (!user || (options.adminOnly && !user.isAdmin)) {
+          next(new Error(options.rejectMessage));
+          return;
+        }
+        Object.assign(socket.data, user);
         next();
       });
     });

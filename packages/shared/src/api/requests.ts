@@ -71,20 +71,18 @@ export interface ChangePasswordResponse {
   access_token: string;
 }
 
-/** Corps de `POST /account/delete` : le mot de passe confirme la demande. */
-export interface DeleteAccountRequest {
-  password: string;
-}
-
-/** Ce qui bloque une action sur le compte : mauvais mot de passe, partie en cours. */
-export type AccountErrorField = "password" | "match";
-
-/** Corps des refus 400 et 409 des routes `/account`. */
-export interface AccountErrorResponse {
-  statusCode: 400 | 409;
+/** Corps du refus 400 de `PATCH /account/password` : mot de passe actuel faux. */
+export interface PasswordErrorResponse {
+  statusCode: 400;
   error: string;
   message: string;
-  field: AccountErrorField;
+  field: "password";
+}
+
+/** Corps de `DELETE /users/me`. */
+export interface DeleteAccountRequest {
+  /** Mot de passe actuel : confirme que c'est bien le titulaire qui supprime. */
+  password: string;
 }
 
 /** Ce qu'un joueur voit du compte d'un autre dans les échanges. */

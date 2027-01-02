@@ -27,6 +27,7 @@ import type {
 } from '@pipou/shared';
 import { FightsService } from './fights.service';
 import { SessionService } from '../auth/session.service';
+import { UserSockets, userRoom } from '../users/user-sockets';
 import type { FightServer, FightSocket } from './fight-socket.types';
 
 @WebSocketGateway({
@@ -44,27 +45,24 @@ export class FightsGateway
   constructor(
     private readonly fightsService: FightsService,
     private readonly sessionAuth: SessionService,
+    private readonly userSockets: UserSockets,
   ) {}
 
   // ── Lifecycle ──────────────────────────────────────────────────────────────
 
   afterInit(server: FightServer): void {
-    this.sessionAuth.authenticateSockets(server);
+    this.sessionAuth.authenticateSockets(server, {
+      rejectMessage: 'Authentification invalide',
+    });
+    this.userSockets.register(server);
   }
 
+  /** Identité déjà posée par le middleware d'authentification (afterInit). */
   handleConnection(client: FightSocket): void {
-    const user = client.data.session;
-    if (!user) {
-      console.error('WS auth error: jeton absent ou invalide');
-      client.emit('fight:error', { message: 'Authentification invalide' });
-      client.disconnect();
-      return;
-    }
-    client.data.userId = user.userId;
-    client.data.username = user.username;
-    client.data.isAdmin = user.isAdmin;
+    const { userId } = client.data;
+    void client.join(userRoom(userId));
 
-    const resumed = this.fightsService.reconnect(user.userId, client.id);
+    const resumed = this.fightsService.reconnect(userId, client.id);
     if (resumed) {
       client.emit('fight:resumed', {
         matchId: resumed.matchId,

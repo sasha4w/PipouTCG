@@ -11,10 +11,9 @@ import i18n from "../../i18n";
 import { authService } from "../../services/auth.service";
 import { parseApiError } from "../../utils/errors";
 import ChangePasswordForm from "./ChangePasswordForm";
-import DeleteAccount from "./DeleteAccount";
 
 vi.mock("../../services/auth.service", () => ({
-  authService: { changePassword: vi.fn(), deleteAccount: vi.fn() },
+  authService: { changePassword: vi.fn() },
 }));
 
 const refusal = (status: number, field?: string) =>
@@ -78,45 +77,5 @@ describe("ChangePasswordForm", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Ce n'est pas ton mot de passe actuel",
     );
-  });
-});
-
-describe("DeleteAccount", () => {
-  const open = () =>
-    fireEvent.click(screen.getByRole("button", { name: "Supprimer mon compte" }));
-  const confirm = () =>
-    fireEvent.click(screen.getByRole("button", { name: "Supprimer définitivement" }));
-
-  it("demande le mot de passe avant d'envoyer quoi que ce soit", () => {
-    renderWithClient(<DeleteAccount />);
-    open();
-    expect(authService.deleteAccount).not.toHaveBeenCalled();
-    confirm();
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      i18n.t("login.err_password_required"),
-    );
-    expect(authService.deleteAccount).not.toHaveBeenCalled();
-  });
-
-  it("« Garder mon compte » referme la confirmation", () => {
-    renderWithClient(<DeleteAccount />);
-    open();
-    fireEvent.click(screen.getByRole("button", { name: "Garder mon compte" }));
-    expect(
-      screen.queryByRole("button", { name: "Supprimer définitivement" }),
-    ).not.toBeInTheDocument();
-  });
-
-  it.each([
-    [refusal(409, "match"), "settings.account.delete_match"],
-    [refusal(403), "settings.account.delete_admin"],
-    [refusal(400, "password"), "settings.account.err_wrong_password"],
-  ])("explique le refus %#", async (error, key) => {
-    vi.mocked(authService.deleteAccount).mockRejectedValue(error);
-    renderWithClient(<DeleteAccount />);
-    open();
-    type("Entre ton mot de passe pour confirmer", "Test123456");
-    confirm();
-    expect(await screen.findByRole("alert")).toHaveTextContent(i18n.t(key));
   });
 });

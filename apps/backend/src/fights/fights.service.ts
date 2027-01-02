@@ -157,7 +157,7 @@ export class FightsService {
   }
 
   /** En partie, en lancement de combat ou en file d'attente. */
-  isBusy(userId: number): boolean {
+  private isBusy(userId: number): boolean {
     return (
       this.userToMatch.has(userId) ||
       this.startingAdventure.has(userId) ||
@@ -167,6 +167,11 @@ export class FightsService {
 
   leaveQueue(userId: number): void {
     this.matchmaking.leaveQueue(userId);
+  }
+
+  /** Vrai si le joueur a une partie en cours (JcJ, aventure ou tutoriel). */
+  isInGame(userId: number): boolean {
+    return this.userToMatch.has(userId);
   }
 
   /** Prend en charge une partie déjà construite (matchmaking, tests, sandbox). */

@@ -137,6 +137,17 @@ export class User {
   })
   lastQuestRerollAt!: Date | null;
 
+  // Pas de @DeleteDateColumn : TypeORM masquerait alors l'utilisateur dans
+  // toutes les relations (adversaire d'un match, vendeur d'une vente conclue),
+  // or l'historique partagé doit rester lisible, anonymisé.
+  @Column({
+    name: 'deleted_at',
+    type: 'timestamp',
+    nullable: true,
+    default: null,
+  })
+  deletedAt!: Date | null;
+
   // =========================
   // 🔗 RELATIONS (Ajoute aussi les !)
   // =========================
